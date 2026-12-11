@@ -5,48 +5,49 @@
  "category": "computer-science",
  "topic": "DNS",
  "example_key": "dns-website-kaise-khulti-hai",
- "symbol": "DNS",
  "colors": [
   "#00695c",
   "#26a69a"
- ],
- "visual": "dns",
- "visual_labels": [
-  "नाम",
-  "DNS",
-  "पता"
  ],
  "source": "Standard networking: DNS resolves domain names to IP addresses (ICANN/Cloudflare learning concepts).",
  "pages": [
   {
    "heading": "नाम लिखते हो, पता चाहिए",
-   "big": "DNS = फोनबुक",
-   "body": "तुम वेबसाइट का नाम लिखते हो, लेकिन कंप्यूटर को उसका नंबर वाला पता (IP address) चाहिए। नाम से पता खोजने का काम DNS करता है।"
+   "body": "तुम वेबसाइट का नाम लिखते हो, लेकिन कंप्यूटर को उसका नंबर वाला पता (IP address) चाहिए। नाम से पता खोजने का काम DNS करता है।",
+   "scene": "dns"
   },
   {
    "heading": "पहला कदम: नाम भेजा",
-   "big": "example.com",
-   "body": "ब्राउज़र में नाम लिखते ही फोन DNS से पूछता है: इस नाम का पता क्या है?"
+   "body": "ब्राउज़र में नाम लिखते ही फोन DNS से पूछता है: इस नाम का पता क्या है?",
+   "scene": "dns"
   },
   {
    "heading": "दूसरा कदम: पता मिला",
-   "big": "IP ADDRESS",
-   "body": "DNS जवाब में नंबर वाला पता देता है, जैसे किसी दोस्त का नाम सुनकर उसका मोबाइल नंबर मिल जाए।"
+   "body": "DNS जवाब में नंबर वाला पता देता है, जैसे किसी दोस्त का नाम सुनकर उसका मोबाइल नंबर मिल जाए।",
+   "scene": "dns"
   },
   {
    "heading": "तीसरा कदम: वेबसाइट खुली",
-   "big": "सर्वर से जुड़ाव",
-   "body": "ब्राउज़र उस पते वाले सर्वर से जुड़ता है और पेज की फाइलें मँगाकर तुम्हें दिखाता है। यह सब एक-दो सेकंड में होता है।"
+   "body": "ब्राउज़र उस पते वाले सर्वर से जुड़ता है और पेज की फाइलें मँगाकर तुम्हें दिखाता है। यह सब एक-दो सेकंड में होता है।",
+   "scene": "dns"
   },
   {
    "heading": "DNS गड़बड़ हो तो?",
-   "big": "नाम नहीं मिला",
-   "body": "इंटरनेट चल रहा हो पर वेबसाइटें न खुलें और 'DNS' वाली गलती दिखे, तो नाम से पता खोजने वाला कदम अटका है।"
+   "body": "इंटरनेट चल रहा हो पर वेबसाइटें न खुलें और 'DNS' वाली गलती दिखे, तो नाम से पता खोजने वाला कदम अटका है।",
+   "scene": "dns"
   },
   {
    "heading": "छोटा सवाल",
-   "big": "जवाब नीचे है",
-   "body": "सवाल: DNS का मुख्य काम क्या है? उत्तर: वेबसाइट के नाम को उसके नंबर वाले पते (IP) में बदलना।"
+   "body": "सवाल: DNS का मुख्य काम क्या है? उत्तर: वेबसाइट के नाम को उसके नंबर वाले पते (IP) में बदलना।",
+   "scene": "dns"
+  }
+ ],
+ "references": [
+  {
+   "page": "all",
+   "fact": "Standard networking: DNS resolves domain names to IP addresses (ICANN/Cloudflare learning concepts).",
+   "visual": "own PIL diagram, no text in image",
+   "decision": "diagram-led scene on top, Hindi caption in dark panel below (design v2)"
   }
  ]
 }

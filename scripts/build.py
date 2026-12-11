@@ -1,29 +1,24 @@
 #!/usr/bin/env python3
-"""Fit Aur Tech Hindi: validate stories and build the static site + AMP Web Stories.
-Images are drawn by this script (own artwork, no external assets)."""
-import ast, html, json, math, os, shutil, sys
+"""Fit Aur Tech Hindi: validate stories and build static site + AMP Web Stories.
+
+Design v2 (shared generator rules, so the old readability bug cannot return):
+- Every story page: own PIL-drawn scene image on top (no burned-in text,
+  labels or arrows over text; one thin arrow only on the takeoff-board scene),
+  below it a solid dark panel with Hindi heading + short caption in HTML.
+- No big English boxes. Caption (heading+body) <= 280 chars, enforced.
+- Text panel padded away from top player controls and the bottom edge.
+- Poster 960x1280 (3:4), scene art only, no burned-in title text.
+All artwork is drawn here; no external assets, no personal photos.
+"""
+import argparse, html, json, os, shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "site"
+SITE = Path(os.environ.get("SITE_DIR", ROOT / "site"))
 BASE_URL = os.environ.get("BASE_URL", "https://ankitchauhan1794.github.io/fit-aur-tech-hindi").rstrip("/")
 PUBLISHER = "Fit Aur Tech Hindi"
-
-def safe_eval(expr):
-    tree = ast.parse(str(expr), mode="eval")
-    def ev(n):
-        if isinstance(n, ast.Expression): return ev(n.body)
-        if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)): return n.value
-        if isinstance(n, ast.BinOp):
-            a, b = ev(n.left), ev(n.right)
-            if isinstance(n.op, ast.Add): return a + b
-            if isinstance(n.op, ast.Sub): return a - b
-            if isinstance(n.op, ast.Mult): return a * b
-            if isinstance(n.op, ast.Div): return a / b
-            if isinstance(n.op, ast.Mod): return a % b
-        if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.USub): return -ev(n.operand)
-        raise ValueError(f"unsafe expression: {expr}")
-    return ev(tree)
+PANEL = "#14202b"          # solid dark text panel on every page
+SCENE_W, SCENE_H = 720, 800
 
 def validate(story, published_ids=(), published_keys=()):
     errs = []
@@ -34,128 +29,255 @@ def validate(story, published_ids=(), published_keys=()):
     if story["id"] in published_ids: errs.append("duplicate id")
     if story["example_key"] in published_keys: errs.append("duplicate topic+example")
     if not (5 <= len(story["pages"]) <= 7): errs.append("pages must be 5-7")
-    blob = " ".join(p.get("heading","")+" "+p.get("body","")+" "+p.get("big","") for p in story["pages"])
+    for i, p in enumerate(story["pages"], 1):
+        if not p.get("scene"): errs.append(f"page {i}: missing scene")
+        if p.get("big"): errs.append(f"page {i}: 'big' box not allowed in design v2")
+        n = len(p.get("heading", "")) + len(p.get("body", ""))
+        if n > 280: errs.append(f"page {i}: caption {n} chars > 280")
+        if not p.get("heading") or not p.get("body"): errs.append(f"page {i}: missing heading/body")
+    blob = " ".join(p.get("heading", "") + " " + p.get("body", "") for p in story["pages"])
     for bad in ("गारंटी", "इलाज होगा", "बीमारी ठीक"):
-        if bad in blob and story["category"]=="fitness": errs.append(f"fitness claim not allowed: {bad}")
-    if len(blob) < 350: errs.append("story too thin")
+        if bad in blob and story["category"] == "fitness":
+            errs.append(f"fitness claim not allowed: {bad}")
+    if len(blob) < 300: errs.append("story too thin")
     return errs
 
 # ---------- own artwork ----------
 def font(size, bold=True):
     from PIL import ImageFont
-    candidates = [
-        "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf" if bold else "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Regular.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-    ]
-    for c in candidates:
+    for c in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold
+              else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+              "/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf"):
         if os.path.exists(c):
             try: return ImageFont.truetype(c, size)
             except Exception: pass
     return ImageFont.load_default()
 
-def wrap(draw, text, fnt, max_w):
-    lines, cur = [], ""
-    for w in text.split():
-        t = (cur + " " + w).strip()
-        if draw.textlength(t, font=fnt) <= max_w or not cur: cur = t
-        else: lines.append(cur); cur = w
-    if cur: lines.append(cur)
-    return lines
+def hex2rgb(h): h = h.lstrip("#"); return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
 
-def hex2rgb(h): h=h.lstrip("#"); return tuple(int(h[i:i+2],16) for i in (0,2,4))
+def gradient(d, w, h, top, bottom):
+    for y in range(h):
+        t = y / max(h - 1, 1)
+        d.line([(0, y), (w, y)], fill=tuple(int(top[i] + (bottom[i] - top[i]) * t) for i in range(3)))
+
+def shoe(d, x, y, s=1.0, color=(230, 81, 0), flip=False):
+    """Simple running shoe, toe pointing right (or left if flip). s = scale."""
+    m = -1 if flip else 1
+    def P(dx, dy): return (x + m * dx * s, y + dy * s)
+    d.polygon([P(0, 0), P(30, -70), P(95, -95), P(150, -70), P(235, -25), P(250, 0)], fill=color)
+    d.polygon([P(-8, 0), P(258, 0), P(258, 26), P(-8, 26)], fill=(255, 255, 255))      # sole
+    d.polygon([P(-8, 26), P(258, 26), P(258, 38), P(-8, 38)], fill=(40, 40, 40))
+    for i in range(3):  # laces
+        d.line([P(105 + i * 32, -82 + i * 10), P(135 + i * 32, -55 + i * 10)], fill=(255, 255, 255), width=max(3, int(7 * s)))
+
+def footprint(im, cx, cy, angle=0, color=(255, 255, 255), s=1.0):
+    from PIL import Image, ImageDraw
+    w, h = int(90 * s), int(210 * s)
+    fp = Image.new("RGBA", (w, h), (0, 0, 0, 0)); fd = ImageDraw.Draw(fp)
+    fd.ellipse([w*0.12, 0, w*0.88, h*0.62], fill=color + (235,))       # sole
+    fd.ellipse([w*0.22, h*0.72, w*0.78, h*0.99], fill=color + (235,))  # heel
+    fp = fp.rotate(angle, expand=True, resample=Image.BICUBIC)
+    im.paste(fp, (int(cx - fp.width / 2), int(cy - fp.height / 2)), fp)
+
+def runway_perspective(d, w, h, c1):
+    d.polygon([(w*0.30, h*0.30), (w*0.70, h*0.30), (w*0.98, h), (w*0.02, h)], fill=(198, 110, 62))
+    d.line([(w*0.30, h*0.30), (w*0.02, h)], fill=(255, 255, 255), width=10)
+    d.line([(w*0.70, h*0.30), (w*0.98, h)], fill=(255, 255, 255), width=10)
+    d.line([(w*0.50, h*0.30), (w*0.50, h)], fill=(255, 255, 255), width=5)
+
+def runner(d, cx, cy, s=1.0, color=(20, 32, 43)):
+    """Stick-silhouette runner, facing right."""
+    W = max(6, int(26 * s))
+    d.ellipse([cx + 40*s, cy - 300*s, cx + 130*s, cy - 210*s], fill=color)          # head
+    d.line([(cx + 70*s, cy - 215*s), (cx, cy - 60*s)], fill=color, width=W)          # torso
+    d.line([(cx + 55*s, cy - 190*s), (cx + 165*s, cy - 110*s)], fill=color, width=W) # front arm
+    d.line([(cx + 55*s, cy - 190*s), (cx - 70*s, cy - 120*s)], fill=color, width=W)  # back arm
+    d.line([(cx, cy - 60*s), (cx + 150*s, cy - 30*s)], fill=color, width=W)          # front thigh
+    d.line([(cx + 150*s, cy - 30*s), (cx + 140*s, cy + 110*s)], fill=color, width=W) # front shin
+    d.line([(cx, cy - 60*s), (cx - 130*s, cy + 30*s)], fill=color, width=W)          # back thigh
+    d.line([(cx - 130*s, cy + 30*s), (cx - 230*s, cy - 20*s)], fill=color, width=W)  # back shin
+
+def phone(d, x, y, w, h, screen=(240, 248, 255)):
+    d.rounded_rectangle([x, y, x + w, y + h], radius=42, fill=(25, 30, 38))
+    d.rounded_rectangle([x + 16, y + 16, x + w - 16, y + h - 16], radius=30, fill=screen)
+    d.ellipse([x + w/2 - 9, y + 30, x + w/2 + 9, y + 48], fill=(25, 30, 38))
+
+def photo_in(d, x, y, w, h):
+    """The same simple 'photo' reused in gallery and editor scenes."""
+    d.rectangle([x, y, x + w, y + h], fill=(135, 206, 250))
+    d.ellipse([x + w*0.68, y + h*0.08, x + w*0.90, y + h*0.36], fill=(255, 213, 79))  # sun
+    d.polygon([(x, y + h), (x + w*0.42, y + h*0.38), (x + w*0.72, y + h)], fill=(46, 125, 50))
+    d.polygon([(x + w*0.40, y + h), (x + w*0.74, y + h*0.48), (x + w, y + h)], fill=(27, 94, 32))
+
+def draw_scene(story, scene):
+    from PIL import Image, ImageDraw
+    c1, c2 = hex2rgb(story["colors"][0]), hex2rgb(story["colors"][1])
+    W, H = SCENE_W, SCENE_H
+    im = Image.new("RGB", (W, H), c1); d = ImageDraw.Draw(im)
+    gradient(d, W, H, c2, c1)
+
+    if scene == "cover":                       # shoe at start tape, runway ahead
+        d.rectangle([0, H*0.30, W, H], fill=(120, 170, 90))
+        runway_perspective(d, W, H, c1)
+        d.rectangle([W*0.10, H*0.80, W*0.62, H*0.845], fill=(255, 235, 59))  # start tape
+        shoe(d, W*0.16, H*0.795, s=1.25, color=(21, 101, 192))
+    elif scene == "speed":                     # controlled runner on runway
+        d.rectangle([0, H*0.68, W, H], fill=(198, 110, 62))
+        d.line([(0, H*0.68), (W, H*0.68)], fill=(255, 255, 255), width=8)
+        for i in range(3):
+            d.line([(60 + i*30, H*0.30 + i*70), (230 + i*30, H*0.30 + i*70)], fill=(255, 255, 255), width=10)
+        runner(d, W*0.48, H*0.62, s=1.05)
+    elif scene == "rhythm":                    # top-down runway, 3 footprints
+        d.rectangle([W*0.18, 0, W*0.82, H], fill=(198, 110, 62))
+        d.line([(W*0.18, 0), (W*0.18, H)], fill=(255, 255, 255), width=10)
+        d.line([(W*0.82, 0), (W*0.82, H)], fill=(255, 255, 255), width=10)
+        footprint(im, W*0.40, H*0.78, angle=8, s=1.0)
+        footprint(im, W*0.62, H*0.50, angle=-8, s=1.05)
+        footprint(im, W*0.40, H*0.22, angle=8, s=1.1)
+    elif scene == "board":                     # takeoff board close-up + thin arrow
+        d.rectangle([0, H*0.55, W, H], fill=(198, 110, 62))
+        d.rectangle([W*0.55, H*0.55, W*0.78, H], fill=(245, 245, 245))       # board
+        d.rectangle([W*0.78, H*0.55, W*0.86, H], fill=(211, 47, 47))         # foul line zone
+        d.rectangle([W*0.86, H*0.55, W, H], fill=(237, 224, 200))            # sand
+        shoe(d, W*0.30, H*0.72, s=1.15, color=(21, 101, 192))
+        d.line([(W*0.62, H*0.30), (W*0.66, H*0.66)], fill=(255, 255, 255), width=6)   # thin arrow
+        d.polygon([(W*0.62, H*0.70), (W*0.585, H*0.63), (W*0.665, H*0.625)], fill=(255, 255, 255))
+    elif scene == "mark":                      # tape measure adjustment
+        d.rectangle([0, H*0.62, W, H], fill=(198, 110, 62))
+        d.rectangle([W*0.08, H*0.70, W*0.92, H*0.76], fill=(255, 235, 59))   # tape
+        for i in range(9):
+            x = W*0.12 + i * W*0.09
+            d.line([(x, H*0.70), (x, H*0.735)], fill=(60, 60, 60), width=5)
+        d.rectangle([W*0.44, H*0.52, W*0.52, H*0.82], fill=(255, 255, 255))  # marker block
+        shoe(d, W*0.55, H*0.88, s=0.95, color=(21, 101, 192))
+    elif scene == "practice":                  # repeated footprints up the runway
+        d.rectangle([W*0.15, 0, W*0.85, H], fill=(198, 110, 62))
+        d.line([(W*0.15, 0), (W*0.15, H)], fill=(255, 255, 255), width=10)
+        d.line([(W*0.85, 0), (W*0.85, H)], fill=(255, 255, 255), width=10)
+        for i in range(6):
+            footprint(im, W*(0.38 if i % 2 == 0 else 0.64), H*(0.88 - i*0.15),
+                      angle=6 if i % 2 == 0 else -6, s=0.75 + i*0.05)
+    elif scene == "phone-numbers":
+        phone(d, W*0.28, H*0.10, W*0.44, H*0.80)
+        for (cx, cy, num, col) in [(W*0.20, H*0.28, "8", (21, 101, 192)),
+                                   (W*0.80, H*0.62, "128", (0, 131, 143))]:
+            d.ellipse([cx-95, cy-95, cx+95, cy+95], fill=(255, 255, 255), outline=col, width=10)
+            f = font(84 if len(num) == 1 else 62)
+            w = d.textlength(num, font=f); d.text((cx - w/2, cy - 48), num, font=f, fill=col)
+    elif scene == "gallery":
+        phone(d, W*0.24, H*0.06, W*0.52, H*0.88)
+        for r in range(3):
+            for c in range(3):
+                x, y = W*0.285 + c*W*0.155, H*0.14 + r*H*0.24
+                if r == 0 and c == 0: photo_in(d, x, y, W*0.135, H*0.20)
+                else: d.rounded_rectangle([x, y, x + W*0.135, y + H*0.20], radius=12,
+                                          fill=[(255, 183, 77), (129, 199, 132), (100, 181, 246)][(r + c) % 3])
+    elif scene == "editor":
+        phone(d, W*0.24, H*0.06, W*0.52, H*0.88)
+        photo_in(d, W*0.285, H*0.14, W*0.43, H*0.44)
+        for i in range(3):  # editor sliders, no text
+            y = H*(0.66 + i*0.09)
+            d.line([(W*0.32, y), (W*0.68, y)], fill=(120, 140, 160), width=8)
+            kx = W*(0.45 + i*0.08)
+            d.ellipse([kx-20, y-20, kx+20, y+20], fill=c1)
+    elif scene == "summary":                   # desk (RAM) vs cupboard (storage)
+        d.rectangle([W*0.06, H*0.42, W*0.46, H*0.50], fill=(141, 110, 99))   # desk top
+        d.rectangle([W*0.10, H*0.50, W*0.16, H*0.86], fill=(109, 76, 65))
+        d.rectangle([W*0.36, H*0.50, W*0.42, H*0.86], fill=(109, 76, 65))
+        d.rectangle([W*0.14, H*0.30, W*0.30, H*0.42], fill=(255, 213, 79))   # open book/app on desk
+        d.rectangle([W*0.56, H*0.16, W*0.94, H*0.86], fill=(93, 64, 55))     # cupboard
+        for i in range(3):
+            y = H*(0.24 + i*0.20)
+            d.rectangle([W*0.60, y, W*0.90, y + H*0.15], fill=(255, 248, 225))
+            d.ellipse([W*0.735, y + H*0.06, W*0.765, y + H*0.09], fill=(93, 64, 55))
+    elif scene == "question":                  # restart circular arrow on phone
+        phone(d, W*0.28, H*0.10, W*0.44, H*0.80, screen=(38, 50, 64))
+        d.arc([W*0.36, H*0.32, W*0.64, H*0.60], start=40, end=330, fill=(255, 255, 255), width=22)
+        d.polygon([(W*0.615, H*0.30), (W*0.70, H*0.38), (W*0.565, H*0.42)], fill=(255, 255, 255))
+    elif scene == "answer":                    # saved photo safe in gallery
+        phone(d, W*0.24, H*0.06, W*0.52, H*0.88)
+        photo_in(d, W*0.285, H*0.16, W*0.43, H*0.48)
+        d.ellipse([W*0.60, H*0.56, W*0.80, H*0.71], fill=(46, 125, 50))      # tick badge
+        d.line([(W*0.645, H*0.635), (W*0.69, H*0.675), (W*0.755, H*0.595)], fill=(255, 255, 255), width=16)
+    elif scene == "warmup":
+        d.rectangle([0, H*0.72, W, H], fill=(120, 170, 90))
+        runner(d, W*0.46, H*0.66, s=0.95, color=(27, 94, 32))
+        d.ellipse([W*0.72, H*0.10, W*0.90, H*0.26], fill=(255, 213, 79))
+    elif scene == "cache":
+        d.rounded_rectangle([W*0.10, H*0.18, W*0.90, H*0.82], radius=28, fill=(255, 255, 255))
+        d.rectangle([W*0.10, H*0.18, W*0.90, H*0.30], fill=(69, 39, 160))
+        for i, col in enumerate([(239, 83, 80), (255, 213, 79), (102, 187, 106)]):
+            d.ellipse([W*(0.15 + i*0.07), H*0.215, W*(0.19 + i*0.07), H*0.26], fill=col)
+        photo_in(d, W*0.18, H*0.38, W*0.64, H*0.34)
+    elif scene == "log":
+        d.rounded_rectangle([W*0.20, H*0.10, W*0.80, H*0.90], radius=24, fill=(255, 248, 225))
+        for i in range(6):
+            y = H*(0.24 + i*0.10)
+            d.line([(W*0.30, y), (W*0.70, y)], fill=(180, 160, 130), width=7)
+            if i < 4:
+                d.line([(W*0.235, y), (W*0.26, y + 22), (W*0.29, y - 26)], fill=(46, 125, 50), width=11)
+        d.polygon([(W*0.72, H*0.78), (W*0.86, H*0.62), (W*0.90, H*0.66), (W*0.76, H*0.82)], fill=(255, 167, 38))
+    elif scene == "dns":
+        d.ellipse([W*0.10, H*0.22, W*0.52, H*0.62], fill=(100, 181, 246))    # globe
+        d.arc([W*0.10, H*0.22, W*0.52, H*0.62], 0, 360, fill=(21, 101, 192), width=8)
+        d.line([(W*0.10, H*0.42), (W*0.52, H*0.42)], fill=(21, 101, 192), width=6)
+        d.ellipse([W*0.20, H*0.22, W*0.42, H*0.62], outline=(21, 101, 192), width=6)
+        d.rounded_rectangle([W*0.62, H*0.26, W*0.92, H*0.66], radius=18, fill=(38, 50, 64))  # server
+        for i in range(3):
+            y = H*(0.33 + i*0.11)
+            d.line([(W*0.67, y), (W*0.87, y)], fill=(129, 199, 132), width=8)
+        for i in range(3):
+            d.ellipse([W*(0.54 + i*0.035), H*0.43, W*(0.565 + i*0.035), H*0.465], fill=(255, 255, 255))
+    elif scene == "prep":
+        d.rectangle([W*0.15, H*0.45, W*0.85, H], fill=(198, 110, 62))
+        d.rectangle([W*0.55, H*0.45, W*0.72, H], fill=(245, 245, 245))
+        d.rectangle([W*0.78, H*0.45, W, H], fill=(237, 224, 200))
+        d.rounded_rectangle([W*0.28, H*0.08, W*0.72, H*0.40], radius=22, fill=(255, 248, 225))
+        for i in range(3):
+            y = H*(0.16 + i*0.09)
+            d.line([(W*0.38, y), (W*0.66, y)], fill=(180, 160, 130), width=7)
+            d.line([(W*0.315, y), (W*0.34, y + 20), (W*0.37, y - 24)], fill=(46, 125, 50), width=10)
+    else:                                      # clean generic diagram, no text
+        d.ellipse([W*0.28, H*0.18, W*0.72, H*0.58], fill=(255, 255, 255))
+        d.polygon([(W*0.20, H*0.85), (W*0.50, H*0.55), (W*0.80, H*0.85)], fill=(255, 255, 255))
+    return im
 
 def make_images(story, img_dir):
-    from PIL import Image, ImageDraw
+    from PIL import Image
     img_dir.mkdir(parents=True, exist_ok=True)
-    c1, c2 = hex2rgb(story["colors"][0]), hex2rgb(story["colors"][1])
-    # poster 720x1280
-    im = Image.new("RGB", (720, 1280), c1); d = ImageDraw.Draw(im)
-    for y in range(1280):
-        t = y/1280; d.line([(0,y),(720,y)], fill=tuple(int(c1[i]+(c2[i]-c1[i])*t) for i in range(3)))
-    d.ellipse([-180,-180,320,320], fill=(255,255,255)); d.ellipse([470,980,900,1410], fill=(255,255,255))
-    # price-tag / badge with big symbol
-    d.rounded_rectangle([150,150,570,470], radius=48, fill=(255,255,255))
-    d.ellipse([320,180,400,260], outline=c1, width=14)
-    sym = story.get("symbol","?")
-    if sym.isascii():
-        from PIL import ImageFont
-        f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 130)
-    else:
-        f = font(150)
-    w = d.textlength(sym, font=f)
-    d.text(((720-w)/2, 270), sym, font=f, fill=c1)
-    f2 = font(64); y = 560
-    for line in wrap(d, story["title"], f2, 600):
-        w = d.textlength(line, font=f2); d.text(((720-w)/2, y), line, font=f2, fill=(255,255,255)); y += 92
-    f3 = font(40, bold=False); t = "फिटनेस" if story["category"]=="fitness" else "कंप्यूटर साइंस"
-    w = d.textlength(t, font=f3); d.text(((720-w)/2, 1140), t, font=f3, fill=(255,255,255))
-    im.save(img_dir / "poster.png")
-    # illustration 800x560: bars/shapes by visual kind
-    im2 = Image.new("RGB", (800, 560), (255,248,235)); d2 = ImageDraw.Draw(im2)
-    kind = story.get("visual","bars"); vals = story.get("visual_values",[3,5,8])
-    mx = max(vals) or 1
-    if kind == "rectangle":
-        d2.rectangle([140,110,660,450], fill=c1, outline=c2, width=10)
-        d2.line([(140,110),(660,450)], fill=(255,255,255), width=6)
-    elif kind == "clock":
-        d2.ellipse([200,60,600,460], fill=(255,255,255), outline=c1, width=16)
-        d2.line([(400,260),(400,130)], fill=c1, width=16); d2.line([(400,260),(520,320)], fill=c2, width=16)
-        d2.ellipse([380,240,420,280], fill=c1)
-    elif kind == "tag":
-        d2.rounded_rectangle([170,90,630,470], radius=60, fill=c1)
-        d2.ellipse([360,120,440,200], fill=(255,248,235))
-        f4 = font(120); t = story.get("symbol","₹")
-        w = d2.textlength(t, font=f4); d2.text(((800-w)/2,240), t, font=f4, fill=(255,255,255))
-    elif kind in ("runway","phone","warmup","cache","log","dns","checklist"):
-        labels = story.get("visual_labels", [])
-        # simple own diagram: three labelled boxes with arrows
-        for i in range(3):
-            x = 60 + i*250
-            d2.rounded_rectangle([x,170,x+210,390], radius=28, fill=c1 if i%2==0 else c2)
-            if i < 2:
-                d2.polygon([(x+215,265),(x+245,280),(x+215,295)], fill=(60,60,60))
-            if i < len(labels):
-                f4 = font(40)
-                lines = wrap(d2, labels[i], f4, 190)
-                y = 280 - len(lines)*26
-                for ln in lines:
-                    w = d2.textlength(ln, font=f4); d2.text((x+(210-w)/2,y), ln, font=f4, fill=(255,255,255)); y += 52
-        if kind == "runway":
-            d2.rectangle([60,440,740,475], fill=(198,120,70))
-            d2.rectangle([640,430,680,485], fill=(255,255,255), outline=(60,60,60), width=4)
-            d2.ellipse([85,420,125,460], fill=(230,81,0))
-    else:  # bars
-        bw = 620 // max(len(vals),1)
-        for i,v in enumerate(vals):
-            h = int(360 * v / mx); x = 90 + i*bw
-            d2.rounded_rectangle([x,470-h,x+bw-30,470], radius=18, fill=c1 if i%2==0 else c2)
-            f4 = font(44); t = str(v); w = d2.textlength(t, font=f4)
-            d2.text((x+(bw-30-w)/2, 478), t, font=f4, fill=(60,60,60))
-    im2.save(img_dir / "illustration.png")
+    for i, p in enumerate(story["pages"], 1):
+        draw_scene(story, p["scene"]).save(img_dir / f"page-{i}.png")
+    # poster 960x1280 (3:4): cover scene art only, no burned-in title
+    cover = draw_scene(story, story["pages"][0]["scene"]).resize((1152, 1280), Image.LANCZOS)
+    cover.crop((96, 0, 1056, 1280)).save(img_dir / "poster.png")
 
 def make_logo(img_dir):
-    from PIL import Image, ImageDraw
+    from PIL import Image, ImageDraw, ImageFont
     img_dir.mkdir(parents=True, exist_ok=True)
-    im = Image.new("RGB", (512,512), (255,122,26)); d = ImageDraw.Draw(im)
-    d.rounded_rectangle([36,36,476,476], radius=90, fill=(255,255,255))
-    f = font(190); t = "फि"; w = d.textlength(t, font=f)
-    d.text(((512-w)/2,120), t, font=f, fill=(230,81,0))
+    im = Image.new("RGB", (512, 512), (255, 122, 26)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([36, 36, 476, 476], radius=90, fill=(255, 255, 255))
+    f = None
+    for c in ("/usr/share/fonts/truetype/noto/NotoSansDevanagari-Bold.ttf",):
+        if os.path.exists(c): f = ImageFont.truetype(c, 190)
+    f = f or font(190)
+    t = "फि"; w = d.textlength(t, font=f)
+    d.text(((512 - w) / 2, 120), t, font=f, fill=(230, 81, 0))
     im.save(img_dir / "logo.png")
 
 # ---------- pages ----------
 def story_html(story):
     slug = story["slug"]; url = f"{BASE_URL}/stories/{slug}/"
     pages = []
-    for i,p in enumerate(story["pages"]):
+    for i, p in enumerate(story["pages"]):
+        hint = "आगे बढ़ने के लिए टैप करो ›" if i < len(story["pages"]) - 1 else "बहुत बढ़िया!"
         pages.append(f"""
     <amp-story-page id="page-{i+1}">
       <amp-story-grid-layer template="vertical" class="page">
-        <amp-img src="../../assets/{slug}/illustration.png" width="800" height="560" layout="responsive" alt="{html.escape(story['topic'])}"></amp-img>
-        <div class="content">
+        <amp-img src="../../assets/{slug}/page-{i+1}.png" width="{SCENE_W}" height="{SCENE_H}" layout="responsive" alt="{html.escape(story['topic'])}"></amp-img>
+        <div class="panel">
           <h1>{html.escape(p['heading'])}</h1>
-          <p class="big">{html.escape(p.get('big',''))}</p>
           <p>{html.escape(p['body'])}</p>
-          <p class="hint">{'आगे बढ़ने के लिए टैप करो ›' if i < len(story['pages'])-1 else 'बहुत बढ़िया!'}</p>
+          <p class="hint">{hint}</p>
         </div>
       </amp-story-grid-layer>
     </amp-story-page>""")
@@ -173,12 +295,13 @@ def story_html(story):
 <noscript><style amp-boilerplate>body{{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}}</style></noscript>
 <style amp-custom>
 amp-story{{font-family:'Noto Sans Devanagari',system-ui,sans-serif}}
-amp-story-page{{background:{story['colors'][0]}}}
-.page{{padding:0;align-content:start}}.content{{padding:18px 22px 60px;color:#fff}}amp-img{{max-height:34vh}}amp-img img{{object-fit:cover}}
-h1{{font-size:30px;line-height:1.35;margin:0 0 10px}}
-p{{font-size:20px;line-height:1.55;margin:6px 0}}
-.big{{font-size:32px;font-weight:800;line-height:1.3;background:rgba(255,255,255,.94);color:{story['colors'][0]};text-shadow:none;border-radius:18px;padding:12px 16px}}
-.hint{{font-size:17px;opacity:.92}}
+amp-story-page{{background:{PANEL}}}
+.page{{padding:52px 0 0;align-content:start}}
+amp-img img{{object-fit:cover}}
+.panel{{background:{PANEL};color:#fff;padding:20px 24px 52px}}
+h1{{font-size:28px;line-height:1.4;margin:0 0 10px}}
+p{{font-size:19px;line-height:1.6;margin:0}}
+.hint{{font-size:15px;opacity:.75;margin-top:16px}}
 </style>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":{json.dumps(story['title'],ensure_ascii=False)},"inLanguage":"hi","image":["{BASE_URL}/assets/{slug}/poster.png"],"publisher":{{"@type":"Organization","name":"{PUBLISHER}","logo":{{"@type":"ImageObject","url":"{BASE_URL}/assets/logo.png"}}}}}}</script>
 </head>
@@ -192,21 +315,29 @@ p{{font-size:20px;line-height:1.55;margin:6px 0}}
 </html>
 """
 
-def build():
-    registry = json.loads((ROOT/"content/published.json").read_text(encoding="utf-8")) if (ROOT/"content/published.json").exists() else []
+def build(preview_all=False, out=None):
+    site = Path(out) if out else SITE
+    registry = json.loads((ROOT / "content/published.json").read_text(encoding="utf-8")) \
+        if (ROOT / "content/published.json").exists() else []
     stories = []
     for entry in registry:
-        p = ROOT/"content/stories"/f"{entry['id']}.json"
-        s = json.loads(p.read_text(encoding="utf-8")); s["_date"] = entry["date"]; stories.append(s)
-    if SITE.exists(): shutil.rmtree(SITE)
-    (SITE/"assets").mkdir(parents=True)
-    make_logo(SITE/"assets")
+        s = json.loads((ROOT / "content/stories" / f"{entry['id']}.json").read_text(encoding="utf-8"))
+        s["_date"] = entry["date"]; stories.append(s)
+    if preview_all:  # local preview only; never changes registry/queue
+        for q in sorted((ROOT / "content/queue").glob("*.json")):
+            s = json.loads(q.read_text(encoding="utf-8")); s["_date"] = "preview"; stories.append(s)
+    for s in stories:
+        errs = validate(s)
+        if errs: print(f"WARNING {s['id']}: {'; '.join(errs)}")
+    if site.exists(): shutil.rmtree(site)
+    (site / "assets").mkdir(parents=True)
+    make_logo(site / "assets")
     cards = []
     for s in reversed(stories):
-        make_images(s, SITE/"assets"/s["slug"])
-        d = SITE/"stories"/s["slug"]; d.mkdir(parents=True)
-        (d/"index.html").write_text(story_html(s), encoding="utf-8")
-        cards.append(f"""<a class="card" href="stories/{s['slug']}/"><img src="assets/{s['slug']}/poster.png" alt="{html.escape(s['title'])}" width="720" height="1280"><span>{html.escape(s['title'])}</span></a>""")
+        make_images(s, site / "assets" / s["slug"])
+        d = site / "stories" / s["slug"]; d.mkdir(parents=True)
+        (d / "index.html").write_text(story_html(s), encoding="utf-8")
+        cards.append(f"""<a class="card" href="stories/{s['slug']}/"><img src="assets/{s['slug']}/poster.png" alt="{html.escape(s['title'])}" width="960" height="1280"><span>{html.escape(s['title'])}</span></a>""")
     def page(title, heading, sub, card_list, prefix=""):
         return f"""<!doctype html><html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -217,18 +348,26 @@ def build():
 <nav class="cats"><a href="{prefix}fitness/">फिटनेस</a><a class="tech" href="{prefix}computer-science/">कंप्यूटर साइंस</a></nav>
 <main class="grid">{''.join(card_list) or '<p>पहली स्टोरी जल्द आ रही है।</p>'}</main>
 <footer>{PUBLISHER} • रोज़ शाम 7 बजे नई स्टोरी</footer></body></html>"""
-    (SITE/"index.html").write_text(page(PUBLISHER, "Fit Aur Tech Hindi", "फिटनेस और कंप्यूटर साइंस — रोज़ शाम 7 बजे एक नई हिंदी स्टोरी", cards), encoding="utf-8")
-    for cat, label in (("fitness","फिटनेस"), ("computer-science","कंप्यूटर साइंस")):
-        cat_cards = [f"""<a class="card" href="../stories/{s['slug']}/"><img src="../assets/{s['slug']}/poster.png" alt="{html.escape(s['title'])}" width="720" height="1280"><span>{html.escape(s['title'])}</span></a>""" for s in reversed(stories) if s["category"]==cat]
-        d = SITE/cat; d.mkdir(exist_ok=True)
-        (d/"index.html").write_text(page(label, label, f"{label} की हिंदी Web Stories", cat_cards, prefix="../"), encoding="utf-8")
-    urls = [f"<url><loc>{BASE_URL}/</loc></url>", f"<url><loc>{BASE_URL}/fitness/</loc></url>", f"<url><loc>{BASE_URL}/computer-science/</loc></url>"] + [
-        f"<url><loc>{BASE_URL}/stories/{s['slug']}/</loc><lastmod>{s['_date']}</lastmod></url>" for s in stories]
-    (SITE/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(urls)+"</urlset>\n", encoding="utf-8")
-    (SITE/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n", encoding="utf-8")
-    (SITE/".nojekyll").write_text("", encoding="utf-8")
-    print(f"built {len(stories)} stories -> {SITE}")
+    (site / "index.html").write_text(page(PUBLISHER, "Fit Aur Tech Hindi",
+        "फिटनेस और कंप्यूटर साइंस — रोज़ शाम 7 बजे एक नई हिंदी स्टोरी", cards), encoding="utf-8")
+    for cat, label in (("fitness", "फिटनेस"), ("computer-science", "कंप्यूटर साइंस")):
+        cat_cards = [f"""<a class="card" href="../stories/{s['slug']}/"><img src="../assets/{s['slug']}/poster.png" alt="{html.escape(s['title'])}" width="960" height="1280"><span>{html.escape(s['title'])}</span></a>"""
+                     for s in reversed(stories) if s["category"] == cat]
+        d = site / cat; d.mkdir(exist_ok=True)
+        (d / "index.html").write_text(page(label, label, f"{label} की हिंदी Web Stories", cat_cards, prefix="../"), encoding="utf-8")
+    urls = [f"<url><loc>{BASE_URL}/</loc></url>", f"<url><loc>{BASE_URL}/fitness/</loc></url>",
+            f"<url><loc>{BASE_URL}/computer-science/</loc></url>"] + [
+        f"<url><loc>{BASE_URL}/stories/{s['slug']}/</loc><lastmod>{s['_date']}</lastmod></url>"
+        for s in stories if s["_date"] != "preview"]
+    (site / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(urls) + "</urlset>\n", encoding="utf-8")
+    (site / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n", encoding="utf-8")
+    (site / ".nojekyll").write_text("", encoding="utf-8")
+    print(f"built {len(stories)} stories -> {site}")
     return stories
 
 if __name__ == "__main__":
-    build()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--preview-all", action="store_true", help="also render queued stories (local preview)")
+    ap.add_argument("--out", default=None, help="output dir (default site/)")
+    a = ap.parse_args()
+    build(preview_all=a.preview_all, out=a.out)

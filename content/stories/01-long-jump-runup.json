@@ -1,52 +1,83 @@
 {
  "id": "01-long-jump-runup",
  "slug": "long-jump-runup-start-mark",
- "title": "लॉन्ग जंप का रन-अप एक ही निशान से क्यों शुरू करें?",
+ "title": "लॉन्ग जंप का रन-अप कहाँ से शुरू करें?",
  "category": "fitness",
  "topic": "लॉन्ग जंप रन-अप",
  "example_key": "long-jump-runup-start-mark",
- "symbol": "LJ",
  "colors": [
   "#e65100",
   "#f9a825"
  ],
- "visual": "runway",
- "visual_labels": [
-  "निशान",
-  "लय",
-  "टेकऑफ"
- ],
- "source": "BrianMac Long Jump coaching guide; Michigan State Athletics long jump error correction (run-up consistency, check marks, controlled speed).",
+ "source": "World Athletics long jump discipline page (approach, take-off, foul line): https://worldathletics.org/disciplines/jumps/long-jump ; IAAF Run-Jump-Throw approach/take-off illustrations (visual reference only, own artwork drawn): https://indianathletics.in/wp-content/uploads/2021/02/IAAF-Run-Jump-Throw-1.pdf#page=113",
  "pages": [
   {
-   "heading": "एक ही निशान से शुरुआत",
-   "big": "START MARK",
-   "body": "हर बार अलग जगह से दौड़ोगे तो हर कदम की जगह बदल जाएगी। एक तय निशान से शुरुआत करने पर रन-अप दोहराया जा सकता है।"
+   "scene": "cover",
+   "heading": "लॉन्ग जंप का रन-अप कहाँ से शुरू करें?",
+   "body": "हर बार एक ही तय निशान से शुरू करो। निशान बदला तो हर कदम की जगह बदल जाएगी। शुरुआत के लिए 10–14 कदम का रन-अप काफी है।"
   },
   {
+   "scene": "speed",
    "heading": "नियंत्रित गति, पूरी रफ़्तार नहीं",
-   "big": "CONTROLLED SPEED",
-   "body": "मकसद बोर्ड तक तेज़ लेकिन संभली हुई गति से पहुँचना है। इतनी तेज़ी कि कदम बिखर जाएँ, वह काम की नहीं।"
+   "body": "बोर्ड तक तेज़ लेकिन संभली हुई गति से पहुँचो। आखिरी कदमों में धीमे मत पड़ो — सिर सीधा और नज़र आगे रखो।"
   },
   {
-   "heading": "कदमों की लय एक जैसी रखो",
-   "big": "RHYTHM",
-   "body": "शुरुआत धीरे, फिर धीरे-धीरे गति बढ़ाओ। हर बार कदमों की संख्या और लय एक जैसी रहेगी तो बोर्ड पर पैर सही जगह पड़ेगा।"
+   "scene": "rhythm",
+   "heading": "अपने कदमों की लय पहचानो।",
+   "body": "शुरुआत धीरे, फिर धीरे-धीरे गति बढ़ाओ। कदमों की संख्या और लय हर बार एक जैसी रहेगी तो पैर सही जगह पड़ेगा।"
   },
   {
-   "heading": "टेकऑफ लाइन पर नज़र का खेल",
-   "big": "TAKEOFF LINE",
-   "body": "आखिरी कदमों में बोर्ड को घूरने से गति घटती है। सिर सीधा, नज़र आगे रखो और लय पर भरोसा करो। लाइन पार हुआ तो फाउल।"
+   "scene": "board",
+   "heading": "पैर कहाँ पड़ा?",
+   "body": "टेकऑफ वाला पैर बोर्ड पर सपाट पड़े। लाइन पार हुई तो फाउल। बोर्ड को घूरने से गति घटती है, इसलिए नज़र आगे रखो।"
   },
   {
+   "scene": "mark",
    "heading": "निशान कैसे तय करें?",
-   "big": "4–5 बार जाँचो",
-   "body": "अपने तय कदमों से 4–5 बार रन-अप दोहराओ। पैर बोर्ड से जितना पीछे या आगे पड़े, निशान उतना ही आगे या पीछे खिसकाओ।"
+   "body": "तय कदमों से 4–5 बार रन-अप दोहराओ। पैर बोर्ड से जितना पीछे या आगे पड़े, शुरुआत का निशान उतना ही खिसकाओ।"
   },
   {
+   "scene": "practice",
    "heading": "आज का आसान अभ्यास",
-   "big": "6 रन-अप, बिना कूदे",
    "body": "बिना कूदे 6 बार सिर्फ रन-अप दौड़ो। हर बार देखो कि टेकऑफ वाला पैर बोर्ड के पास एक ही जगह पड़ रहा है या नहीं।"
+  }
+ ],
+ "references": [
+  {
+   "page": 1,
+   "fact": "https://worldathletics.org/disciplines/jumps/long-jump",
+   "visual": "https://indianathletics.in/wp-content/uploads/2021/02/IAAF-Run-Jump-Throw-1.pdf#page=113",
+   "decision": "कवर: निशान के पास जूता और आगे रनवे, शीर्षक नीचे के पैनल में ताकि जूता/निशान न ढके। शुरुआती 10–14 कदम, प्रो के 20–22 कदम नियम नहीं।"
+  },
+  {
+   "page": 2,
+   "fact": "https://worldathletics.org/disciplines/jumps/long-jump",
+   "visual": "https://indianathletics.in/wp-content/uploads/2021/02/IAAF-Run-Jump-Throw-1.pdf#page=113",
+   "decision": "नियंत्रित गति: रनवे पर धावक की आकृति, कोई शब्द चित्र में नहीं।"
+  },
+  {
+   "page": 3,
+   "fact": "https://worldathletics.org/disciplines/jumps/long-jump",
+   "visual": "https://indianathletics.in/wp-content/uploads/2021/02/IAAF-Run-Jump-Throw-1.pdf#page=113",
+   "decision": "लय: ऊपर से रनवे और तीन लगातार फुटप्रिंट, दिशा एक नज़र में; RHYTHM बॉक्स हटाया।"
+  },
+  {
+   "page": 4,
+   "fact": "https://worldathletics.org/disciplines/jumps/long-jump",
+   "visual": "https://indianathletics.in/wp-content/uploads/2021/02/IAAF-Run-Jump-Throw-1.pdf#page=113",
+   "decision": "टेकऑफ बोर्ड क्लोज़-अप: बोर्ड, लाल फाउल ज़ोन, पैर; एक पतला तीर सिर्फ पैर की स्थिति पर, कैप्शन चित्र के बाहर।"
+  },
+  {
+   "page": 5,
+   "fact": "https://worldathletics.org/disciplines/jumps/long-jump",
+   "visual": "https://indianathletics.in/wp-content/uploads/2021/02/IAAF-Run-Jump-Throw-1.pdf#page=113",
+   "decision": "नाप-टेप और मार्कर से निशान खिसकाना दिखाया।"
+  },
+  {
+   "page": 6,
+   "fact": "https://worldathletics.org/disciplines/jumps/long-jump",
+   "visual": "https://indianathletics.in/wp-content/uploads/2021/02/IAAF-Run-Jump-Throw-1.pdf#page=113",
+   "decision": "दोहराए फुटप्रिंट से बिना कूदे रन-अप अभ्यास।"
   }
  ]
 }

@@ -1,52 +1,83 @@
 {
  "id": "02-ram-vs-storage",
  "slug": "phone-ram-vs-storage",
- "title": "फोन में 8 GB RAM और 128 GB स्टोरेज का मतलब क्या है?",
+ "title": "8 GB RAM और 128 GB स्टोरेज में फर्क क्या है?",
  "category": "computer-science",
  "topic": "RAM बनाम स्टोरेज",
  "example_key": "phone-ram-vs-storage",
- "symbol": "RAM",
  "colors": [
   "#1565c0",
   "#00838f"
  ],
- "visual": "phone",
- "visual_labels": [
-  "RAM 8 GB",
-  "ऐप",
-  "स्टोरेज 128 GB"
- ],
- "source": "General computer architecture: RAM is volatile working memory; storage is non-volatile. Checked against standard Android/Google documentation concepts.",
+ "source": "Android Help — free up / check storage on Android (storage holds files; RAM is working memory): https://support.google.com/android/answer/7431795?hl=en-IN",
  "pages": [
   {
-   "heading": "दो अलग-अलग चीज़ें हैं",
-   "big": "8 GB ≠ 128 GB",
-   "body": "RAM और स्टोरेज दोनों GB में लिखे जाते हैं, इसलिए भ्रम होता है। एक काम करने की जगह है, दूसरी सामान रखने की।"
+   "scene": "phone-numbers",
+   "heading": "8 GB RAM और 128 GB स्टोरेज में फर्क क्या है?",
+   "body": "दोनों GB में लिखे जाते हैं, इसलिए भ्रम होता है। एक काम करने की जगह है, दूसरी सामान रखने की।"
   },
   {
-   "heading": "RAM = काम की मेज़",
-   "big": "RAM 8 GB",
-   "body": "जो ऐप अभी खुले हैं, वे RAM में रहते हैं। मेज़ बड़ी होगी तो ज़्यादा ऐप एक साथ खुले रह सकेंगे, बार-बार लोड नहीं होंगे।"
+   "scene": "gallery",
+   "heading": "गैलरी में सेव फोटो",
+   "body": "कैमरे से खींची फोटो स्टोरेज में सेव होती है। फोटो और वीडियो बढ़ने से स्टोरेज भरता है, RAM नहीं।"
   },
   {
-   "heading": "स्टोरेज = अलमारी",
-   "big": "STORAGE 128 GB",
-   "body": "फोटो, वीडियो, ऐप और फाइलें स्टोरेज में सेव रहती हैं। 128 GB मतलब अलमारी में इतनी जगह है।"
+   "scene": "editor",
+   "heading": "वही फोटो एडिटर में खुली",
+   "body": "फोटो एडिट करते समय ऐप RAM में काम करता है। RAM बड़ी होगी तो ज़्यादा ऐप एक साथ खुले रहेंगे, बार-बार लोड नहीं होंगे।"
   },
   {
-   "heading": "फोटो सेव करना",
-   "big": "फोटो → स्टोरेज",
-   "body": "कैमरे से फोटो खींचते ही वह स्टोरेज में सेव होती है। इसलिए फोटो बढ़ने से स्टोरेज भरता है, RAM नहीं।"
+   "scene": "summary",
+   "heading": "मेज़ बनाम अलमारी",
+   "body": "RAM काम की मेज़ है — अभी खुला काम वहाँ रहता है। स्टोरेज अलमारी है — फाइलें वहाँ संभलकर रहती हैं।"
   },
   {
-   "heading": "फोन रीस्टार्ट करने पर",
-   "big": "RAM खाली, फोटो सुरक्षित",
-   "body": "रीस्टार्ट पर RAM खाली हो जाती है, इसलिए खुले ऐप बंद हो जाते हैं। स्टोरेज की फोटो और फाइलें वैसी की वैसी रहती हैं।"
+   "scene": "question",
+   "heading": "फोन रीस्टार्ट करने के बाद सेव फोटो कहाँ रहती है?",
+   "body": "सोचो: रीस्टार्ट पर खुले ऐप बंद हो जाते हैं। तो गैलरी की फोटो का क्या होता है? उत्तर अगले पन्ने पर।"
   },
   {
-   "heading": "छोटा सवाल",
-   "big": "जवाब नीचे है",
-   "body": "सवाल: फोन में जगह खत्म होने की चेतावनी आए तो क्या भरा है — RAM या स्टोरेज? उत्तर: स्टोरेज। पुरानी फाइलें हटाओ या कहीं और रखो।"
+   "scene": "answer",
+   "heading": "उत्तर: फोटो स्टोरेज में सुरक्षित रहती है",
+   "body": "रीस्टार्ट पर RAM खाली होती है, इसलिए ऐप बंद होते हैं। स्टोरेज की फोटो और फाइलें वैसी की वैसी रहती हैं।"
+  }
+ ],
+ "references": [
+  {
+   "page": 1,
+   "fact": "https://support.google.com/android/answer/7431795?hl=en-IN",
+   "visual": "https://support.google.com/android/answer/7431795?hl=en-IN",
+   "decision": "फोन के साथ 8 और 128 के नंबर-बैज, कोई शब्द नहीं।"
+  },
+  {
+   "page": 2,
+   "fact": "https://support.google.com/android/answer/7431795?hl=en-IN",
+   "visual": "https://support.google.com/android/answer/7431795?hl=en-IN",
+   "decision": "अपनी बनाई गैलरी स्क्रीन, सेव फोटो ग्रिड में।"
+  },
+  {
+   "page": 3,
+   "fact": "https://support.google.com/android/answer/7431795?hl=en-IN",
+   "visual": "https://support.google.com/android/answer/7431795?hl=en-IN",
+   "decision": "वही फोटो एडिटर में, स्लाइडर के साथ — RAM में चलता काम।"
+  },
+  {
+   "page": 4,
+   "fact": "https://support.google.com/android/answer/7431795?hl=en-IN",
+   "visual": "https://support.google.com/android/answer/7431795?hl=en-IN",
+   "decision": "मेज़ (RAM) बनाम अलमारी (स्टोरेज) का साफ डायग्राम।"
+  },
+  {
+   "page": 5,
+   "fact": "https://support.google.com/android/answer/7431795?hl=en-IN",
+   "visual": "https://support.google.com/android/answer/7431795?hl=en-IN",
+   "decision": "रीस्टार्ट का गोल तीर, सवाल पैनल में।"
+  },
+  {
+   "page": 6,
+   "fact": "https://support.google.com/android/answer/7431795?hl=en-IN",
+   "visual": "https://support.google.com/android/answer/7431795?hl=en-IN",
+   "decision": "गैलरी में सुरक्षित फोटो और हरा टिक — उत्तर अगले टैप पर।"
   }
  ]
 }
