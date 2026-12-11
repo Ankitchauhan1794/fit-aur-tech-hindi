@@ -1,10 +1,10 @@
-# Reference sheet — 01 Long jump: दौड़ कहाँ से शुरू करें?
+# Reference sheet — 01 Long jump: रन-अप कहाँ से शुरू करें?
 
 | पन्ना | कौन सा दावा है | दावे का सीधा स्रोत | क्या दिखाना है | तस्वीर अपनी है या लाइसेंस |
 |---|---|---|---|---|
-| 1 कवर | दौड़ एक तय शुरुआती निशान से शुरू होती है | https://worldathletics.org/disciplines/jumps/long-jump (approach) | नीचे जूता, पास छोटा निशान, सामने रनवे; शीर्षक पैनल में | अपनी PIL drawing; IAAF PDF p.113 सिर्फ़ दृश्य-संदर्भ |
+| 1 कवर | दौड़ एक तय शुरुआती निशान से शुरू होती है | https://worldathletics.org/disciplines/jumps/long-jump (approach) | जूता पहने पैर, पास पीला शुरुआती निशान, सामने रनवे; शीर्षक panel में, कोई पैराग्राफ नहीं | AI-generated photo (parent prompt, assets-src/longjump-cover.webp); कोई publisher photo नहीं |
 | 2 दो जगहें | शुरुआत निशान से, टेकऑफ आगे बोर्ड पर | वही, approach + take-off + foul line | ऊपर से रनवे, नीचे निशान, ऊपर बोर्ड, पतला दिशा-तीर, HTML लेबल | अपनी drawing |
-| 3 लय | एक ही निशान/लय से कदम दोहराए जा सकते हैं | वही, approach (नियंत्रित गति) | तीन फुटप्रिंट close-up, दिशा साफ | अपनी drawing |
+| 3 लय | एक ही निशान से दो बार दौड़कर लय की तुलना | वही, approach (नियंत्रित गति) | side-view तीन लगातार कदम, हर panel में foot contact | AI-generated photo sequence (assets-src/longjump-rhythm.webp); सफेद अंडाकार footprints हटाए |
 | 4 बोर्ड | कदम बोर्ड के पास पड़ना चाहिए; साथी देखकर बता सकता है | वही, take-off/foul line | बोर्ड+जूता side view, पतला तीर पैर तक | अपनी drawing |
 | 5 क्रम | निशान → लय → बोर्ड जाँच, यही क्रम है | वही | तीन फ्रेम: निशान, रनवे, बोर्ड | अपनी drawing |
 

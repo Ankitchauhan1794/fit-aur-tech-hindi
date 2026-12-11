@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Fit Aur Tech Hindi: validate stories and build static site + AMP Web Stories.
 
-Design v3 (shared generator rules, so the old readability bug cannot return):
-- Every story page: own PIL-drawn scene image on top (no burned-in text,
-  labels or arrows over text; one thin arrow only on the takeoff-board scene),
-  below it a solid dark panel with Hindi heading + short caption in HTML.
-- No big English boxes. Caption (heading+body) <= 280 chars, enforced.
-- Text panel padded away from top player controls and the bottom edge.
-- Poster 960x1280 (3:4), scene art only, no burned-in title text.
-All artwork is drawn here; no external assets, no personal photos.
+Design v4 (shared generator rules, so the old readability bug cannot return):
+- Every story page: scene image full-bleed at the top (own PIL drawing or
+  AI-generated photo from assets-src/, no burned-in text), below it a solid
+  dark panel with Hindi heading + short caption in HTML.
+- No big English boxes, no repeated tap strip. Caption <= 280 chars.
+- Panel bottom-padded for player controls; image touches the top edge.
+- Poster 960x1280 (3:4), cover art/photo only, no burned-in title text.
 """
 import argparse, html, json, os, shutil
 from pathlib import Path
@@ -21,7 +20,12 @@ PANEL = "#14202b"          # solid dark text panel on every page
 SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","sequence",
  "phone-numbers","gallery","editor","summary","question","answer",
  "bicycle-gallery","bicycle-editor","bicycle-saved","bicycle-answer",
- "warmup","cache","log","dns","prep"}
+ "warmup","cache","log","dns","prep","photo-cover","photo-rhythm"}
+# AI-generated photo scenes: scene -> (assets-src file, crop-top fraction, out w, out h)
+PHOTOS = {
+ "photo-cover":  ("longjump-cover.webp",  0.04, 720, 1152),
+ "photo-rhythm": ("longjump-rhythm.webp", 0.03, 720, 1120),
+}
 SCENE_W, SCENE_H = 720, 800
 
 def validate(story, published_ids=(), published_keys=()):
@@ -40,6 +44,8 @@ def validate(story, published_ids=(), published_keys=()):
         n = len(p.get("heading", "")) + len(p.get("body", ""))
         if n > 280: errs.append(f"page {i}: caption {n} chars > 280")
         if not p.get("heading"): errs.append(f"page {i}: missing heading")  # body optional (cover)
+        if p.get("scene") in PHOTOS and not (ROOT / "assets-src" / PHOTOS[p["scene"]][0]).exists():
+            errs.append(f"page {i}: photo missing assets-src/{PHOTOS[p['scene']][0]}")
     blob = " ".join(p.get("heading", "") + " " + p.get("body", "") for p in story["pages"])
     for bad in ("गारंटी", "इलाज होगा", "बीमारी ठीक"):
         if bad in blob and story["category"] == "fitness":
@@ -325,14 +331,40 @@ def draw_scene(story, scene):
         d.polygon([(W*0.20, H*0.85), (W*0.50, H*0.55), (W*0.80, H*0.85)], fill=(255, 255, 255))
     return im
 
+def photo_image(scene):
+    """Load AI photo, crop to target ratio (keeping subject), resize max 720 wide."""
+    from PIL import Image
+    fname, top_frac, tw, th = PHOTOS[scene]
+    im = Image.open(ROOT / "assets-src" / fname).convert("RGB")
+    crop_h = int(im.width * th / tw)
+    top = min(int(im.height * top_frac), im.height - crop_h)
+    return im.crop((0, top, im.width, top + crop_h)).resize((tw, th), Image.LANCZOS)
+
+def page_image_name(scene, i):
+    return f"page-{i}.jpg" if scene in PHOTOS else f"page-{i}.png"
+
+def page_image_size(scene):
+    return (PHOTOS[scene][2], PHOTOS[scene][3]) if scene in PHOTOS else (SCENE_W, SCENE_H)
+
 def make_images(story, img_dir):
     from PIL import Image
     img_dir.mkdir(parents=True, exist_ok=True)
     for i, p in enumerate(story["pages"], 1):
-        draw_scene(story, p["scene"]).save(img_dir / f"page-{i}.png")
-    # poster 960x1280 (3:4): cover scene art only, no burned-in title
-    cover = draw_scene(story, story["pages"][0]["scene"]).resize((1152, 1280), Image.LANCZOS)
-    cover.crop((96, 0, 1056, 1280)).save(img_dir / "poster.png")
+        if p["scene"] in PHOTOS:
+            photo_image(p["scene"]).save(img_dir / f"page-{i}.jpg", quality=82)
+        else:
+            draw_scene(story, p["scene"]).save(img_dir / f"page-{i}.png")
+    # poster 960x1280 (3:4), no burned-in title: cover photo if present, else scene art
+    first = story["pages"][0]["scene"]
+    if first in PHOTOS:
+        im = Image.open(ROOT / "assets-src" / PHOTOS[first][0]).convert("RGB")
+        crop_h = int(im.width * 1280 / 960)
+        top = min(int(im.height * 0.09), im.height - crop_h)
+        im.crop((0, top, im.width, top + crop_h)).resize((960, 1280), Image.LANCZOS)\
+            .save(img_dir / "poster.jpg", quality=82)
+    else:
+        cover = draw_scene(story, first).resize((1152, 1280), Image.LANCZOS)
+        cover.crop((96, 0, 1056, 1280)).save(img_dir / "poster.jpg", quality=82)
 
 def make_logo(img_dir):
     from PIL import Image, ImageDraw, ImageFont
@@ -360,7 +392,7 @@ def story_html(story):
     <amp-story-page id="page-{i+1}">
       <amp-story-grid-layer template="vertical" class="page">
         <div class="scene-wrap">
-          <amp-img src="../../assets/{slug}/page-{i+1}.png" width="{SCENE_W}" height="{SCENE_H}" layout="responsive" alt="{html.escape(story['topic'])}"></amp-img>
+          <amp-img src="../../assets/{slug}/{page_image_name(p['scene'], i+1)}" width="{page_image_size(p['scene'])[0]}" height="{page_image_size(p['scene'])[1]}" layout="responsive" alt="{html.escape(story['topic'])}"></amp-img>
           {chips}
         </div>
         <div class="panel">
@@ -384,7 +416,7 @@ def story_html(story):
 <style amp-custom>
 amp-story{{font-family:'Noto Sans Devanagari',system-ui,sans-serif}}
 amp-story-page{{background:{PANEL}}}
-.page{{padding:52px 0 0;align-content:start}}
+.page{{padding:0;align-content:start}}
 amp-img img{{object-fit:cover}}
 .panel{{background:{PANEL};color:#fff;padding:20px 24px 52px}}
 h1{{font-size:28px;line-height:1.4;margin:0 0 10px}}
@@ -396,12 +428,12 @@ p{{font-size:19px;line-height:1.6;margin:0}}
 .chip-tl{{top:14px;left:14px}} .chip-tr{{top:14px;right:14px}}
 .chip-bl{{bottom:14px;left:14px}} .chip-br{{bottom:14px;right:14px}}
 </style>
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":{json.dumps(story['title'],ensure_ascii=False)},"inLanguage":"hi","image":["{BASE_URL}/assets/{slug}/poster.png"],"publisher":{{"@type":"Organization","name":"{PUBLISHER}","logo":{{"@type":"ImageObject","url":"{BASE_URL}/assets/logo.png"}}}}}}</script>
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":{json.dumps(story['title'],ensure_ascii=False)},"inLanguage":"hi","image":["{BASE_URL}/assets/{slug}/poster.jpg"],"publisher":{{"@type":"Organization","name":"{PUBLISHER}","logo":{{"@type":"ImageObject","url":"{BASE_URL}/assets/logo.png"}}}}}}</script>
 </head>
 <body>
 <amp-story standalone title="{html.escape(story['title'])}" publisher="{PUBLISHER}"
   publisher-logo-src="{BASE_URL}/assets/logo.png"
-  poster-portrait-src="{BASE_URL}/assets/{slug}/poster.png">
+  poster-portrait-src="{BASE_URL}/assets/{slug}/poster.jpg">
 {''.join(pages)}
 </amp-story>
 </body>
@@ -430,7 +462,7 @@ def build(preview_all=False, out=None):
         make_images(s, site / "assets" / s["slug"])
         d = site / "stories" / s["slug"]; d.mkdir(parents=True)
         (d / "index.html").write_text(story_html(s), encoding="utf-8")
-        cards.append(f"""<a class="card" href="stories/{s['slug']}/"><img src="assets/{s['slug']}/poster.png" alt="{html.escape(s['title'])}" width="960" height="1280"><span>{html.escape(s['title'])}</span></a>""")
+        cards.append(f"""<a class="card" href="stories/{s['slug']}/"><img src="assets/{s['slug']}/poster.jpg" alt="{html.escape(s['title'])}" width="960" height="1280"><span>{html.escape(s['title'])}</span></a>""")
     def page(title, heading, sub, card_list, prefix=""):
         return f"""<!doctype html><html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -444,7 +476,7 @@ def build(preview_all=False, out=None):
     (site / "index.html").write_text(page(PUBLISHER, "Fit Aur Tech Hindi",
         "फिटनेस और कंप्यूटर साइंस — रोज़ शाम 7 बजे एक नई हिंदी स्टोरी", cards), encoding="utf-8")
     for cat, label in (("fitness", "फिटनेस"), ("computer-science", "कंप्यूटर साइंस")):
-        cat_cards = [f"""<a class="card" href="../stories/{s['slug']}/"><img src="../assets/{s['slug']}/poster.png" alt="{html.escape(s['title'])}" width="960" height="1280"><span>{html.escape(s['title'])}</span></a>"""
+        cat_cards = [f"""<a class="card" href="../stories/{s['slug']}/"><img src="../assets/{s['slug']}/poster.jpg" alt="{html.escape(s['title'])}" width="960" height="1280"><span>{html.escape(s['title'])}</span></a>"""
                      for s in reversed(stories) if s["category"] == cat]
         d = site / cat; d.mkdir(exist_ok=True)
         (d / "index.html").write_text(page(label, label, f"{label} की हिंदी Web Stories", cat_cards, prefix="../"), encoding="utf-8")

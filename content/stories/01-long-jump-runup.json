@@ -1,7 +1,7 @@
 {
  "id": "01-long-jump-runup",
  "slug": "long-jump-runup-start-mark",
- "title": "लॉन्ग जंप में दौड़ कहाँ से शुरू करें?",
+ "title": "लॉन्ग जंप का रन-अप कहाँ से शुरू करें?",
  "category": "fitness",
  "topic": "लॉन्ग जंप रन-अप",
  "example_key": "long-jump-runup-start-mark",
@@ -12,8 +12,8 @@
  "source": "World Athletics long jump discipline page (approach, take-off, foul line): https://worldathletics.org/disciplines/jumps/long-jump ; IAAF Run-Jump-Throw approach/take-off illustrations (visual reference only, own artwork drawn): https://indianathletics.in/wp-content/uploads/2021/02/IAAF-Run-Jump-Throw-1.pdf#page=113",
  "pages": [
   {
-   "scene": "cover",
-   "heading": "लॉन्ग जंप में दौड़ कहाँ से शुरू करें?",
+   "scene": "photo-cover",
+   "heading": "लॉन्ग जंप का रन-अप कहाँ से शुरू करें?",
    "body": ""
   },
   {
@@ -32,9 +32,9 @@
    ]
   },
   {
-   "scene": "rhythm",
+   "scene": "photo-rhythm",
    "heading": "अपने कदमों की लय पहचानो",
-   "body": "अपने निशान से शुरू करो और देखो कि तुम्हारी दौड़ कैसे बनती है।"
+   "body": "एक ही निशान से दो बार दौड़कर देखो। क्या दोनों बार कदमों की लय एक जैसी थी?"
   },
   {
    "scene": "board",
@@ -52,7 +52,7 @@
    "page": 1,
    "fact": "https://worldathletics.org/disciplines/jumps/long-jump",
    "visual": "https://indianathletics.in/wp-content/uploads/2021/02/IAAF-Run-Jump-Throw-1.pdf#page=113",
-   "decision": "कवर: नीचे जूता, पास छोटा शुरुआती निशान, सामने रनवे; शीर्षक पैनल में, कोई पैराग्राफ नहीं।"
+   "decision": "कवर AI photo: जूता+पीला शुरुआती निशान+सामने रनवे, शीर्षक panel में, कोई पैराग्राफ नहीं। Photo AI-generated (parent prompt), assets-src/longjump-cover.webp"
   },
   {
    "page": 2,
@@ -64,7 +64,7 @@
    "page": 3,
    "fact": "https://worldathletics.org/disciplines/jumps/long-jump",
    "visual": "https://indianathletics.in/wp-content/uploads/2021/02/IAAF-Run-Jump-Throw-1.pdf#page=113",
-   "decision": "तीन फुटप्रिंट close-up, दिशा साफ; पुराना RHYTHM बॉक्स हटाया, सूचना दृश्य देता है।"
+   "decision": "AI photo sequence: side-view तीन लगातार कदम, foot contact हर panel में; सफेद अंडाकार footprints हटाए। assets-src/longjump-rhythm.webp"
   },
   {
    "page": 4,
