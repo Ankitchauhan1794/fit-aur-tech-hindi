@@ -81,3 +81,27 @@
   preview/v5-cover-360x800.png, preview/v5-rhythm-360x800.png.
 - BINARY NOTE: rhythm-step-*.webp also binary; parent browser-upload route needed for
   preview branch, same as cover/rhythm webp. Spend Rs 0.
+
+## v5 RAM preview + weekly method (2026-12-11 night, local only — NOT pushed, NOT live)
+- RAM preview build: preview/site-v5 (7 stories). Screenshots 360x800 mock exact CSS
+  (real AMP player check pending): preview/v5-ram-page1..6-360x800.png +
+  preview/v5-ram-contact-sheet.png. Inspected: same phone + same blue bicycle photo
+  pages 2/3/4/6, gallery (grid) vs editor (dark, crop handles+sliders) distinct,
+  captions in dark panel below, cover no subject, Hindi readable, matras intact.
+- DEFECT FOUND+FIXED page 4 (bicycle-saved): zoom=1.45 made wheels overflow photo
+  frame and phone screen. Fix in scripts/build.py: render big, centre-crop, paste
+  contained in frame; green frame + saved tick. Rebuilt + re-screenshotted, verified.
+- check.py: 7 stories OK, 0 failing. AMP validator RAM: PASS
+  (npx amphtml-validator preview/site-v5/stories/phone-ram-vs-storage/index.html).
+- EDITORIAL_GUIDE.md section 9: weekly topic-selection method (1 fitness + 1 tech
+  question/week, 2 related posts each with link/date/views/likes; growth claim only
+  after views on two dates, single total = "अब तक के views"; own-site cover-open vs
+  last-page, page-level drop-off or unavailable; one-change experiment, first =
+  short run-up clip instead of 3 stills, low data = result open).
+- content/weekly-log.md template added (no invented numbers).
+- content/references/02-ram.md: Branch Education technique refs recorded
+  (7J7X7aZvMXQ memory/DRAM vs SSD, TfhL5kBiQVI cache hierarchy) — method only,
+  own screens/visuals, nothing copied.
+- content/references/01-long-jump.md: fitness video refs gEfSH6u2wrA / WkpPl29jDI4
+  placeholder, browser check pending, nothing invented.
+- Spend Rs 0.

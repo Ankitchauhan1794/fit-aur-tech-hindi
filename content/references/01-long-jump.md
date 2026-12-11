@@ -10,3 +10,7 @@
 
 नोट: कोई तय कदम-संख्या या निशान बदलने की तय दूरी नहीं लिखी — उसके लिए परिस्थिति-विशेष स्रोत नहीं लिया।
 दृश्य-संदर्भ: https://indianathletics.in/wp-content/uploads/2021/02/IAAF-Run-Jump-Throw-1.pdf#page=113 (फोटो इस्तेमाल नहीं हुई)।
+
+## Fitness video references — जाँच बाकी (browser check pending)
+- https://www.youtube.com/watch?v=gEfSH6u2wrA — शुरुआती निशान का सवाल कैसे समझाया गया: ____ (अभी नहीं देखा, कुछ गढ़ा नहीं)
+- https://www.youtube.com/watch?v=WkpPl29jDI4 — शुरुआती कदमों पर ध्यान: ____ (अभी नहीं देखा, कुछ गढ़ा नहीं)

@@ -271,10 +271,24 @@ def draw_scene(story, scene):
                 d.polygon([(x + W*0.30, H*0.475), (x + W*0.325, H*0.50), (x + W*0.30, H*0.525)], fill=(255, 255, 255))
     elif scene in ("bicycle-gallery", "bicycle-saved", "bicycle-answer"):
         phone(d, W*0.24, H*0.06, W*0.52, H*0.88)
-        zoom = 1.45 if scene == "bicycle-saved" else 1.0   # edited photo visibly cropped tighter
-        bicycle_photo(d, W*0.285, H*0.13, W*0.43, H*0.42, zoom=zoom)
         if scene == "bicycle-saved":
+            # Edited (cropped) photo saved back to gallery: crop is CONTAINED in the
+            # photo frame (render big, centre-crop, paste) so wheels never overflow
+            # the frame/phone. Green frame + tick = change saved.
+            from PIL import ImageDraw as _ID
+            fw, fh = int(W*0.43), int(H*0.42)
+            tmp = Image.new("RGB", (int(fw*1.5), int(fh*1.5)))
+            bicycle_photo(_ID.Draw(tmp), 0, 0, tmp.width, tmp.height)
+            cx, cy = tmp.width//2, int(tmp.height*0.58)
+            im.paste(tmp.crop((cx-fw//2, cy-fh//2, cx-fw//2+fw, cy-fh//2+fh)),
+                     (int(W*0.285), int(H*0.13)))
+            d = ImageDraw.Draw(im)
             d.rectangle([W*0.285, H*0.13, W*0.715, H*0.55], outline=(46, 125, 50), width=10)
+            d.ellipse([W*0.635, H*0.155, W*0.705, H*0.215], fill=(46, 125, 50))  # saved tick
+            d.line([(W*0.65, H*0.185), (W*0.665, H*0.198), (W*0.69, H*0.17)],
+                   fill=(255, 255, 255), width=8)
+        else:
+            bicycle_photo(d, W*0.285, H*0.13, W*0.43, H*0.42)
         for r in range(2):
             for c in range(3):
                 x, y = W*0.285 + c*W*0.155, H*(0.60 + r*0.17)
