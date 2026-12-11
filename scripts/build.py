@@ -149,14 +149,14 @@ def story_html(story):
     for i,p in enumerate(story["pages"]):
         pages.append(f"""
     <amp-story-page id="page-{i+1}">
-      <amp-story-grid-layer template="fill">
+      <amp-story-grid-layer template="vertical" class="page">
         <amp-img src="../../assets/{slug}/illustration.png" width="800" height="560" layout="responsive" alt="{html.escape(story['topic'])}"></amp-img>
-      </amp-story-grid-layer>
-      <amp-story-grid-layer template="vertical" class="content">
-        <h1>{html.escape(p['heading'])}</h1>
-        <p class="big">{html.escape(p.get('big',''))}</p>
-        <p>{html.escape(p['body'])}</p>
-        <p class="hint">{'आगे बढ़ने के लिए टैप करो ›' if i < len(story['pages'])-1 else 'बहुत बढ़िया! अभ्यास का उत्तर ऊपर दिया है।'}</p>
+        <div class="content">
+          <h1>{html.escape(p['heading'])}</h1>
+          <p class="big">{html.escape(p.get('big',''))}</p>
+          <p>{html.escape(p['body'])}</p>
+          <p class="hint">{'आगे बढ़ने के लिए टैप करो ›' if i < len(story['pages'])-1 else 'बहुत बढ़िया!'}</p>
+        </div>
       </amp-story-grid-layer>
     </amp-story-page>""")
     return f"""<!doctype html>
@@ -174,10 +174,10 @@ def story_html(story):
 <style amp-custom>
 amp-story{{font-family:'Noto Sans Devanagari',system-ui,sans-serif}}
 amp-story-page{{background:{story['colors'][0]}}}
-.content{{align-content:end;padding:24px 22px 64px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.45)}}
-h1{{font-size:34px;line-height:1.35;margin:0 0 10px}}
-p{{font-size:23px;line-height:1.55;margin:6px 0}}
-.big{{font-size:44px;font-weight:800;line-height:1.3;background:rgba(255,255,255,.94);color:{story['colors'][0]};text-shadow:none;border-radius:18px;padding:12px 16px}}
+.page{{padding:0;align-content:start}}.content{{padding:18px 22px 60px;color:#fff}}amp-img{{max-height:34vh}}amp-img img{{object-fit:cover}}
+h1{{font-size:30px;line-height:1.35;margin:0 0 10px}}
+p{{font-size:20px;line-height:1.55;margin:6px 0}}
+.big{{font-size:32px;font-weight:800;line-height:1.3;background:rgba(255,255,255,.94);color:{story['colors'][0]};text-shadow:none;border-radius:18px;padding:12px 16px}}
 .hint{{font-size:17px;opacity:.92}}
 </style>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":{json.dumps(story['title'],ensure_ascii=False)},"inLanguage":"hi","image":["{BASE_URL}/assets/{slug}/poster.png"],"publisher":{{"@type":"Organization","name":"{PUBLISHER}","logo":{{"@type":"ImageObject","url":"{BASE_URL}/assets/logo.png"}}}}}}</script>
