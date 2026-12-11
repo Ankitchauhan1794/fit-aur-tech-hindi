@@ -23,7 +23,7 @@
    ]
   },
   {
-   "scene": "two-places",
+   "scene": "photo-two-places",
    "heading": "दो अलग जगहें",
    "body": "यहाँ से दौड़ शुरू होती है। आगे बोर्ड पर टेकऑफ होता है।",
    "labels": [
@@ -43,12 +43,12 @@
    "body": "एक ही निशान से दो बार दौड़कर देखो। क्या दोनों बार कदमों की लय एक जैसी थी?"
   },
   {
-   "scene": "board",
+   "scene": "photo-board",
    "heading": "पैर कहाँ पड़ा?",
    "body": "साथी या कोच से कहो कि वह बोर्ड के पास तुम्हारा कदम देखे।"
   },
   {
-   "scene": "sequence",
+   "scene": "photo-sequence",
    "heading": "पूरा क्रम",
    "body": "निशान से शुरू करो → अपनी लय देखो → बोर्ड पर कदम की जगह जाँचो।"
   }
@@ -64,7 +64,7 @@
    "page": 2,
    "fact": "https://worldathletics.org/disciplines/jumps/long-jump",
    "visual": "https://indianathletics.in/wp-content/uploads/2021/02/IAAF-Run-Jump-Throw-1.pdf#page=113",
-   "decision": "ऊपर से रनवे: नीचे शुरुआती निशान, ऊपर टेकऑफ बोर्ड, पतला दिशा-तीर; लेबल HTML chips में, चित्र में नहीं।"
+   "decision": "ChatGPT photo (assets-src/longjump-two-places.webp): ऊपर से रनवे, नीचे पीला शुरुआती निशान, आगे सफेद टेकऑफ बोर्ड+रेत; लेबल HTML chips में, चित्र में कोई text नहीं।"
   },
   {
    "page": 3,
@@ -76,13 +76,13 @@
    "page": 4,
    "fact": "https://worldathletics.org/disciplines/jumps/long-jump",
    "visual": "https://indianathletics.in/wp-content/uploads/2021/02/IAAF-Run-Jump-Throw-1.pdf#page=113",
-   "decision": "बोर्ड+जूता side view, पतला तीर पैर तक, कैप्शन चित्र के बाहर पैनल में।"
+   "decision": "ChatGPT photo (assets-src/longjump-board.webp): बोर्ड पर पूरा जूता flat, साथी/कोच किनारे धुंधला कदम देखता हुआ; कैप्शन panel में, subject नहीं ढकता।"
   },
   {
    "page": 5,
    "fact": "https://worldathletics.org/disciplines/jumps/long-jump",
    "visual": "https://indianathletics.in/wp-content/uploads/2021/02/IAAF-Run-Jump-Throw-1.pdf#page=113",
-   "decision": "तीन फ्रेम: निशान → रनवे → बोर्ड; कोई तय कदम-संख्या/दूरी का दावा नहीं।"
+   "decision": "ChatGPT photo (assets-src/longjump-sequence.webp): तीन panel — निशान के पास जूता → रन-अप कदम → बोर्ड पर टेकऑफ; कोई तय कदम-संख्या/दूरी का दावा नहीं।"
   }
  ]
 }

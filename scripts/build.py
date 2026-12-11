@@ -21,7 +21,8 @@ SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","seque
  "phone-numbers","gallery","editor","summary","question","answer",
  "bicycle-gallery","bicycle-editor","bicycle-saved","bicycle-answer",
  "warmup","cache","log","dns","prep","photo-cover","photo-rhythm","photo-rhythm-steps",
- "photo-ram-cover","photo-ram-gallery","photo-ram-editor","photo-ram-saved"}
+ "photo-ram-cover","photo-ram-gallery","photo-ram-editor","photo-ram-saved",
+ "photo-two-places","photo-board","photo-sequence"}
 # AI-generated photo scenes: scene -> (assets-src file, crop-top fraction, out w, out h)
 PHOTOS = {
  "photo-cover":  ("longjump-cover.webp",  0.04, 720, 1152),
@@ -32,6 +33,10 @@ PHOTOS = {
  "photo-ram-gallery": ("ram-gallery.webp", 0.0, 720, 1120),
  "photo-ram-editor":  ("ram-editor.webp",  0.05, 720, 1120),
  "photo-ram-saved":   ("ram-saved.webp",   0.05, 720, 1120),
+ # Long jump v8: ChatGPT images replace remaining drawn pages 2/4/5.
+ "photo-two-places": ("longjump-two-places.webp", 0.02, 720, 1120),
+ "photo-board":      ("longjump-board.webp",      0.05, 720, 1120),
+ "photo-sequence":   ("longjump-sequence.webp",   0.06, 720, 1120),
 }
 # Rhythm fallback (video unavailable in region): 3 AI step moments stacked.
 STEP_PHOTOS = ["rhythm-step-1.webp", "rhythm-step-2.webp", "rhythm-step-3.webp"]

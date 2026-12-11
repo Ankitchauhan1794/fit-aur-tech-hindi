@@ -162,3 +162,23 @@
   preview/v7-ram-page1..6-360x800.png + preview/v7-ram-contact-sheet.png.
 - Binary webp assets need browser-upload route before any branch push.
 - Spend Rs 0.
+
+## v8 long-jump ChatGPT images (2026-12-12, local only — NOT pushed, NOT live)
+- Remaining drawn pages replaced: p2 "दो अलग जगहें" photo-two-places
+  (assets-src/longjump-two-places.webp, aerial runway, yellow mark bottom,
+  white board+pit ahead; HTML chips टेकऑफ बोर्ड/शुरुआती निशान do not cover
+  mark/board), p4 "पैर कहाँ पड़ा?" photo-board (longjump-board.webp, shoe flat
+  whole on board, coach crouched blurred watching), p5 "पूरा क्रम" photo-sequence
+  (longjump-sequence.webp, 3 panels mark->run-up->board). Hindi headings/captions
+  EXACT unchanged, caption dark panel below image, covers no subject.
+- Images ChatGPT-generated in NEW single chat (Ankit approved): daredevil1794
+  account in cloud browser, https://chatgpt.com/c/6b1c4cdb-ce00-83ec-94c2-319dc3bb8c1d
+  Old chat 6b1c438d... was his other (Ankit Chauhan) account, did not load under
+  daredevil1794. Rule stands: only this one chat for all story images.
+- Generator PHOTOS crops 720x1120 (top_frac .02/.05/.06). check.py: 7 stories OK.
+  AMP validator long-jump: PASS (preview/site-v8/.../index.html).
+- Screenshots 360x800 mock exact CSS (real AMP player pending):
+  preview/v8-longjump-page1..5-360x800.png + v8-longjump-contact-sheet.png.
+  Inspected all 5: Hindi readable, chips clear, shoes/mark/board whole.
+- Binary webp need browser-upload route before push (push_files UTF-8 only).
+- Spend Rs 0.
