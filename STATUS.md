@@ -17,3 +17,30 @@
 - Validation: build OK (1 published; --preview-all renders all 7 to /tmp, registry/queue untouched); amphtml-validator PASS for long-jump and RAM story pages; caption lengths 86–153 chars all stories.
 - Screenshots: preview/ has 360x800 + 390x844 mock-layout screenshots (longjump pages 1/3/4, RAM page 1) — Hindi fully readable, no cut-off. NOTE: real AMP player screenshot failed locally because headless shell cannot reach cdn.ampproject.org (runtime never loaded, pages stacked); mock replicates exact CSS sizes. Real-device/player check still pending after push.
 - Remains: push redesign (build.py + content JSONs + STATUS + .gitignore; NOT preview/ or site/), verify live story pages in real browser/phone, manual workflow_dispatch idempotency test, first scheduled 19:00 IST run, Search Console verify+sitemap, AdSense account check.
+
+## v3 editorial spec run (2026-12-11 night, local only — NOT pushed)
+- EDITORIAL_GUIDE.md added (read guide + last STATUS run note at each run start). Defect log inside:
+  v1 p3 burned-in RHYTHM/labels/arrows + HTML caption over it; white caption invisible on cream;
+  fill-layer crop cut text edges. Honest basis: v1 generator behaviour, no local git history.
+- Long jump now EXACT 5 pages, title "लॉन्ग जंप में दौड़ कहाँ से शुरू करें?", same runway/direction:
+  cover (shoe+start tape+runway, heading only) / two-places (top-down, HTML label chips, thin arrow) /
+  rhythm (3 footprints) / board (side view, thin arrow) / sequence (3 frames). No stride-count claim.
+- RAM now EXACT 6 pages, same phone + blue bicycle photo: phone+8/128 chips / gallery saved /
+  editor crop-handles+sliders / saved cropped in gallery / restart question / answer storage.
+  Gallery vs editor visually distinct (checked screenshots).
+- Repeated tap strip removed from template. Labels are HTML chips, never burned into scenes.
+- Reference sheets: content/references/01-long-jump.md, 02-ram.md (page|claim|source|show|own-licence).
+  Queued 03-07 keep references field (fact/visual/decision).
+- scripts/check.py added + wired into .github/workflows/publish.yml before publish (workflow file
+  cannot be pushed via connector - parent via browser). Local check: 7 stories OK, 0 failing.
+- AMP validator PASS long-jump + RAM. Captions 37-84 chars (LJ), 44-75 (RAM).
+- Screenshots (mock exact CSS; real AMP CDN unreachable in headless shell - real player check pending):
+  preview/v3-longjump-{360x800,390x844}-page1..5.png, preview/v3-ram-390x844-page1..6.png,
+  preview/rhythm-before-after.png (left = reconstruction of v1 defect, right = v3 page 3).
+  Visually inspected: Hindi readable, matras intact, labels clear, no edge cut-off.
+- Queue truly ready: 6 queued (02 RAM 12 Dec ... 07 prep 17 Dec) + 1 published; check.py passes all.
+  Refill after 17 Dec depends on Ankit asking Muse / approving scheduled refill (no free scheduled AI).
+- Automation local tests: check.py pass; earlier idempotent/empty/bad-draft tests pass (v2 note).
+  First scheduled 19:00 IST run + manual dispatch idempotency: pending live.
+- Blockers: Cloudflare not signed in (no Cloudflare preview link); Search Console verify+sitemap
+  pending; AdSense account/approval pending; real phone/AMP-player check pending after push. Spend Rs 0.

@@ -13,71 +13,81 @@
  "pages": [
   {
    "scene": "phone-numbers",
-   "heading": "8 GB RAM और 128 GB स्टोरेज में फर्क क्या है?",
-   "body": "दोनों GB में लिखे जाते हैं, इसलिए भ्रम होता है। एक काम करने की जगह है, दूसरी सामान रखने की।"
+   "heading": "दोनों GB हैं, फिर काम अलग कैसे?",
+   "body": "एक ही फोन, एक ही फोटो से समझते हैं।",
+   "labels": [
+    {
+     "text": "8 GB RAM",
+     "pos": "tl"
+    },
+    {
+     "text": "128 GB स्टोरेज",
+     "pos": "br"
+    }
+   ]
   },
   {
-   "scene": "gallery",
+   "scene": "bicycle-gallery",
    "heading": "गैलरी में सेव फोटो",
-   "body": "कैमरे से खींची फोटो स्टोरेज में सेव होती है। फोटो और वीडियो बढ़ने से स्टोरेज भरता है, RAM नहीं।"
+   "body": "यह फोटो फोन के स्टोरेज में सेव है।"
   },
   {
-   "scene": "editor",
-   "heading": "वही फोटो एडिटर में खुली",
-   "body": "फोटो एडिट करते समय ऐप RAM में काम करता है। RAM बड़ी होगी तो ज़्यादा ऐप एक साथ खुले रहेंगे, बार-बार लोड नहीं होंगे।"
+   "scene": "bicycle-editor",
+   "heading": "वही फोटो एडिटर में",
+   "body": "एडिटर चलाने और फोटो पर काम करने में RAM इस्तेमाल होती है।"
   },
   {
-   "scene": "summary",
-   "heading": "मेज़ बनाम अलमारी",
-   "body": "RAM काम की मेज़ है — अभी खुला काम वहाँ रहता है। स्टोरेज अलमारी है — फाइलें वहाँ संभलकर रहती हैं।"
+   "scene": "bicycle-saved",
+   "heading": "सेव करने के बाद",
+   "body": "सेव की गई फोटो स्टोरेज में रहती है।"
   },
   {
    "scene": "question",
-   "heading": "फोन रीस्टार्ट करने के बाद सेव फोटो कहाँ रहती है?",
-   "body": "सोचो: रीस्टार्ट पर खुले ऐप बंद हो जाते हैं। तो गैलरी की फोटो का क्या होता है? उत्तर अगले पन्ने पर।"
+   "heading": "फोन रीस्टार्ट किया। सेव फोटो अब कहाँ मिलेगी?",
+   "body": ""
   },
   {
-   "scene": "answer",
-   "heading": "उत्तर: फोटो स्टोरेज में सुरक्षित रहती है",
-   "body": "रीस्टार्ट पर RAM खाली होती है, इसलिए ऐप बंद होते हैं। स्टोरेज की फोटो और फाइलें वैसी की वैसी रहती हैं।"
+   "scene": "bicycle-answer",
+   "heading": "उत्तर",
+   "body": "स्टोरेज में। गैलरी खोलकर उसे फिर देख सकते हो।"
   }
  ],
  "references": [
   {
    "page": 1,
    "fact": "https://support.google.com/android/answer/7431795?hl=en-IN",
-   "visual": "https://support.google.com/android/answer/7431795?hl=en-IN",
-   "decision": "फोन के साथ 8 और 128 के नंबर-बैज, कोई शब्द नहीं।"
+   "visual": "own demo phone screen, blue bicycle photo, no notifications/personal photo",
+   "decision": "फोन + 8/128 बैज, लेबल HTML chips में बड़े और साफ।"
   },
   {
    "page": 2,
    "fact": "https://support.google.com/android/answer/7431795?hl=en-IN",
-   "visual": "https://support.google.com/android/answer/7431795?hl=en-IN",
-   "decision": "अपनी बनाई गैलरी स्क्रीन, सेव फोटो ग्रिड में।"
+   "visual": "own demo phone screen, blue bicycle photo, no notifications/personal photo",
+   "decision": "गैलरी ग्रिड में नीली साइकिल की सेव फोटो सबसे ऊपर।"
   },
   {
    "page": 3,
    "fact": "https://support.google.com/android/answer/7431795?hl=en-IN",
-   "visual": "https://support.google.com/android/answer/7431795?hl=en-IN",
-   "decision": "वही फोटो एडिटर में, स्लाइडर के साथ — RAM में चलता काम।"
+   "visual": "own demo phone screen, blue bicycle photo, no notifications/personal photo",
+   "decision": "वही फोटो एडिटर में crop handles + sliders के साथ — गैलरी से साफ अलग।"
   },
   {
    "page": 4,
    "fact": "https://support.google.com/android/answer/7431795?hl=en-IN",
-   "visual": "https://support.google.com/android/answer/7431795?hl=en-IN",
-   "decision": "मेज़ (RAM) बनाम अलमारी (स्टोरेज) का साफ डायग्राम।"
+   "visual": "own demo phone screen, blue bicycle photo, no notifications/personal photo",
+   "decision": "सेव के बाद गैलरी में संपादित (कटी हुई) फोटो, हरा फ्रेम।"
   },
   {
    "page": 5,
    "fact": "https://support.google.com/android/answer/7431795?hl=en-IN",
-   "visual": "https://support.google.com/android/answer/7431795?hl=en-IN",
-   "decision": "रीस्टार्ट का गोल तीर, सवाल पैनल में।"
+   "visual": "own demo phone screen, blue bicycle photo, no notifications/personal photo",
+   "decision": "रीस्टार्ट तीर, सवाल ही पन्ना है।"
   },
   {
    "page": 6,
    "fact": "https://support.google.com/android/answer/7431795?hl=en-IN",
-   "visual": "https://support.google.com/android/answer/7431795?hl=en-IN",
-   "decision": "गैलरी में सुरक्षित फोटो और हरा टिक — उत्तर अगले टैप पर।"
+   "visual": "own demo phone screen, blue bicycle photo, no notifications/personal photo",
+   "decision": "उसी गैलरी में फोटो + टिक, उत्तर स्टोरेज।"
   }
  ]
 }

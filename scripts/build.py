@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fit Aur Tech Hindi: validate stories and build static site + AMP Web Stories.
 
-Design v2 (shared generator rules, so the old readability bug cannot return):
+Design v3 (shared generator rules, so the old readability bug cannot return):
 - Every story page: own PIL-drawn scene image on top (no burned-in text,
   labels or arrows over text; one thin arrow only on the takeoff-board scene),
   below it a solid dark panel with Hindi heading + short caption in HTML.
@@ -18,6 +18,10 @@ SITE = Path(os.environ.get("SITE_DIR", ROOT / "site"))
 BASE_URL = os.environ.get("BASE_URL", "https://ankitchauhan1794.github.io/fit-aur-tech-hindi").rstrip("/")
 PUBLISHER = "Fit Aur Tech Hindi"
 PANEL = "#14202b"          # solid dark text panel on every page
+SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","sequence",
+ "phone-numbers","gallery","editor","summary","question","answer",
+ "bicycle-gallery","bicycle-editor","bicycle-saved","bicycle-answer",
+ "warmup","cache","log","dns","prep"}
 SCENE_W, SCENE_H = 720, 800
 
 def validate(story, published_ids=(), published_keys=()):
@@ -31,15 +35,16 @@ def validate(story, published_ids=(), published_keys=()):
     if not (5 <= len(story["pages"]) <= 7): errs.append("pages must be 5-7")
     for i, p in enumerate(story["pages"], 1):
         if not p.get("scene"): errs.append(f"page {i}: missing scene")
+        elif p["scene"] not in SCENES: errs.append(f"page {i}: unknown scene {p['scene']}")
         if p.get("big"): errs.append(f"page {i}: 'big' box not allowed in design v2")
         n = len(p.get("heading", "")) + len(p.get("body", ""))
         if n > 280: errs.append(f"page {i}: caption {n} chars > 280")
-        if not p.get("heading") or not p.get("body"): errs.append(f"page {i}: missing heading/body")
+        if not p.get("heading"): errs.append(f"page {i}: missing heading")  # body optional (cover)
     blob = " ".join(p.get("heading", "") + " " + p.get("body", "") for p in story["pages"])
     for bad in ("गारंटी", "इलाज होगा", "बीमारी ठीक"):
         if bad in blob and story["category"] == "fitness":
             errs.append(f"fitness claim not allowed: {bad}")
-    if len(blob) < 300: errs.append("story too thin")
+    if len(blob) < 180: errs.append("story too thin")
     return errs
 
 # ---------- own artwork ----------
@@ -108,6 +113,27 @@ def photo_in(d, x, y, w, h):
     d.ellipse([x + w*0.68, y + h*0.08, x + w*0.90, y + h*0.36], fill=(255, 213, 79))  # sun
     d.polygon([(x, y + h), (x + w*0.42, y + h*0.38), (x + w*0.72, y + h)], fill=(46, 125, 50))
     d.polygon([(x + w*0.40, y + h), (x + w*0.74, y + h*0.48), (x + w, y + h)], fill=(27, 94, 32))
+
+
+def bicycle(d, cx, cy, s=1.0, color=(21, 101, 192)):
+    """Simple blue bicycle, side view. s=scale, cy = wheel-centre line."""
+    r = 62 * s; lw = max(4, int(11 * s))
+    x1, x2 = cx - 105 * s, cx + 105 * s
+    for wx in (x1, x2):
+        d.ellipse([wx - r, cy - r, wx + r, cy + r], outline=(38, 50, 64), width=lw)
+        d.ellipse([wx - 8*s, cy - 8*s, wx + 8*s, cy + 8*s], fill=(38, 50, 64))
+    seat = (cx - 45*s, cy - 105*s); head = (cx + 78*s, cy - 100*s); crank = (cx - 5*s, cy - 5*s)
+    for a, b in [(seat, head), (seat, crank), (head, crank), (seat, (x1, cy)), (head, (x2, cy))]:
+        d.line([a, b], fill=color, width=lw)
+    d.line([(seat[0] - 30*s, seat[1] - 8*s), (seat[0] + 28*s, seat[1] - 8*s)], fill=(38, 50, 64), width=lw)  # saddle
+    d.line([(head[0], head[1] - 26*s), (head[0] + 34*s, head[1] - 34*s)], fill=(38, 50, 64), width=lw)      # handlebar
+
+def bicycle_photo(d, x, y, w, h, zoom=1.0):
+    """The same blue-bicycle photo reused across the RAM story."""
+    d.rectangle([x, y, x + w, y + h], fill=(179, 229, 252))
+    d.ellipse([x + w*0.76, y + h*0.06, x + w*0.94, y + h*0.26], fill=(255, 213, 79))
+    d.rectangle([x, y + h*0.78, x + w, y + h], fill=(129, 199, 132))
+    bicycle(d, x + w/2, y + h*0.66, s=(w/340.0) * zoom)
 
 def draw_scene(story, scene):
     from PIL import Image, ImageDraw
@@ -199,6 +225,63 @@ def draw_scene(story, scene):
         photo_in(d, W*0.285, H*0.16, W*0.43, H*0.48)
         d.ellipse([W*0.60, H*0.56, W*0.80, H*0.71], fill=(46, 125, 50))      # tick badge
         d.line([(W*0.645, H*0.635), (W*0.69, H*0.675), (W*0.755, H*0.595)], fill=(255, 255, 255), width=16)
+
+    elif scene == "two-places":                # top-down runway: start -> board
+        d.rectangle([W*0.30, 0, W*0.70, H], fill=(198, 110, 62))
+        d.line([(W*0.30, 0), (W*0.30, H)], fill=(255, 255, 255), width=10)
+        d.line([(W*0.70, 0), (W*0.70, H)], fill=(255, 255, 255), width=10)
+        d.rectangle([W*0.30, H*0.06, W*0.70, H*0.13], fill=(245, 245, 245))   # takeoff board (top)
+        d.rectangle([W*0.30, H*0.13, W*0.70, H*0.16], fill=(211, 47, 47))     # foul zone
+        d.rectangle([W*0.30, H*0.86, W*0.70, H*0.90], fill=(255, 235, 59))    # start tape (bottom)
+        footprint(im, W*0.44, H*0.74, angle=4, s=0.8)
+        footprint(im, W*0.58, H*0.55, angle=-4, s=0.85)
+        footprint(im, W*0.44, H*0.36, angle=4, s=0.9)
+        d.line([(W*0.50, H*0.82), (W*0.50, H*0.20)], fill=(255, 255, 255), width=6)  # thin direction arrow
+        d.polygon([(W*0.50, H*0.175), (W*0.465, H*0.225), (W*0.535, H*0.225)], fill=(255, 255, 255))
+    elif scene == "sequence":                  # 3 frames: mark, runway, board
+        for i in range(3):
+            x = W*(0.04 + i*0.325)
+            d.rounded_rectangle([x, H*0.22, x + W*0.29, H*0.78], radius=24, fill=(255, 248, 225))
+            if i == 0:
+                d.rectangle([x + 18, H*0.62, x + W*0.29 - 18, H*0.665], fill=(255, 235, 59))
+                shoe(d, x + 34, H*0.615, s=0.62, color=(21, 101, 192))
+            elif i == 1:
+                d.rectangle([x + W*0.07, H*0.26, x + W*0.22, H*0.74], fill=(198, 110, 62))
+                footprint(im, x + W*0.125, H*0.62, angle=4, s=0.55)
+                footprint(im, x + W*0.175, H*0.42, angle=-4, s=0.6)
+            else:
+                d.rectangle([x + 14, H*0.58, x + W*0.29 - 14, H*0.74], fill=(198, 110, 62))
+                d.rectangle([x + W*0.16, H*0.58, x + W*0.23, H*0.74], fill=(245, 245, 245))
+                d.rectangle([x + W*0.23, H*0.58, x + W*0.29 - 14, H*0.74], fill=(237, 224, 200))
+                shoe(d, x + 20, H*0.565, s=0.55, color=(21, 101, 192))
+            if i < 2:
+                d.polygon([(x + W*0.30, H*0.475), (x + W*0.325, H*0.50), (x + W*0.30, H*0.525)], fill=(255, 255, 255))
+    elif scene in ("bicycle-gallery", "bicycle-saved", "bicycle-answer"):
+        phone(d, W*0.24, H*0.06, W*0.52, H*0.88)
+        zoom = 1.45 if scene == "bicycle-saved" else 1.0   # edited photo visibly cropped tighter
+        bicycle_photo(d, W*0.285, H*0.13, W*0.43, H*0.42, zoom=zoom)
+        if scene == "bicycle-saved":
+            d.rectangle([W*0.285, H*0.13, W*0.715, H*0.55], outline=(46, 125, 50), width=10)
+        for r in range(2):
+            for c in range(3):
+                x, y = W*0.285 + c*W*0.155, H*(0.60 + r*0.17)
+                d.rounded_rectangle([x, y, x + W*0.135, y + H*0.14], radius=12,
+                                    fill=[(255, 183, 77), (129, 199, 132), (100, 181, 246)][(r + c) % 3])
+        if scene == "bicycle-answer":
+            d.ellipse([W*0.60, H*0.44, W*0.80, H*0.59], fill=(46, 125, 50))
+            d.line([(W*0.645, H*0.515), (W*0.69, H*0.555), (W*0.755, H*0.475)], fill=(255, 255, 255), width=16)
+    elif scene == "bicycle-editor":
+        phone(d, W*0.24, H*0.06, W*0.52, H*0.88, screen=(38, 50, 64))
+        bicycle_photo(d, W*0.30, H*0.15, W*0.40, H*0.40)
+        # crop handles (corners + edge ticks), clearly an editor, not gallery
+        for (hx, hy) in [(0.30, 0.15), (0.70, 0.15), (0.30, 0.55), (0.70, 0.55)]:
+            d.rectangle([W*hx - 16, H*hy - 16, W*hx + 16, H*hy + 16], fill=(255, 255, 255), outline=(21, 101, 192), width=6)
+        d.rectangle([W*0.30, H*0.15, W*0.70, H*0.55], outline=(255, 255, 255), width=5)
+        for i in range(3):  # editor sliders
+            y = H*(0.66 + i*0.09)
+            d.line([(W*0.32, y), (W*0.68, y)], fill=(160, 180, 200), width=8)
+            kx = W*(0.45 + i*0.08)
+            d.ellipse([kx-20, y-20, kx+20, y+20], fill=(255, 213, 79))
     elif scene == "warmup":
         d.rectangle([0, H*0.72, W, H], fill=(120, 170, 90))
         runner(d, W*0.46, H*0.66, s=0.95, color=(27, 94, 32))
@@ -269,15 +352,20 @@ def story_html(story):
     slug = story["slug"]; url = f"{BASE_URL}/stories/{slug}/"
     pages = []
     for i, p in enumerate(story["pages"]):
-        hint = "आगे बढ़ने के लिए टैप करो ›" if i < len(story["pages"]) - 1 else "बहुत बढ़िया!"
+        chips = "".join(
+            f'<span class="chip chip-{html.escape(l.get("pos", "tc"))}">{html.escape(l["text"])}</span>'
+            for l in p.get("labels", []))
+        body = f"<p>{html.escape(p['body'])}</p>" if p.get("body") else ""
         pages.append(f"""
     <amp-story-page id="page-{i+1}">
       <amp-story-grid-layer template="vertical" class="page">
-        <amp-img src="../../assets/{slug}/page-{i+1}.png" width="{SCENE_W}" height="{SCENE_H}" layout="responsive" alt="{html.escape(story['topic'])}"></amp-img>
+        <div class="scene-wrap">
+          <amp-img src="../../assets/{slug}/page-{i+1}.png" width="{SCENE_W}" height="{SCENE_H}" layout="responsive" alt="{html.escape(story['topic'])}"></amp-img>
+          {chips}
+        </div>
         <div class="panel">
           <h1>{html.escape(p['heading'])}</h1>
-          <p>{html.escape(p['body'])}</p>
-          <p class="hint">{hint}</p>
+          {body}
         </div>
       </amp-story-grid-layer>
     </amp-story-page>""")
@@ -301,7 +389,12 @@ amp-img img{{object-fit:cover}}
 .panel{{background:{PANEL};color:#fff;padding:20px 24px 52px}}
 h1{{font-size:28px;line-height:1.4;margin:0 0 10px}}
 p{{font-size:19px;line-height:1.6;margin:0}}
-.hint{{font-size:15px;opacity:.75;margin-top:16px}}
+.scene-wrap{{position:relative}}
+.chip{{position:absolute;background:rgba(20,32,43,.88);color:#fff;font-size:17px;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}}
+.chip-tc{{top:14px;left:50%;transform:translateX(-50%)}}
+.chip-bc{{bottom:14px;left:50%;transform:translateX(-50%)}}
+.chip-tl{{top:14px;left:14px}} .chip-tr{{top:14px;right:14px}}
+.chip-bl{{bottom:14px;left:14px}} .chip-br{{bottom:14px;right:14px}}
 </style>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":{json.dumps(story['title'],ensure_ascii=False)},"inLanguage":"hi","image":["{BASE_URL}/assets/{slug}/poster.png"],"publisher":{{"@type":"Organization","name":"{PUBLISHER}","logo":{{"@type":"ImageObject","url":"{BASE_URL}/assets/logo.png"}}}}}}</script>
 </head>
