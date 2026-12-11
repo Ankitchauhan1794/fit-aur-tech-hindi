@@ -105,3 +105,20 @@
 - content/references/01-long-jump.md: fitness video refs gEfSH6u2wrA / WkpPl29jDI4
   placeholder, browser check pending, nothing invented.
 - Spend Rs 0.
+
+## Fitness references recorded (2026-12-11 night, local only — NOT pushed)
+- content/references/01-long-jump.md: placeholder replaced with V1/V2 findings
+  (own words, nothing copied). V1 gEfSH6u2wrA Jumpers University 16 Apr 2024,
+  views 59,115 + likes 1,008 on 2026-12-11: provisional cone, toes behind mark,
+  no steering strides to board, count takeoff-foot contacts, consistent cluster
+  over ~5 runs, measure back from board; step count by age/skill/speed, most ~12
+  (not a fixed rule, not added to story). V2 WkpPl29jDI4 Outperform 20 Jan 2018,
+  views 375,936 + likes 4,149 on 2026-12-11: first 3-5 steps consistent prep
+  routine, know starting foot before push-off, controlled acceleration.
+- Alignment: cover "शुरुआती निशान" label + rhythm caption (two runs, same mark,
+  rhythm same?) match V1 repeatability. Starting-foot consistency = candidate
+  next fitness story. Current story text unchanged (needs Ankit approval).
+- content/weekly-log.md: first entry 2026-12-11, views labelled "अब तक के views"
+  (single date, NO growth claim), own-site page data unavailable, first
+  experiment = short run-up clip instead of 3 stills, result open.
+- Spend Rs 0.
