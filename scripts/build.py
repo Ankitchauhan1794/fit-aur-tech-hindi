@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fit Aur Tech Hindi: validate stories and build static site + AMP Web Stories.
 
-Design v4 (shared generator rules, so the old readability bug cannot return):
+Design v5 (shared generator rules, so the old readability bug cannot return):
 - Every story page: scene image full-bleed at the top (own PIL drawing or
   AI-generated photo from assets-src/, no burned-in text), below it a solid
   dark panel with Hindi heading + short caption in HTML.
@@ -20,12 +20,15 @@ PANEL = "#14202b"          # solid dark text panel on every page
 SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","sequence",
  "phone-numbers","gallery","editor","summary","question","answer",
  "bicycle-gallery","bicycle-editor","bicycle-saved","bicycle-answer",
- "warmup","cache","log","dns","prep","photo-cover","photo-rhythm"}
+ "warmup","cache","log","dns","prep","photo-cover","photo-rhythm","photo-rhythm-steps"}
 # AI-generated photo scenes: scene -> (assets-src file, crop-top fraction, out w, out h)
 PHOTOS = {
  "photo-cover":  ("longjump-cover.webp",  0.04, 720, 1152),
  "photo-rhythm": ("longjump-rhythm.webp", 0.03, 720, 1120),
 }
+# Rhythm fallback (video unavailable in region): 3 AI step moments stacked.
+STEP_PHOTOS = ["rhythm-step-1.webp", "rhythm-step-2.webp", "rhythm-step-3.webp"]
+STEP_W, STEP_H = 720, 1240   # 3 panels + separators; both shoes kept in every crop
 SCENE_W, SCENE_H = 720, 800
 
 def validate(story, published_ids=(), published_keys=()):
@@ -46,6 +49,10 @@ def validate(story, published_ids=(), published_keys=()):
         if not p.get("heading"): errs.append(f"page {i}: missing heading")  # body optional (cover)
         if p.get("scene") in PHOTOS and not (ROOT / "assets-src" / PHOTOS[p["scene"]][0]).exists():
             errs.append(f"page {i}: photo missing assets-src/{PHOTOS[p['scene']][0]}")
+        if p.get("scene") == "photo-rhythm-steps":
+            for f in STEP_PHOTOS:
+                if not (ROOT / "assets-src" / f).exists():
+                    errs.append(f"page {i}: step photo missing assets-src/{f}")
     blob = " ".join(p.get("heading", "") + " " + p.get("body", "") for p in story["pages"])
     for bad in ("गारंटी", "इलाज होगा", "बीमारी ठीक"):
         if bad in blob and story["category"] == "fitness":
@@ -340,17 +347,34 @@ def photo_image(scene):
     top = min(int(im.height * top_frac), im.height - crop_h)
     return im.crop((0, top, im.width, top + crop_h)).resize((tw, th), Image.LANCZOS)
 
+def rhythm_steps_image():
+    """Stack 3 AI step moments. Crop each 1920x1280 frame to panel ratio
+    keeping BOTH shoes fully inside (shoes sit x 15-64%, y ..89% in sources)."""
+    from PIL import Image
+    panel_h = (STEP_H - 12) // 3
+    out = Image.new("RGB", (STEP_W, STEP_H), (20, 32, 43))
+    for k, f in enumerate(STEP_PHOTOS):
+        im = Image.open(ROOT / "assets-src" / f).convert("RGB")
+        crop_h = int(im.width * panel_h / STEP_W)          # ~1096 of 1280
+        top = min(70, im.height - crop_h)                  # keep shoes (bottom ~89%)
+        panel = im.crop((0, top, im.width, top + crop_h)).resize((STEP_W, panel_h), Image.LANCZOS)
+        out.paste(panel, (0, k * (panel_h + 6)))
+    return out
+
 def page_image_name(scene, i):
-    return f"page-{i}.jpg" if scene in PHOTOS else f"page-{i}.png"
+    return f"page-{i}.jpg" if scene in PHOTOS or scene == "photo-rhythm-steps" else f"page-{i}.png"
 
 def page_image_size(scene):
+    if scene == "photo-rhythm-steps": return (STEP_W, STEP_H)
     return (PHOTOS[scene][2], PHOTOS[scene][3]) if scene in PHOTOS else (SCENE_W, SCENE_H)
 
 def make_images(story, img_dir):
     from PIL import Image
     img_dir.mkdir(parents=True, exist_ok=True)
     for i, p in enumerate(story["pages"], 1):
-        if p["scene"] in PHOTOS:
+        if p["scene"] == "photo-rhythm-steps":
+            rhythm_steps_image().save(img_dir / f"page-{i}.jpg", quality=82)
+        elif p["scene"] in PHOTOS:
             photo_image(p["scene"]).save(img_dir / f"page-{i}.jpg", quality=82)
         else:
             draw_scene(story, p["scene"]).save(img_dir / f"page-{i}.png")
@@ -427,6 +451,8 @@ p{{font-size:19px;line-height:1.6;margin:0}}
 .chip-bc{{bottom:14px;left:50%;transform:translateX(-50%)}}
 .chip-tl{{top:14px;left:14px}} .chip-tr{{top:14px;right:14px}}
 .chip-bl{{bottom:14px;left:14px}} .chip-br{{bottom:14px;right:14px}}
+.chip-marker{{top:56%;right:15%}}
+.chip-marker:after{{content:"";position:absolute;right:-16px;top:60%;border:8px solid transparent;border-left-color:rgba(20,32,43,.88)}}
 </style>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":{json.dumps(story['title'],ensure_ascii=False)},"inLanguage":"hi","image":["{BASE_URL}/assets/{slug}/poster.jpg"],"publisher":{{"@type":"Organization","name":"{PUBLISHER}","logo":{{"@type":"ImageObject","url":"{BASE_URL}/assets/logo.png"}}}}}}</script>
 </head>

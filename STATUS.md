@@ -65,3 +65,19 @@
 - BINARY NOTE: assets-src/*.webp are binary; push_files (UTF-8 only) cannot push them.
   Parent must upload via browser (or other route) before/with code push, else build fails
   on missing photo (validate() now errors if photo file absent). No base64 done.
+
+## v5 cover label + rhythm steps preview (2026-12-11 night, local only — NOT pushed, NOT live)
+- Cover photo kept. HTML chip "शुरुआती निशान" (.chip-marker, top 56% right 15%, pointer
+  to marker) left/above yellow marker; visually verified: does not cover shoe or marker,
+  title only in panel below.
+- Rhythm: video generation unavailable in user's region (not retried). Fallback = 3 AI
+  step moments copied to assets-src/rhythm-step-1.webp / rhythm-step-2.webp (flight) /
+  rhythm-step-3.webp (originals kept). Generator scene photo-rhythm-steps composites
+  720x1240 stacked panels, crop top=70 keeps BOTH shoes fully visible in every panel
+  (visually verified), foot positions clearly change (contact -> flight -> contact).
+  Heading/caption exact as before, caption in dark panel below, covers no shoes.
+- check.py: 7 stories OK. AMP validator long-jump: PASS. Preview build: preview/site-v5.
+- Screenshots 360x800 (mock exact CSS; real AMP player check pending):
+  preview/v5-cover-360x800.png, preview/v5-rhythm-360x800.png.
+- BINARY NOTE: rhythm-step-*.webp also binary; parent browser-upload route needed for
+  preview branch, same as cover/rhythm webp. Spend Rs 0.

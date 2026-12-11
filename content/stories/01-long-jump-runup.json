@@ -14,7 +14,13 @@
   {
    "scene": "photo-cover",
    "heading": "लॉन्ग जंप का रन-अप कहाँ से शुरू करें?",
-   "body": ""
+   "body": "",
+   "labels": [
+    {
+     "text": "शुरुआती निशान",
+     "pos": "marker"
+    }
+   ]
   },
   {
    "scene": "two-places",
@@ -32,7 +38,7 @@
    ]
   },
   {
-   "scene": "photo-rhythm",
+   "scene": "photo-rhythm-steps",
    "heading": "अपने कदमों की लय पहचानो",
    "body": "एक ही निशान से दो बार दौड़कर देखो। क्या दोनों बार कदमों की लय एक जैसी थी?"
   },
@@ -52,7 +58,7 @@
    "page": 1,
    "fact": "https://worldathletics.org/disciplines/jumps/long-jump",
    "visual": "https://indianathletics.in/wp-content/uploads/2021/02/IAAF-Run-Jump-Throw-1.pdf#page=113",
-   "decision": "कवर AI photo: जूता+पीला शुरुआती निशान+सामने रनवे, शीर्षक panel में, कोई पैराग्राफ नहीं। Photo AI-generated (parent prompt), assets-src/longjump-cover.webp"
+   "decision": "कवर AI photo: जूता+पीला शुरुआती निशान+सामने रनवे; HTML chip 'शुरुआती निशान' marker के बाएँ-ऊपर, जूता/marker नहीं ढकता; शीर्षक panel में। assets-src/longjump-cover.webp"
   },
   {
    "page": 2,
@@ -64,7 +70,7 @@
    "page": 3,
    "fact": "https://worldathletics.org/disciplines/jumps/long-jump",
    "visual": "https://indianathletics.in/wp-content/uploads/2021/02/IAAF-Run-Jump-Throw-1.pdf#page=113",
-   "decision": "AI photo sequence: side-view तीन लगातार कदम, foot contact हर panel में; सफेद अंडाकार footprints हटाए। assets-src/longjump-rhythm.webp"
+   "decision": "Video region में unavailable — fallback: तीन AI step moments (assets-src/rhythm-step-1/2/3.webp) stacked, हर panel में दोनों जूते पूरे, foot position बदलती दिखती है; caption panel में, जूतों पर नहीं।"
   },
   {
    "page": 4,
