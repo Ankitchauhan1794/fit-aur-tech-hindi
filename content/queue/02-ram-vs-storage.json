@@ -1,52 +1,93 @@
 {
  "id": "02-ram-vs-storage",
  "slug": "phone-ram-vs-storage",
- "title": "फोन में 8 GB RAM और 128 GB स्टोरेज का मतलब क्या है?",
+ "title": "8 GB RAM और 128 GB स्टोरेज में फर्क क्या है?",
  "category": "computer-science",
  "topic": "RAM बनाम स्टोरेज",
  "example_key": "phone-ram-vs-storage",
- "symbol": "RAM",
  "colors": [
   "#1565c0",
   "#00838f"
  ],
- "visual": "phone",
- "visual_labels": [
-  "RAM 8 GB",
-  "ऐप",
-  "स्टोरेज 128 GB"
- ],
- "source": "General computer architecture: RAM is volatile working memory; storage is non-volatile. Checked against standard Android/Google documentation concepts.",
+ "source": "Android Help — free up / check storage on Android (storage holds files; RAM is working memory): https://support.google.com/android/answer/7431795?hl=en-IN",
  "pages": [
   {
-   "heading": "दो अलग-अलग चीज़ें हैं",
-   "big": "8 GB ≠ 128 GB",
-   "body": "RAM और स्टोरेज दोनों GB में लिखे जाते हैं, इसलिए भ्रम होता है। एक काम करने की जगह है, दूसरी सामान रखने की।"
+   "scene": "photo-ram-cover",
+   "heading": "दोनों GB हैं, फिर काम अलग कैसे?",
+   "body": "एक ही फोन, एक ही फोटो से समझते हैं।",
+   "labels": [
+    {
+     "text": "8 GB RAM",
+     "pos": "tl"
+    },
+    {
+     "text": "128 GB स्टोरेज",
+     "pos": "br"
+    }
+   ]
   },
   {
-   "heading": "RAM = काम की मेज़",
-   "big": "RAM 8 GB",
-   "body": "जो ऐप अभी खुले हैं, वे RAM में रहते हैं। मेज़ बड़ी होगी तो ज़्यादा ऐप एक साथ खुले रह सकेंगे, बार-बार लोड नहीं होंगे।"
+   "scene": "photo-ram-gallery",
+   "heading": "गैलरी में सेव फोटो",
+   "body": "यह फोटो फोन के स्टोरेज में सेव है।"
   },
   {
-   "heading": "स्टोरेज = अलमारी",
-   "big": "STORAGE 128 GB",
-   "body": "फोटो, वीडियो, ऐप और फाइलें स्टोरेज में सेव रहती हैं। 128 GB मतलब अलमारी में इतनी जगह है।"
+   "scene": "photo-ram-editor",
+   "heading": "वही फोटो एडिटर में",
+   "body": "एडिटर चलाने और फोटो पर काम करने में RAM इस्तेमाल होती है।"
   },
   {
-   "heading": "फोटो सेव करना",
-   "big": "फोटो → स्टोरेज",
-   "body": "कैमरे से फोटो खींचते ही वह स्टोरेज में सेव होती है। इसलिए फोटो बढ़ने से स्टोरेज भरता है, RAM नहीं।"
+   "scene": "photo-ram-saved",
+   "heading": "सेव करने के बाद",
+   "body": "सेव की गई फोटो स्टोरेज में रहती है।"
   },
   {
-   "heading": "फोन रीस्टार्ट करने पर",
-   "big": "RAM खाली, फोटो सुरक्षित",
-   "body": "रीस्टार्ट पर RAM खाली हो जाती है, इसलिए खुले ऐप बंद हो जाते हैं। स्टोरेज की फोटो और फाइलें वैसी की वैसी रहती हैं।"
+   "scene": "photo-ram-saved",
+   "heading": "फोन रीस्टार्ट किया। सेव फोटो अब कहाँ मिलेगी?",
+   "body": ""
   },
   {
-   "heading": "छोटा सवाल",
-   "big": "जवाब नीचे है",
-   "body": "सवाल: फोन में जगह खत्म होने की चेतावनी आए तो क्या भरा है — RAM या स्टोरेज? उत्तर: स्टोरेज। पुरानी फाइलें हटाओ या कहीं और रखो।"
+   "scene": "photo-ram-gallery",
+   "heading": "उत्तर",
+   "body": "स्टोरेज में। गैलरी खोलकर उसे फिर देख सकते हो।"
+  }
+ ],
+ "references": [
+  {
+   "page": 1,
+   "fact": "https://support.google.com/android/answer/7431795?hl=en-IN",
+   "visual": "AI-generated image (assets-src/ram-*.webp), no text in image, Hindi in HTML panel below",
+   "decision": "AI कवर: फोन के अंदर desk बनाम shelves; 8/128 लेबल HTML chips में।"
+  },
+  {
+   "page": 2,
+   "fact": "https://support.google.com/android/answer/7431795?hl=en-IN",
+   "visual": "AI-generated image (assets-src/ram-*.webp), no text in image, Hindi in HTML panel below",
+   "decision": "AI गैलरी: नीली साइकिल की सेव फोटो सबसे ऊपर, नीचे thumbnails।"
+  },
+  {
+   "page": 3,
+   "fact": "https://support.google.com/android/answer/7431795?hl=en-IN",
+   "visual": "AI-generated image (assets-src/ram-*.webp), no text in image, Hindi in HTML panel below",
+   "decision": "AI एडिटर: वही नीली साइकिल crop frame + sliders के साथ — गैलरी से साफ अलग।"
+  },
+  {
+   "page": 4,
+   "fact": "https://support.google.com/android/answer/7431795?hl=en-IN",
+   "visual": "AI-generated image (assets-src/ram-*.webp), no text in image, Hindi in HTML panel below",
+   "decision": "AI सेव: संपादित साइकिल फोटो + हरा टिक, गैलरी thumbnails नीचे।"
+  },
+  {
+   "page": 5,
+   "fact": "https://support.google.com/android/answer/7431795?hl=en-IN",
+   "visual": "AI-generated image (assets-src/ram-*.webp), no text in image, Hindi in HTML panel below",
+   "decision": "सवाल पन्ना: सेव वाली AI image फिर से, कैप्शन panel में सवाल।"
+  },
+  {
+   "page": 6,
+   "fact": "https://support.google.com/android/answer/7431795?hl=en-IN",
+   "visual": "AI-generated image (assets-src/ram-*.webp), no text in image, Hindi in HTML panel below",
+   "decision": "उत्तर पन्ना: गैलरी वाली AI image फिर से — फोटो स्टोरेज में मिली।"
   }
  ]
 }
