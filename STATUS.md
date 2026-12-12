@@ -182,3 +182,22 @@
   Inspected all 5: Hindi readable, chips clear, shoes/mark/board whole.
 - Binary webp need browser-upload route before push (push_files UTF-8 only).
 - Spend Rs 0.
+
+## Publish verified + queue-image plan (2026-12-12 ~01:00 IST)
+- Ankit said "publish" 2026-12-12 00:16 IST; improved long-jump story went
+  live, then remaining pages got ChatGPT photos (v8) and were published.
+  Verified as outsider 2026-12-12 ~01:02 IST: live story opens with title
+  "लॉन्ग जंप का रन-अप कहाँ से शुरू करें?" and all 5 page headings/captions;
+  homepage opens. RAM story queued for 2026-12-12 19:00 IST scheduled run;
+  evening verification cron already set (20:06 IST).
+- Queue 13–17 Dec still has drawn scenes. Detailed ChatGPT prompts for all
+  five stories saved: content/chatgpt-prompts-13-17dec.md (one-chat rule,
+  daredevil1794 chat 6b1c4cdb). Next: generate 13 Dec warm-up images first,
+  before its 19:00 publish; then cache/log/DNS/prep in date order.
+
+## Cloudflare Pages deploy (2026-12-12 ~09:48 IST)
+- Cloudflare connector connected; Pages project `fit-aur-tech-hindi` created (free, no card/domain), production branch main, direct upload via API.
+- Live: https://fit-aur-tech-hindi.pages.dev/ — verified outsider curl 200 homepage + long-jump story (title correct) + page-2 image 200. Deployment d9e01d93.
+- Built published-only (1 story); RAM story NOT on Cloudflare yet (queued 2026-12-12 19:00 IST; URL falls back to homepage). GitHub Pages untouched, still 200.
+- Caveats: story jpgs on Cloudflare recompressed to 640px wide (connector argument-size limit); canonical/sitemap URLs inside pages still point to GitHub Pages domain — decide primary domain before Search Console. Daily 19:00 automation still deploys GitHub Pages only; Cloudflare needs redeploy per publish (or Git connect) — not yet automated.
+- Spend Rs 0.

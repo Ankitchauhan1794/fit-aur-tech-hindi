@@ -430,7 +430,7 @@ def make_logo(img_dir):
     im.save(img_dir / "logo.png")
 
 # ---------- pages ----------
-def story_html(story):
+def story_html(story, all_stories=()):
     slug = story["slug"]; url = f"{BASE_URL}/stories/{slug}/"
     pages = []
     for i, p in enumerate(story["pages"]):
@@ -451,6 +451,17 @@ def story_html(story):
         </div>
       </amp-story-grid-layer>
     </amp-story-page>""")
+    others=[o for o in all_stories if o["slug"]!=slug]
+    related=sorted([o for o in others if o["category"]==story["category"]],key=lambda o:o.get("_date",""),reverse=True)+sorted([o for o in others if o["category"]!=story["category"]],key=lambda o:o.get("_date",""),reverse=True)
+    nxt=related[0] if related else None
+    out_url=f"{BASE_URL}/stories/{nxt['slug']}/" if nxt else f"{BASE_URL}/"
+    out_text="अगली स्टोरी देखो" if nxt else "और स्टोरी देखो"
+    pages[-1]=pages[-1].replace("</amp-story-page>", f'<amp-story-page-outlink layout="nodisplay"><a href="{out_url}" title="{html.escape(nxt["title"]) if nxt else PUBLISHER}">{out_text}</a></amp-story-page-outlink></amp-story-page>')
+    comps=[{"type":"heading","text":"और स्टोरी देखो"}]
+    for o in related[:4]:
+        comps.append({"type":"small","title":o["title"],"url":f"{BASE_URL}/stories/{o['slug']}/","image":f"{BASE_URL}/assets/{o['slug']}/poster.jpg"})
+    comps.append({"type":"cta-link","links":[{"text":"सभी स्टोरी — होमपेज","url":f"{BASE_URL}/"}]})
+    bookend=json.dumps({"bookendVersion":"v1.0","shareProviders":[],"components":comps},ensure_ascii=False)
     return f"""<!doctype html>
 <html amp lang="hi">
 <head>
@@ -487,6 +498,7 @@ p{{font-size:19px;line-height:1.6;margin:0}}
   publisher-logo-src="{BASE_URL}/assets/logo.png"
   poster-portrait-src="{BASE_URL}/assets/{slug}/poster.jpg">
 {''.join(pages)}
+<amp-story-bookend layout="nodisplay"><script type="application/json">{bookend}</script></amp-story-bookend>
 </amp-story>
 </body>
 </html>
@@ -509,27 +521,36 @@ def build(preview_all=False, out=None):
     if site.exists(): shutil.rmtree(site)
     (site / "assets").mkdir(parents=True)
     make_logo(site / "assets")
+    stories.sort(key=lambda s:(s['_date']=='preview', s['_date']), reverse=True)
     cards = []
-    for s in reversed(stories):
+    for s in stories:
         make_images(s, site / "assets" / s["slug"])
         d = site / "stories" / s["slug"]; d.mkdir(parents=True)
-        (d / "index.html").write_text(story_html(s), encoding="utf-8")
+        (d / "index.html").write_text(story_html(s, stories), encoding="utf-8")
         cards.append(f"""<a class="card" href="stories/{s['slug']}/"><img src="assets/{s['slug']}/poster.jpg" alt="{html.escape(s['title'])}" width="960" height="1280"><span>{html.escape(s['title'])}</span></a>""")
-    def page(title, heading, sub, card_list, prefix=""):
+    def page(title, heading, sub, card_list, prefix="", extra=""):
         return f"""<!doctype html><html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} | {PUBLISHER}</title>
 <meta name="description" content="फिटनेस और कंप्यूटर साइंस पर रोज़ एक सरल हिंदी Web Story।">
-<style>body{{font-family:'Noto Sans Devanagari',system-ui,sans-serif;margin:0;background:#fff8f0;color:#263238}}header{{padding:28px 20px 8px;text-align:center}}h1{{margin:0;font-size:32px}}p{{color:#546e7a}}.cats{{display:flex;gap:14px;justify-content:center;padding:16px;flex-wrap:wrap}}.cats a{{background:#e65100;color:#fff;text-decoration:none;font-weight:800;font-size:20px;padding:14px 30px;border-radius:999px}}.cats a.tech{{background:#1565c0}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;padding:20px;max-width:900px;margin:auto}}.card{{background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;color:#263238;box-shadow:0 4px 18px rgba(0,0,0,.12)}}.card img{{width:100%;height:auto;display:block}}.card span{{display:block;padding:12px;font-weight:700;line-height:1.45}}footer{{text-align:center;padding:18px;color:#78909c}}</style></head>
+<style>body{{font-family:'Noto Sans Devanagari',system-ui,sans-serif;margin:0;background:#fff8f0;color:#263238}}header{{padding:28px 20px 8px;text-align:center}}h1{{margin:0;font-size:32px}}p{{color:#546e7a}}.cats{{display:flex;gap:14px;justify-content:center;padding:16px;flex-wrap:wrap}}.cats a{{background:#e65100;color:#fff;text-decoration:none;font-weight:800;font-size:20px;padding:14px 30px;border-radius:999px}}.cats a.tech{{background:#1565c0}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;padding:20px;max-width:900px;margin:auto}}.card{{background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;color:#263238;box-shadow:0 4px 18px rgba(0,0,0,.12)}}.card img{{width:100%;height:auto;display:block}}.card span{{display:block;padding:12px;font-weight:700;line-height:1.45}}footer{{text-align:center;padding:18px;color:#78909c}}.hero{{max-width:520px;margin:10px auto;padding:0 20px}}.hero .card span{{font-size:24px}}.badge{{display:inline-block;background:#2e7d32;color:#fff;font-weight:800;border-radius:999px;padding:6px 16px;margin:0 0 10px}}h2{{text-align:center;margin:26px 0 0}}</style></head>
 <body><header><h1>{heading}</h1><p>{sub}</p></header>
 <nav class="cats"><a href="{prefix}fitness/">फिटनेस</a><a class="tech" href="{prefix}computer-science/">कंप्यूटर साइंस</a></nav>
-<main class="grid">{''.join(card_list) or '<p>पहली स्टोरी जल्द आ रही है।</p>'}</main>
+{extra}<main class="grid">{''.join(card_list) or '<p>पहली स्टोरी जल्द आ रही है।</p>'}</main>
 <footer>{PUBLISHER} • रोज़ शाम 7 बजे नई स्टोरी</footer></body></html>"""
+    def card(s, prefix=""):
+        return f'<a class="card" href="{prefix}stories/{s["slug"]}/"><img src="{prefix}assets/{s["slug"]}/poster.jpg" alt="{html.escape(s["title"])}" width="960" height="1280"><span>{html.escape(s["title"])}</span></a>'
+    extra=""
+    if stories:
+        extra=f'<section class="hero"><span class="badge">नई स्टोरी</span>{card(stories[0])}</section>'
+        for cat,label in (("fitness","फिटनेस"),("computer-science","कंप्यूटर साइंस")):
+            cs=[card(s) for s in stories if s["category"]==cat]
+            if cs: extra+=f'<h2>{label}</h2><div class="grid">{"".join(cs)}</div>'
     (site / "index.html").write_text(page(PUBLISHER, "Fit Aur Tech Hindi",
-        "फिटनेस और कंप्यूटर साइंस — रोज़ शाम 7 बजे एक नई हिंदी स्टोरी", cards), encoding="utf-8")
+        "फिटनेस और कंप्यूटर साइंस — रोज़ शाम 7 बजे एक नई हिंदी स्टोरी", [], extra=extra), encoding="utf-8")
     for cat, label in (("fitness", "फिटनेस"), ("computer-science", "कंप्यूटर साइंस")):
         cat_cards = [f"""<a class="card" href="../stories/{s['slug']}/"><img src="../assets/{s['slug']}/poster.jpg" alt="{html.escape(s['title'])}" width="960" height="1280"><span>{html.escape(s['title'])}</span></a>"""
-                     for s in reversed(stories) if s["category"] == cat]
+                     for s in stories if s["category"] == cat]
         d = site / cat; d.mkdir(exist_ok=True)
         (d / "index.html").write_text(page(label, label, f"{label} की हिंदी Web Stories", cat_cards, prefix="../"), encoding="utf-8")
     urls = [f"<url><loc>{BASE_URL}/</loc></url>", f"<url><loc>{BASE_URL}/fitness/</loc></url>",

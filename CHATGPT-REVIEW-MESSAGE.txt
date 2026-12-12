@@ -1,0 +1,17 @@
+ChatGPT, ye mera Hindi Web Stories project hai. Neeche links khol kar dekho aur batao kya change/improve karna chahiye. Apne sujhav point-wise likh kar do taaki main Muse ko bhej sakun.
+
+Site: https://ankitchauhan1794.github.io/fit-aur-tech-hindi/
+Live story: https://ankitchauhan1794.github.io/fit-aur-tech-hindi/stories/long-jump-runup-start-mark/
+Code/repo: https://github.com/Ankitchauhan1794/fit-aur-tech-hindi
+
+Project: "Fit Aur Tech Hindi" — fitness + computer science Hindi Web Stories, roz shaam 7 baje ek story, budget zero, GitHub Pages hosting.
+Live story long jump run-up par hai (5 panne, AI photos, Hindi text alag layer).
+Queue: 12 Dec RAM vs storage, 13 Dec warm-up, 14 Dec browser cache, 15 Dec workout log, 16 Dec DNS, 17 Dec long-jump prep.
+Niyam: saari images ek hi ChatGPT chat mein detailed prompt se, image mein koi text nahi, ek panna ek sawaal, safed Hindi gehre neele panel par.
+
+Review mein ye batao:
+1. Cover aur har panna dekh kar kya turant samajh aata hai, kya nahi?
+2. Photo, headline, caption mein kya improve ho sakta hai?
+3. Google Discover/Search ke liye kya kami hai?
+4. Agli stories ke topics aur image prompts ke sujhav.
+Har sujhav ke saath exact badlaav likho jo Muse seedha lagu kar sake.
