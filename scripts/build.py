@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = Path(os.environ.get("SITE_DIR", ROOT / "site"))
-BASE_URL = os.environ.get("BASE_URL", "https://ankitchauhan1794.github.io/fit-aur-tech-hindi").rstrip("/")
+BASE_URL = os.environ.get("BASE_URL", "https://fit-aur-tech-hindi.pages.dev").rstrip("/")  # Cloudflare = primary
 PUBLISHER = "Fit Aur Tech Hindi"
 PANEL = "#14202b"          # solid dark text panel on every page
 SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","sequence",
@@ -534,11 +534,12 @@ def build(preview_all=False, out=None):
         d = site / "stories" / s["slug"]; d.mkdir(parents=True)
         (d / "index.html").write_text(story_html(s, stories), encoding="utf-8")
         cards.append(f"""<a class="card" href="stories/{s['slug']}/"><img src="assets/{s['slug']}/poster.jpg" alt="{html.escape(s['title'])}" width="960" height="1280"><span>{html.escape(s['title'])}</span></a>""")
-    def page(title, heading, sub, card_list, prefix="", extra=""):
+    def page(title, heading, sub, card_list, prefix="", extra="", path="/"):
         return f"""<!doctype html><html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="फिटनेस और कंप्यूटर साइंस पर रोज़ एक सरल हिंदी Web Story।">
+<link rel="canonical" href="{BASE_URL}{path}">
 <style>body{{font-family:'Noto Sans Devanagari',system-ui,sans-serif;margin:0;background:#fff8f0;color:#263238}}header{{padding:28px 20px 8px;text-align:center}}h1{{margin:0;font-size:32px}}p{{color:#546e7a}}.cats{{display:flex;gap:14px;justify-content:center;padding:16px;flex-wrap:wrap}}.cats a{{background:#e65100;color:#fff;text-decoration:none;font-weight:800;font-size:20px;padding:14px 30px;border-radius:999px}}.cats a.tech{{background:#1565c0}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;padding:20px;max-width:900px;margin:auto}}.card{{background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;color:#263238;box-shadow:0 4px 18px rgba(0,0,0,.12)}}.card img{{width:100%;height:auto;display:block}}.card span{{display:block;padding:12px;font-weight:700;line-height:1.45}}footer{{text-align:center;padding:18px;color:#78909c}}.hero{{max-width:520px;margin:10px auto;padding:0 20px}}.hero .card span{{font-size:24px}}.badge{{display:inline-block;background:#2e7d32;color:#fff;font-weight:800;border-radius:999px;padding:6px 16px;margin:0 0 10px}}h2{{text-align:center;margin:26px 0 0}}</style></head>
 <body><header><h1>{heading}</h1><p>{sub}</p></header>
 <nav class="cats"><a href="{prefix}fitness/">फिटनेस</a><a class="tech" href="{prefix}computer-science/">कंप्यूटर साइंस</a></nav>
@@ -567,7 +568,7 @@ def build(preview_all=False, out=None):
         cat_cards = [f"""<a class="card" href="../stories/{s['slug']}/"><img src="../assets/{s['slug']}/poster.jpg" alt="{html.escape(s['title'])}" width="960" height="1280"><span>{html.escape(s['title'])}</span></a>"""
                      for s in stories if s["category"] == cat]
         d = site / cat; d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(page(f"{label} | {PUBLISHER}", label, f"{label} की हिंदी Web Stories", cat_cards, prefix="../"), encoding="utf-8")
+        (d / "index.html").write_text(page(f"{label} | {PUBLISHER}", label, f"{label} की हिंदी Web Stories", cat_cards, prefix="../", path=f"/{cat}/"), encoding="utf-8")
     urls = [f"<url><loc>{BASE_URL}/</loc></url>", f"<url><loc>{BASE_URL}/fitness/</loc></url>",
             f"<url><loc>{BASE_URL}/computer-science/</loc></url>"] + [
         f"<url><loc>{BASE_URL}/stories/{s['slug']}/</loc><lastmod>{s['_date']}</lastmod></url>"
