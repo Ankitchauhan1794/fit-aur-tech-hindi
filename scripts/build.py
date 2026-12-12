@@ -542,7 +542,7 @@ def build(preview_all=False, out=None):
 <style>body{{font-family:'Noto Sans Devanagari',system-ui,sans-serif;margin:0;background:#fff8f0;color:#263238}}header{{padding:28px 20px 8px;text-align:center}}h1{{margin:0;font-size:32px}}p{{color:#546e7a}}.cats{{display:flex;gap:14px;justify-content:center;padding:16px;flex-wrap:wrap}}.cats a{{background:#e65100;color:#fff;text-decoration:none;font-weight:800;font-size:20px;padding:14px 30px;border-radius:999px}}.cats a.tech{{background:#1565c0}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;padding:20px;max-width:900px;margin:auto}}.card{{background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;color:#263238;box-shadow:0 4px 18px rgba(0,0,0,.12)}}.card img{{width:100%;height:auto;display:block}}.card span{{display:block;padding:12px;font-weight:700;line-height:1.45}}footer{{text-align:center;padding:18px;color:#78909c}}.hero{{max-width:520px;margin:10px auto;padding:0 20px}}.hero .card span{{font-size:24px}}.badge{{display:inline-block;background:#2e7d32;color:#fff;font-weight:800;border-radius:999px;padding:6px 16px;margin:0 0 10px}}h2{{text-align:center;margin:26px 0 0}}</style></head>
 <body><header><h1>{heading}</h1><p>{sub}</p></header>
 <nav class="cats"><a href="{prefix}fitness/">फिटनेस</a><a class="tech" href="{prefix}computer-science/">कंप्यूटर साइंस</a></nav>
-{extra}<main class="grid">{''.join(card_list) or '<p>पहली स्टोरी जल्द आ रही है।</p>'}</main>
+{extra}{('<main class="grid">' + ''.join(card_list) + '</main>') if card_list else ('' if extra else '<main class="grid"><p>पहली स्टोरी जल्द आ रही है।</p></main>')}
 <footer>{PUBLISHER} — हर story official source से जाँचकर, रोज़ शाम 7 बजे नई story</footer></body></html>"""
     def card(s, prefix=""):
         return f'<a class="card" href="{prefix}stories/{s["slug"]}/"><img src="{prefix}assets/{s["slug"]}/poster.jpg" alt="{html.escape(s["title"])}" width="960" height="1280"><span>{html.escape(s["title"])}</span></a>'
@@ -556,7 +556,7 @@ def build(preview_all=False, out=None):
     if queue and not preview_all:
         try:
             nxtq=json.loads(queue[0].read_text(encoding="utf-8"))
-            extra+=f'<p style="text-align:center;font-weight:700">कल शाम 7 बजे: {html.escape(nxtq["title"])}</p>'
+            extra+=f'<p style="text-align:center;font-weight:700">अगली story शाम 7 बजे: {html.escape(nxtq["title"])}</p>'
         except Exception: pass
     today=stories[0]["title"] if stories else ""
     (site / "index.html").write_text(page("Fit Aur Tech Hindi — रोज़ एक हिंदी फिटनेस/टेक Story",
