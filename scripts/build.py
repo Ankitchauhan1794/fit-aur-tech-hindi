@@ -22,7 +22,8 @@ SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","seque
  "bicycle-gallery","bicycle-editor","bicycle-saved","bicycle-answer",
  "warmup","cache","log","dns","prep","photo-cover","photo-rhythm","photo-rhythm-steps",
  "photo-ram-cover","photo-ram-gallery","photo-ram-editor","photo-ram-saved",
- "photo-two-places","photo-board","photo-sequence"}
+ "photo-two-places","photo-board","photo-sequence",
+ "photo-warmup-cover","photo-warmup-jog","photo-warmup-mobility","photo-warmup-drills"}
 # AI-generated photo scenes: scene -> (assets-src file, crop-top fraction, out w, out h)
 PHOTOS = {
  "photo-cover":  ("longjump-cover.webp",  0.04, 720, 1152),
@@ -37,6 +38,11 @@ PHOTOS = {
  "photo-two-places": ("longjump-two-places.webp", 0.02, 720, 1120),
  "photo-board":      ("longjump-board.webp",      0.05, 720, 1120),
  "photo-sequence":   ("longjump-sequence.webp",   0.06, 720, 1120),
+ # Warm-up v9 (13 Dec): ChatGPT images, same athlete/red shoes/track.
+ "photo-warmup-cover":    ("warmup-cover.webp",    0.0, 720, 1120),
+ "photo-warmup-jog":      ("warmup-jog.webp",      0.0, 720, 1120),
+ "photo-warmup-mobility": ("warmup-mobility.webp", 0.0, 720, 1120),
+ "photo-warmup-drills":   ("warmup-drills.webp",   0.0, 720, 1120),
 }
 # Rhythm fallback (video unavailable in region): 3 AI step moments stacked.
 STEP_PHOTOS = ["rhythm-step-1.webp", "rhythm-step-2.webp", "rhythm-step-3.webp"]

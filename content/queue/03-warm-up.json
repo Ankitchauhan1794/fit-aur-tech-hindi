@@ -14,40 +14,40 @@
   {
    "heading": "ठंडे शरीर से सीधी दौड़?",
    "body": "बिना तैयारी तेज़ दौड़ने से शरीर झटका खाता है और लय नहीं बनती। वार्म-अप शरीर को धीरे-धीरे दौड़ के लिए तैयार करता है।",
-   "scene": "warmup"
+   "scene": "photo-warmup-cover"
   },
   {
    "heading": "पहला चरण: हलकी चाल",
    "body": "3–5 मिनट तेज़ चलो या बहुत हलकी जॉगिंग करो। साँस थोड़ी बढ़े, पसीना हलका आए — बस इतना।",
-   "scene": "warmup"
+   "scene": "photo-warmup-jog"
   },
   {
    "heading": "दूसरा चरण: जोड़ हिलाओ",
    "body": "गर्दन, कंधे, कमर, घुटने और टखने धीरे-धीरे घुमाओ। झटके से खींचना नहीं है, बस जोड़ों को जगाना है।",
-   "scene": "warmup"
+   "scene": "photo-warmup-mobility"
   },
   {
    "heading": "तीसरा चरण: दौड़ जैसी हरकत",
    "body": "घुटने हलके उठाकर चलना, एड़ी पीछे ले जाना, छोटे-छोटे कदम — ये हरकतें दौड़ की लय पहले से बना देती हैं।",
-   "scene": "warmup"
+   "scene": "photo-warmup-drills"
   },
   {
    "heading": "फिर मुख्य दौड़",
    "body": "वार्म-अप के बाद भी पहला मिनट आराम से दौड़ो, फिर अपनी गति पकड़ो। शरीर तैयार होगा तो दौड़ आसान लगेगी।",
-   "scene": "warmup"
+   "scene": "photo-warmup-jog"
   },
   {
    "heading": "आज का अभ्यास",
    "body": "आज दौड़ से पहले सिर्फ 5 मिनट वार्म-अप करके देखो और नोट करो कि पहले मिनट की दौड़ कैसी लगी।",
-   "scene": "warmup"
+   "scene": "photo-warmup-drills"
   }
  ],
  "references": [
   {
    "page": "all",
    "fact": "General sports coaching practice: gradual warm-up raises muscle temperature and prepares joints; no medical claims.",
-   "visual": "own PIL diagram, no text in image",
-   "decision": "diagram-led scene on top, Hindi caption in dark panel below (design v2)"
+   "visual": "ChatGPT-generated photos (one-chat rule, daredevil1794 chat 6b1c4cdb), no text in image",
+   "decision": "photo scene on top, Hindi caption in dark panel below; 4 images reused across 6 pages like RAM"
   }
  ]
 }

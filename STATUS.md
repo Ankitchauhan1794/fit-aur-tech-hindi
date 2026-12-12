@@ -201,3 +201,19 @@
 - Built published-only (1 story); RAM story NOT on Cloudflare yet (queued 2026-12-12 19:00 IST; URL falls back to homepage). GitHub Pages untouched, still 200.
 - Caveats: story jpgs on Cloudflare recompressed to 640px wide (connector argument-size limit); canonical/sitemap URLs inside pages still point to GitHub Pages domain — decide primary domain before Search Console. Daily 19:00 automation still deploys GitHub Pages only; Cloudflare needs redeploy per publish (or Git connect) — not yet automated.
 - Spend Rs 0.
+
+## v9 warm-up ChatGPT images (2026-12-12)
+- 13 Dec warm-up story (03-warm-up, 6 pages): 4 ChatGPT images generated in the
+  ONE daredevil1794 chat 6b1c4cdb (cover tying shoelace / light jog / shoulder
+  rolls / high-knee drills; same athlete, red shoes, track, no text in images).
+  Saved assets-src/warmup-{cover,jog,mobility,drills}.webp; pages wired
+  cover/jog/mobility/drills/jog/drills in scripts/build.py photo scenes.
+  Hindi headings/captions unchanged.
+- check.py: 7 stories OK, 0 failing. AMP validator warm-up: PASS
+  (preview/site-v9/stories/warm-up-before-running/index.html).
+- Screenshots 360x800 mock exact CSS: preview/v9-warmup-page1..6-360x800.png
+  + v9-warmup-contact-sheet.png. Inspected all 6: athlete whole, both red
+  shoes visible, caption panel below covers nothing, Hindi readable.
+- Queued for 2026-12-13 19:00 IST publish (not published early). Next image
+  check set: 14 Dec cache story, 2026-12-13 15:38 IST, same one-chat way.
+- Spend Rs 0.
