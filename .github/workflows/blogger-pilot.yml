@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Validate draft JSON (no network)
-        run: python3 blogger-draft.py --input content/blogger/browser-cache.json
+        run: python3 blogger-draft.py --input content/blogger/photo-resizer.json
       - name: Create one unpublished draft
         if: inputs.create_draft
         env:
@@ -25,4 +25,4 @@ jobs:
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
-        run: python3 blogger-draft.py --input content/blogger/browser-cache.json --create-draft
+        run: python3 blogger-draft.py --input content/blogger/photo-resizer.json --create-draft
