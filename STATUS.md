@@ -217,3 +217,19 @@
 - Queued for 2026-12-13 19:00 IST publish (not published early). Next image
   check set: 14 Dec cache story, 2026-12-13 15:38 IST, same one-chat way.
 - Spend Rs 0.
+
+## v10 browser-cache ChatGPT images (2026-12-13)
+- 14 Dec cache story (04-browser-cache, 6 pages): 4 ChatGPT images generated
+  in the ONE daredevil1794 chat 6b1c4cdb (cover fast-load / saved copies /
+  old faded copy / fresh reload; same smartphone, same blue-bicycle website
+  scene, no text in images). Saved assets-src/cache-{cover,saved,old,fresh}.webp;
+  pages wired cover/saved/old/fresh/saved/fresh in scripts/build.py photo scenes.
+  Hindi headings/captions unchanged.
+- check.py: 7 stories OK, 0 failing. AMP validator cache: PASS
+  (preview/site-v10/stories/browser-cache-kya-hai/index.html).
+- Screenshots 360x800 mock exact CSS: preview/v10-cache-page1..6-360x800.png
+  + v10-cache-contact-sheet.png. Inspected all 6: phone whole, bicycle clear,
+  caption panel below covers nothing, Hindi readable.
+- Queued for 2026-12-14 19:00 IST publish (not published early). Next image
+  check set: 15 Dec workout-log story, 2026-12-14 15:38 IST, same one-chat way.
+- Spend Rs 0.
