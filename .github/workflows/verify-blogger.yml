@@ -1,0 +1,23 @@
+name: Verify public Blogger delivery
+on:
+  schedule:
+    - cron: "17 16 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/verify-blogger.yml"
+      - "scripts/verify_blogger.py"
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify recent articles against public posts
+        shell: bash
+        run: |
+          set -o pipefail
+          python3 scripts/verify_blogger.py | tee -a "$GITHUB_STEP_SUMMARY"
