@@ -32,9 +32,11 @@ jobs:
         run: python3 scripts/check.py
       - name: Publish one queued story (schedule/manual only)
         if: github.event_name != 'push'
+        env:
+          REQUEST_DATE: ${{ inputs.date }}
         run: |
-          if [ -n "${{ inputs.date }}" ]; then
-            python3 scripts/publish.py --date "${{ inputs.date }}"
+          if [ -n "$REQUEST_DATE" ]; then
+            python3 scripts/publish.py --date "$REQUEST_DATE"
           else
             python3 scripts/publish.py
           fi
@@ -58,7 +60,8 @@ jobs:
           path: site
       - id: deployment
         uses: actions/deploy-pages@v4
-      - name: Deploy same build to Cloudflare Pages
+      - id: mirror
+        name: Deploy same build to Cloudflare Pages
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -67,8 +70,28 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy site --project-name=fit-aur-tech-hindi --branch=main
-      - name: Verify live homepage
+      - name: Verify deployed feed and latest story
+        env:
+          MIRROR_STATUS: ${{ steps.mirror.outcome }}
         run: |
-          sleep 10
-          curl -fsSL "https://ankitchauhan1794.github.io/fit-aur-tech-hindi/" -o /dev/null && echo "github live OK"
-          curl -fsSL "https://fit-aur-tech-hindi.pages.dev/" -o /dev/null && echo "cloudflare live OK"
+          set -eu
+          latest=$(python3 -c "import json; print(max(json.load(open('content/published.json')), key=lambda s: s['date'])['slug'])")
+          verify() {
+            for file in blogger-feed.json sitemap.xml "stories/$latest/index.html"; do
+              ok=false
+              for attempt in {1..8}; do
+                if curl --max-time 20 -fsSL "$1/$file?build=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" -o "$RUNNER_TEMP/verify" && cmp -s "site/$file" "$RUNNER_TEMP/verify"; then
+                  ok=true
+                  break
+                fi
+                sleep 10
+              done
+              if [ "$ok" != true ]; then echo "::error::Missing or stale $1/$file"; return 1; fi
+            done
+          }
+          verify 'https://ankitchauhan1794.github.io/fit-aur-tech-hindi'
+          if [ "$MIRROR_STATUS" = success ]; then
+            verify 'https://fit-aur-tech-hindi.pages.dev'
+          else
+            echo 'Cloudflare mirror skipped; freshness unverified.' >> "$GITHUB_STEP_SUMMARY"
+          fi
