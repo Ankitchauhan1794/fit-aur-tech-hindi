@@ -13,5 +13,10 @@
   "date": "2026-12-13",
   "id": "03-warm-up",
   "action": "published"
+ },
+ {
+  "date": "2026-12-14",
+  "id": "04-browser-cache",
+  "action": "published"
  }
 ]
