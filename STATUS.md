@@ -233,3 +233,19 @@
 - Queued for 2026-12-14 19:00 IST publish (not published early). Next image
   check set: 15 Dec workout-log story, 2026-12-14 15:38 IST, same one-chat way.
 - Spend Rs 0.
+
+## v11 workout-log ChatGPT images (2026-12-14)
+- 15 Dec workout-log story (05-workout-log, 6 pages): 4 ChatGPT images generated
+  in the ONE daredevil1794 chat 6b1c4cdb (cover notebook+shoes sunrise / hand
+  writing one abstract line / rising bar-chart bars, no numbers / rest day
+  closed notebook+shoes+bottle; same notebook, pen, bench, red shoes, blank
+  ruled lines only, no readable writing/text in images). Saved
+  assets-src/log-{cover,writing,progress,rest}.webp; pages wired
+  cover/writing/progress/progress/rest/writing in scripts/build.py photo scenes.
+  Hindi headings/captions unchanged.
+- check.py: 7 stories OK, 0 failing. AMP validator workout-log: PASS.
+- Screenshots 360x800 inspected all 6: notebook/shoes whole, caption panel
+  below covers nothing, Hindi readable.
+- Queued for 2026-12-15 19:00 IST publish (not published early). Next image
+  check: 16 Dec DNS story, 2026-12-15 15:38 IST, same one-chat way.
+- Spend Rs 0.
