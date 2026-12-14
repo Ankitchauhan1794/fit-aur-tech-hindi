@@ -11,10 +11,11 @@ Design v5 (shared generator rules, so the old readability bug cannot return):
 """
 import argparse, html, json, os, shutil
 from pathlib import Path
+from editorial import blogger_item
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = Path(os.environ.get("SITE_DIR", ROOT / "site"))
-BASE_URL = os.environ.get("BASE_URL", "https://fit-aur-tech-hindi.pages.dev").rstrip("/")  # Cloudflare = primary
+BASE_URL = os.environ.get("BASE_URL", "https://ankitchauhan1794.github.io/fit-aur-tech-hindi").rstrip("/")
 PUBLISHER = "Fit Aur Tech Hindi"
 PANEL = "#14202b"          # solid dark text panel on every page
 SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","sequence",
@@ -556,7 +557,7 @@ def build(preview_all=False, out=None):
 <body><header><h1>{heading}</h1><p>{sub}</p></header>
 <nav class="cats"><a href="{prefix}fitness/">फिटनेस</a><a class="tech" href="{prefix}computer-science/">कंप्यूटर साइंस</a></nav>
 {extra}{('<main class="grid">' + ''.join(card_list) + '</main>') if card_list else ('' if extra else '<main class="grid"><p>पहली स्टोरी जल्द आ रही है।</p></main>')}
-<footer>{PUBLISHER} — हर story official source से जाँचकर, रोज़ शाम 7 बजे नई story</footer></body></html>"""
+<footer>{PUBLISHER} — फिटनेस और कंप्यूटर साइंस, सरल हिंदी में</footer></body></html>"""
     def card(s, prefix=""):
         return f'<a class="card" href="{prefix}stories/{s["slug"]}/"><img src="{prefix}assets/{s["slug"]}/poster.jpg" alt="{html.escape(s["title"])}" width="960" height="1280"><span>{html.escape(s["title"])}</span></a>'
     extra=""
@@ -565,12 +566,6 @@ def build(preview_all=False, out=None):
         for cat,label in (("fitness","फिटनेस"),("computer-science","कंप्यूटर साइंस")):
             cs=[card(s) for s in stories[1:] if s["category"]==cat]
             if cs: extra+=f'<h2>{label}</h2><div class="grid">{"".join(cs)}</div>'
-    queue=sorted((ROOT / "content/queue").glob("*.json"))
-    if queue and not preview_all:
-        try:
-            nxtq=json.loads(queue[0].read_text(encoding="utf-8"))
-            extra+=f'<p style="text-align:center;font-weight:700">अगली story शाम 7 बजे: {html.escape(nxtq["title"])}</p>'
-        except Exception: pass
     today=stories[0]["title"] if stories else ""
     (site / "index.html").write_text(page("Fit Aur Tech Hindi — रोज़ एक हिंदी फिटनेस/टेक Story",
         "रोज़ 1 मिनट में फिटनेस और कंप्यूटर की एक बात, सरल हिंदी में",
@@ -587,6 +582,9 @@ def build(preview_all=False, out=None):
         for s in stories if s["_date"] != "preview"]
     (site / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(urls) + "</urlset>\n", encoding="utf-8")
     (site / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n", encoding="utf-8")
+    feed = [blogger_item(s, BASE_URL) for s in stories
+            if s["_date"] != "preview" and s.get("article") and s.get("trend")]
+    (site / "blogger-feed.json").write_text(json.dumps(feed, ensure_ascii=False), encoding="utf-8")
     (site / ".nojekyll").write_text("", encoding="utf-8")
     print(f"built {len(stories)} stories -> {site}")
     return stories
