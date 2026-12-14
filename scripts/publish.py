@@ -7,6 +7,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).parent))
 from build import ROOT, build, validate
+from editorial import errors
 
 def load(p, default):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
@@ -31,7 +32,11 @@ def main():
     log_path = ROOT/"content/publish-log.json"; log = load(log_path, [])
     for q in queue:
         story = json.loads(q.read_text(encoding="utf-8"))
-        errs = validate(story, published_ids, published_keys)
+        if story.get("trend", {}).get("date_ist") != date:
+            continue
+        errs = validate(story, published_ids, published_keys) + errors(story, date)
+        if any(e["slug"] == story.get("slug") for e in registry):
+            errs.append("duplicate story URL")
         if errs:
             rej = ROOT/"content/rejected"; rej.mkdir(exist_ok=True)
             shutil.move(str(q), rej/q.name)
