@@ -1,7 +1,7 @@
 {
  "id": "06-dns",
  "slug": "dns-website-kaise-khulti-hai",
- "title": "वेबसाइट खोलते समय DNS का काम क्या है?",
+ "title": "DNS क्या है? वेबसाइट खोलते समय DNS का काम सरल हिंदी में",
  "category": "computer-science",
  "topic": "DNS",
  "example_key": "dns-website-kaise-khulti-hai",
@@ -49,5 +49,6 @@
    "visual": "ChatGPT images from the one daredevil1794 chat 6b1c4cdb, no text in image",
    "decision": "photo scene on top, Hindi caption in dark panel below"
   }
- ]
+ ],
+ "description": "DNS क्या है और वेबसाइट खोलते समय DNS का काम क्या होता है? नाम से IP पता खोजने की प्रक्रिया सरल हिंदी Web Story में समझें।"
 }

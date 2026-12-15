@@ -1,7 +1,7 @@
 {
  "id": "07-long-jump-prep",
  "slug": "long-jump-practice-preparation",
- "title": "लंबी कूद के अभ्यास से पहले तैयारी कैसे करें?",
+ "title": "लंबी कूद (Long Jump) के अभ्यास से पहले तैयारी कैसे करें?",
  "category": "fitness",
  "topic": "लंबी कूद तैयारी",
  "example_key": "long-jump-practice-preparation",
@@ -49,5 +49,6 @@
    "visual": "own PIL diagram, no text in image",
    "decision": "diagram-led scene on top, Hindi caption in dark panel below (design v2)"
   }
- ]
+ ],
+ "description": "लंबी कूद के अभ्यास से पहले रनवे, रेत के गड्ढे और वार्म-अप की तैयारी कैसे करें — सरल हिंदी Web Story में चरण-दर-चरण।"
 }

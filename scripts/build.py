@@ -485,8 +485,20 @@ def story_html(story, all_stories=()):
     comps=[{"type":"heading","text":"और स्टोरी देखो"}]
     for o in related[:4]:
         comps.append({"type":"small","title":o["title"],"url":f"{BASE_URL}/stories/{o['slug']}/","image":f"{BASE_URL}/assets/{o['slug']}/poster.jpg"})
-    comps.append({"type":"cta-link","links":[{"text":"सभी स्टोरी — होमपेज","url":f"{BASE_URL}/"}]})
-    bookend=json.dumps({"bookendVersion":"v1.0","shareProviders":[],"components":comps},ensure_ascii=False)
+    comps.append({"type":"cta-link","links":[{"text":"सभी स्टोरी — होमपेज","url":f"{BASE_URL}/"},{"text":"ब्लॉग पर पढ़ें","url":"https://fit-aur-tech-hindi.blogspot.com/"}]})
+    bookend=json.dumps({"bookendVersion":"v1.0","shareProviders":["whatsapp","twitter","email"],"components":comps},ensure_ascii=False)
+    desc = story.get("description") or (story["pages"][0].get("body","") if story.get("pages") else "")
+    desc = (desc or story["title"])[:160]
+    poster = f"{BASE_URL}/assets/{slug}/poster.jpg"
+    date_pub = story.get("_date","")
+    ld = {"@context":"https://schema.org","@type":"Article","headline":story["title"],
+          "description":desc,"inLanguage":"hi","image":[poster],
+          "mainEntityOfPage":{"@type":"WebPage","@id":url},
+          "author":{"@type":"Organization","name":PUBLISHER,"url":BASE_URL+"/"},
+          "publisher":{"@type":"Organization","name":PUBLISHER,
+                       "logo":{"@type":"ImageObject","url":f"{BASE_URL}/assets/logo.png"}}}
+    if len(date_pub)==10 and date_pub[4]=="-":
+        ld["datePublished"]=date_pub; ld["dateModified"]=date_pub
     return f"""<!doctype html>
 <html amp lang="hi">
 <head>
@@ -496,7 +508,18 @@ def story_html(story, all_stories=()):
 <title>{html.escape(story['title'])} | {PUBLISHER}</title>
 <link rel="canonical" href="{url}">
 <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
-<meta name="description" content="{html.escape(story['title'])} — सरल हिंदी में चरण-दर-चरण समझाया गया।">
+<meta name="description" content="{html.escape(desc)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{PUBLISHER}">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:title" content="{html.escape(story['title'])}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{poster}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(story['title'])}">
+<meta name="twitter:description" content="{html.escape(desc)}">
+<meta name="twitter:image" content="{poster}">
 <style amp-boilerplate>body{{-webkit-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-moz-animation:-amp-start 8s steps(1,end) 0s 1 normal both;-ms-animation:-amp-start 8s steps(1,end) 0s 1 normal both;animation:-amp-start 8s steps(1,end) 0s 1 normal both}}@-webkit-keyframes -amp-start{{from{{visibility:hidden}}to{{visibility:visible}}}}@-moz-keyframes -amp-start{{from{{visibility:hidden}}to{{visibility:visible}}}}@-ms-keyframes -amp-start{{from{{visibility:hidden}}to{{visibility:visible}}}}@-o-keyframes -amp-start{{from{{visibility:hidden}}to{{visibility:visible}}}}@keyframes -amp-start{{from{{visibility:hidden}}to{{visibility:visible}}}}</style>
 <noscript><style amp-boilerplate>body{{-webkit-animation:none;-moz-animation:none;-ms-animation:none;animation:none}}</style></noscript>
 <style amp-custom>
@@ -516,7 +539,7 @@ p{{font-size:19px;line-height:1.6;margin:0}}
 .chip-marker{{top:56%;right:15%}}
 .chip-marker:after{{content:"";position:absolute;right:-16px;top:60%;border:8px solid transparent;border-left-color:rgba(20,32,43,.88)}}
 </style>
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":{json.dumps(story['title'],ensure_ascii=False)},"inLanguage":"hi","image":["{BASE_URL}/assets/{slug}/poster.jpg"],"publisher":{{"@type":"Organization","name":"{PUBLISHER}","logo":{{"@type":"ImageObject","url":"{BASE_URL}/assets/logo.png"}}}}}}</script>
+<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 <body>
 <amp-story standalone title="{html.escape(story['title'])}" publisher="{PUBLISHER}"
@@ -557,17 +580,26 @@ def build(preview_all=False, out=None):
         d = site / "stories" / s["slug"]; d.mkdir(parents=True)
         (d / "index.html").write_text(story_html(s, stories), encoding="utf-8")
         cards.append(f"""<a class="card" href="stories/{s['slug']}/"><img src="assets/{s['slug']}/poster.jpg" alt="{html.escape(s['title'])}" width="960" height="1280"><span>{html.escape(s['title'])}</span></a>""")
-    def page(title, heading, sub, card_list, prefix="", extra="", path="/"):
+    def page(title, heading, sub, card_list, prefix="", extra="", path="/", desc="फिटनेस और कंप्यूटर साइंस पर रोज़ एक सरल हिंदी Web Story — दौड़, वार्म-अप, लंबी कूद, RAM, कैश और DNS जैसी बातें 1 मिनट में।"):
         return f"""<!doctype html><html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="फिटनेस और कंप्यूटर साइंस पर रोज़ एक सरल हिंदी Web Story।">
+<meta name="description" content="{desc}">
 <link rel="canonical" href="{BASE_URL}{path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{PUBLISHER}">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{BASE_URL}{path}">
+<meta property="og:image" content="{BASE_URL}/assets/logo.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"{PUBLISHER}","url":"{BASE_URL}/","inLanguage":"hi"}}</script>
 <style>body{{font-family:'Noto Sans Devanagari',system-ui,sans-serif;margin:0;background:#fff8f0;color:#263238}}header{{padding:28px 20px 8px;text-align:center}}h1{{margin:0;font-size:32px}}p{{color:#546e7a}}.cats{{display:flex;gap:14px;justify-content:center;padding:16px;flex-wrap:wrap}}.cats a{{background:#e65100;color:#fff;text-decoration:none;font-weight:800;font-size:20px;padding:14px 30px;border-radius:999px}}.cats a.tech{{background:#1565c0}}.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;padding:20px;max-width:900px;margin:auto}}.card{{background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;color:#263238;box-shadow:0 4px 18px rgba(0,0,0,.12)}}.card img{{width:100%;height:auto;display:block}}.card span{{display:block;padding:12px;font-weight:700;line-height:1.45}}footer{{text-align:center;padding:18px;color:#78909c}}.hero{{max-width:520px;margin:10px auto;padding:0 20px}}.hero .card span{{font-size:24px}}.badge{{display:inline-block;background:#2e7d32;color:#fff;font-weight:800;border-radius:999px;padding:6px 16px;margin:0 0 10px}}h2{{text-align:center;margin:26px 0 0}}</style></head>
 <body><header><h1>{heading}</h1><p>{sub}</p></header>
 <nav class="cats"><a href="{prefix}fitness/">फिटनेस</a><a class="tech" href="{prefix}computer-science/">कंप्यूटर साइंस</a></nav>
 {extra}{('<main class="grid">' + ''.join(card_list) + '</main>') if card_list else ('' if extra else '<main class="grid"><p>पहली स्टोरी जल्द आ रही है।</p></main>')}
-<footer>{PUBLISHER} — हर story official source से जाँचकर, रोज़ शाम 7 बजे नई story</footer><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4e89e1b7c8324e2080f42ede7b7813e6"}}'></script></body></html>"""
+<footer>{PUBLISHER} — हर story official source से जाँचकर, रोज़ शाम 7 बजे नई story · <a href="https://fit-aur-tech-hindi.blogspot.com/">ब्लॉग पढ़ें</a></footer><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4e89e1b7c8324e2080f42ede7b7813e6"}}'></script></body></html>"""
     def card(s, prefix=""):
         return f'<a class="card" href="{prefix}stories/{s["slug"]}/"><img src="{prefix}assets/{s["slug"]}/poster.jpg" alt="{html.escape(s["title"])}" width="960" height="1280"><span>{html.escape(s["title"])}</span></a>'
     extra=""
@@ -591,12 +623,19 @@ def build(preview_all=False, out=None):
         cat_cards = [f"""<a class="card" href="../stories/{s['slug']}/"><img src="../assets/{s['slug']}/poster.jpg" alt="{html.escape(s['title'])}" width="960" height="1280"><span>{html.escape(s['title'])}</span></a>"""
                      for s in stories if s["category"] == cat]
         d = site / cat; d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(page(f"{label} | {PUBLISHER}", label, f"{label} की हिंदी Web Stories", cat_cards, prefix="../", path=f"/{cat}/"), encoding="utf-8")
-    urls = [f"<url><loc>{BASE_URL}/</loc></url>", f"<url><loc>{BASE_URL}/fitness/</loc></url>",
-            f"<url><loc>{BASE_URL}/computer-science/</loc></url>"] + [
-        f"<url><loc>{BASE_URL}/stories/{s['slug']}/</loc><lastmod>{s['_date']}</lastmod></url>"
+        cat_desc = ("दौड़, वार्म-अप, लंबी कूद और वर्कआउट पर सरल हिंदी Web Stories — रोज़ शाम 7 बजे नई story।"
+                    if cat=="fitness" else
+                    "RAM, स्टोरेज, ब्राउज़र कैश और DNS जैसी कंप्यूटर बातें सरल हिंदी Web Stories में — रोज़ शाम 7 बजे नई story।")
+        (d / "index.html").write_text(page(f"{label} की हिंदी Web Stories | {PUBLISHER}", label, f"{label} की हिंदी Web Stories", cat_cards, prefix="../", path=f"/{cat}/", desc=cat_desc), encoding="utf-8")
+    latest = max([s["_date"] for s in stories if s["_date"] != "preview"], default="")
+    lm = f"<lastmod>{latest}</lastmod>" if latest else ""
+    urls = [f"<url><loc>{BASE_URL}/</loc>{lm}</url>", f"<url><loc>{BASE_URL}/fitness/</loc>{lm}</url>",
+            f"<url><loc>{BASE_URL}/computer-science/</loc>{lm}</url>"] + [
+        f"<url><loc>{BASE_URL}/stories/{s['slug']}/</loc><lastmod>{s['_date']}</lastmod>"
+        f"<image:image><image:loc>{BASE_URL}/assets/{s['slug']}/poster.jpg</image:loc>"
+        f"<image:title>{html.escape(s['title'])}</image:title></image:image></url>"
         for s in stories if s["_date"] != "preview"]
-    (site / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(urls) + "</urlset>\n", encoding="utf-8")
+    (site / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' + "".join(urls) + "</urlset>\n", encoding="utf-8")
     (site / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n", encoding="utf-8")
     (site / ".nojekyll").write_text("", encoding="utf-8")
     (site / "googleb23e261f5af81397.html").write_text("google-site-verification: googleb23e261f5af81397.html", encoding="utf-8")
