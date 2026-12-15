@@ -49,5 +49,30 @@
  "slug": "workout-log-kaise-rakhen",
  "source": "General training practice: recording sessions enables progressive overload tracking.",
  "title": "वर्कआउट लॉग रखने से प्रगति कैसे दिखती है?",
- "topic": "वर्कआउट लॉग"
+ "topic": "वर्कआउट लॉग",
+ "trend": {
+  "date_ist": "2026-12-15",
+  "query": "workout log app India",
+  "signal": "15 Dec 2026 India Health & Fitness paid chart: Fitness Buddy+ Gym Workout Log rose to #19 (+2); Hevy - Gym Tracker Workout Log at #8 in top-grossing chart",
+  "evidence_url": "https://storelift.net/charts/in/health-fitness/paid/",
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+ },
+ "article": {
+  "title": "वर्कआउट लॉग रखने से प्रगति कैसे दिखती है?",
+  "intro": "पिछले हफ्ते कितनी दौड़ लगाई थी, यह याद रखना मुश्किल होता है। एक साधारण वर्कआउट लॉग आपकी प्रगति को आँखों के सामने रख देता है — बिना किसी महंगे ऐप के, एक कॉपी या फोन के नोट से भी।",
+  "sections": [
+   {
+    "heading": "लॉग में क्या लिखें?",
+    "body": "बस चार चीज़ें लिखें: तारीख, क्या किया, कितनी देर या कितने सेट, और कैसा महसूस हुआ। इतना लिखने में एक मिनट से भी कम लगता है, और यही जानकारी आगे चलकर सबसे काम आती है।"
+   },
+   {
+    "heading": "छोटी बढ़ोतरी कैसे तय हो?",
+    "body": "पिछली बार 20 मिनट दौड़े थे तो इस बार 22 मिनट का लक्ष्य साफ़ दिखता है। बिना लॉग के बढ़ोतरी अंदाज़े से होती है, और अंदाज़ा अक्सर या तो बहुत ज़्यादा होता है या बहुत कम।"
+   },
+   {
+    "heading": "रुकी हुई प्रगति और आराम के दिन",
+    "body": "तीन हफ्ते से वही दूरी और वही समय है, तो लॉग बता देगा कि कुछ बदलना होगा — गति, आराम या अभ्यास का तरीका। जिस दिन आराम किया, वह भी लिखें, ताकि थकान की असली वजह समझ आए।"
+   }
+  ]
+ }
 }

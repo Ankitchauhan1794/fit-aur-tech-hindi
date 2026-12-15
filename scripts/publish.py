@@ -51,29 +51,8 @@ def main():
         log_path.write_text(json.dumps(log, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"published {story['id']} for {date}")
         build(); return 0
-    # Legacy queue fallback: stories queued before the trend-evidence contract
-    # (no trend/article fields) still publish on schedule, oldest first, after
-    # the same validate() checks. Trend-dated stories above keep priority.
-    for q in queue:
-        if not q.exists():
-            continue
-        story = json.loads(q.read_text(encoding="utf-8"))
-        if story.get("trend"):
-            continue
-        errs = validate(story, published_ids, published_keys)
-        if any(e["slug"] == story.get("slug") for e in registry):
-            errs.append("duplicate story URL")
-        if errs:
-            print(f"legacy queue story {story.get('id')} not publishable: {'; '.join(errs)}")
-            continue
-        dest = ROOT/"content/stories"/f"{story['id']}.json"
-        shutil.move(str(q), dest)
-        registry.append({"id": story["id"], "slug": story["slug"], "date": date})
-        reg_path.write_text(json.dumps(registry, ensure_ascii=False, indent=1), encoding="utf-8")
-        log.append({"date": date, "id": story["id"], "action": "published", "route": "legacy-queue"})
-        log_path.write_text(json.dumps(log, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"published {story['id']} for {date} (legacy queue)")
-        build(); return 0
+    log.append({"date": date, "action": "skipped", "reason": "no queued story with dated trend evidence, companion article and separate factual source for this date"})
+    log_path.write_text(json.dumps(log, ensure_ascii=False, indent=1), encoding="utf-8")
     print("no valid story in queue; nothing published"); build(); return 0
 
 if __name__ == "__main__":
