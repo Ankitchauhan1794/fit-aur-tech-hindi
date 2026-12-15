@@ -11,6 +11,7 @@ Design v5 (shared generator rules, so the old readability bug cannot return):
 """
 import argparse, html, json, os, shutil
 from pathlib import Path
+from editorial import blogger_item, errors as editorial_errors
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = Path(os.environ.get("SITE_DIR", ROOT / "site"))
@@ -544,6 +545,10 @@ def build(preview_all=False, out=None):
         if errs: print(f"WARNING {s['id']}: {'; '.join(errs)}")
     if site.exists(): shutil.rmtree(site)
     (site / "assets").mkdir(parents=True)
+    feed = [blogger_item(s, BASE_URL) for s in stories
+            if s["_date"] != "preview" and not editorial_errors(s, s["_date"])]
+    (site / "blogger-feed.json").write_text(
+        json.dumps(feed, ensure_ascii=False), encoding="utf-8")
     make_logo(site / "assets")
     stories.sort(key=lambda s:(s['_date']=='preview', s['_date']), reverse=True)
     cards = []
