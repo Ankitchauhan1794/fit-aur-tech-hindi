@@ -1,22 +1,28 @@
 [
  {
+  "action": "published",
   "date": "2026-12-11",
-  "id": "01-long-jump-runup",
-  "action": "published"
+  "id": "01-long-jump-runup"
  },
  {
+  "action": "published",
   "date": "2026-12-12",
-  "id": "02-ram-vs-storage",
-  "action": "published"
+  "id": "02-ram-vs-storage"
  },
  {
+  "action": "published",
   "date": "2026-12-13",
-  "id": "03-warm-up",
-  "action": "published"
+  "id": "03-warm-up"
  },
  {
+  "action": "published",
   "date": "2026-12-14",
-  "id": "04-browser-cache",
-  "action": "published"
+  "id": "04-browser-cache"
+ },
+ {
+  "action": "published",
+  "date": "2026-12-15",
+  "id": "05-workout-log",
+  "route": "legacy-queue"
  }
 ]
