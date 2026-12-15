@@ -557,7 +557,7 @@ def build(preview_all=False, out=None):
 <body><header><h1>{heading}</h1><p>{sub}</p></header>
 <nav class="cats"><a href="{prefix}fitness/">फिटनेस</a><a class="tech" href="{prefix}computer-science/">कंप्यूटर साइंस</a></nav>
 {extra}{('<main class="grid">' + ''.join(card_list) + '</main>') if card_list else ('' if extra else '<main class="grid"><p>पहली स्टोरी जल्द आ रही है।</p></main>')}
-<footer>{PUBLISHER} — फिटनेस और कंप्यूटर साइंस, सरल हिंदी में</footer></body></html>"""
+<footer>{PUBLISHER} — फिटनेस और कंप्यूटर साइंस, सरल हिंदी में</footer><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4e89e1b7c8324e2080f42ede7b7813e6"}}'></script></body></html>"""
     def card(s, prefix=""):
         return f'<a class="card" href="{prefix}stories/{s["slug"]}/"><img src="{prefix}assets/{s["slug"]}/poster.jpg" alt="{html.escape(s["title"])}" width="960" height="1280"><span>{html.escape(s["title"])}</span></a>'
     extra=""
