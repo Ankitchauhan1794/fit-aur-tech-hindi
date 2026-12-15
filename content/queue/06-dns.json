@@ -14,40 +14,40 @@
   {
    "heading": "नाम लिखते हो, पता चाहिए",
    "body": "तुम वेबसाइट का नाम लिखते हो, लेकिन कंप्यूटर को उसका नंबर वाला पता (IP address) चाहिए। नाम से पता खोजने का काम DNS करता है।",
-   "scene": "dns"
+   "scene": "photo-dns-cover"
   },
   {
    "heading": "पहला कदम: नाम भेजा",
    "body": "ब्राउज़र में नाम लिखते ही फोन DNS से पूछता है: इस नाम का पता क्या है?",
-   "scene": "dns"
+   "scene": "photo-dns-asking"
   },
   {
    "heading": "दूसरा कदम: पता मिला",
    "body": "DNS जवाब में नंबर वाला पता देता है, जैसे किसी दोस्त का नाम सुनकर उसका मोबाइल नंबर मिल जाए।",
-   "scene": "dns"
+   "scene": "photo-dns-answer"
   },
   {
    "heading": "तीसरा कदम: वेबसाइट खुली",
    "body": "ब्राउज़र उस पते वाले सर्वर से जुड़ता है और पेज की फाइलें मँगाकर तुम्हें दिखाता है। यह सब एक-दो सेकंड में होता है।",
-   "scene": "dns"
+   "scene": "photo-dns-connected"
   },
   {
    "heading": "DNS गड़बड़ हो तो?",
    "body": "इंटरनेट चल रहा हो पर वेबसाइटें न खुलें और 'DNS' वाली गलती दिखे, तो नाम से पता खोजने वाला कदम अटका है।",
-   "scene": "dns"
+   "scene": "photo-dns-asking"
   },
   {
    "heading": "छोटा सवाल",
    "body": "सवाल: DNS का मुख्य काम क्या है? उत्तर: वेबसाइट के नाम को उसके नंबर वाले पते (IP) में बदलना।",
-   "scene": "dns"
+   "scene": "photo-dns-answer"
   }
  ],
  "references": [
   {
    "page": "all",
    "fact": "Standard networking: DNS resolves domain names to IP addresses (ICANN/Cloudflare learning concepts).",
-   "visual": "own PIL diagram, no text in image",
-   "decision": "diagram-led scene on top, Hindi caption in dark panel below (design v2)"
+   "visual": "ChatGPT images from the one daredevil1794 chat 6b1c4cdb, no text in image",
+   "decision": "photo scene on top, Hindi caption in dark panel below"
   }
  ]
 }

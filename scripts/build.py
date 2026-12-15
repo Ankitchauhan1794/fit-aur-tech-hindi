@@ -11,11 +11,10 @@ Design v5 (shared generator rules, so the old readability bug cannot return):
 """
 import argparse, html, json, os, shutil
 from pathlib import Path
-from editorial import blogger_item
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = Path(os.environ.get("SITE_DIR", ROOT / "site"))
-BASE_URL = os.environ.get("BASE_URL", "https://ankitchauhan1794.github.io/fit-aur-tech-hindi").rstrip("/")
+BASE_URL = os.environ.get("BASE_URL", "https://fit-aur-tech-hindi.pages.dev").rstrip("/")  # Cloudflare = primary
 PUBLISHER = "Fit Aur Tech Hindi"
 PANEL = "#14202b"          # solid dark text panel on every page
 SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","sequence",
@@ -25,8 +24,9 @@ SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","seque
  "photo-ram-cover","photo-ram-gallery","photo-ram-editor","photo-ram-saved",
  "photo-two-places","photo-board","photo-sequence",
  "photo-warmup-cover","photo-warmup-jog","photo-warmup-mobility","photo-warmup-drills",
-"photo-cache-cover","photo-cache-saved","photo-cache-old","photo-cache-fresh", 
-          "photo-log-cover","photo-log-writing","photo-log-progress","photo-log-rest"}
+ "photo-cache-cover","photo-cache-saved","photo-cache-old","photo-cache-fresh",
+ "photo-log-cover","photo-log-writing","photo-log-progress","photo-log-rest",
+ "photo-dns-cover","photo-dns-asking","photo-dns-answer","photo-dns-connected"}
 # AI-generated photo scenes: scene -> (assets-src file, crop-top fraction, out w, out h)
 PHOTOS = {
  "photo-cover":  ("longjump-cover.webp",  0.04, 720, 1152),
@@ -50,12 +50,17 @@ PHOTOS = {
  "photo-cache-cover": ("cache-cover.webp", 0.0, 720, 1120),
  "photo-cache-saved": ("cache-saved.webp", 0.0, 720, 1120),
  "photo-cache-old":   ("cache-old.webp",   0.0, 720, 1120),
- "photo-cache-fresh": ("cache-fresh.webp", 0.0, 720, 1120), 
-  # Workout log (15 Dec): ChatGPT images, same notebook/pen/bench/red shoes. 
-  "photo-log-cover":    ("log-cover.webp",    0.0, 720, 1120), 
-  "photo-log-writing":  ("log-writing.webp",  0.0, 720, 1120), 
-  "photo-log-progress": ("log-progress.webp",  0.0, 720, 1120), 
-  "photo-log-rest":     ("log-rest.webp",     0.0, 720, 1120),
+ "photo-cache-fresh": ("cache-fresh.webp", 0.0, 720, 1120),
+ # Workout log (15 Dec): ChatGPT images, same notebook/pen/bench/red shoes.
+ "photo-log-cover":    ("log-cover.webp",    0.0, 720, 1120),
+ "photo-log-writing":  ("log-writing.webp",  0.0, 720, 1120),
+ "photo-log-progress": ("log-progress.webp", 0.0, 720, 1120),
+ "photo-log-rest":     ("log-rest.webp",     0.0, 720, 1120),
+ # DNS (16 Dec): ChatGPT images, same phone/glowing network nodes, dark blue.
+ "photo-dns-cover":     ("dns-cover.webp",     0.0, 720, 1120),
+ "photo-dns-asking":    ("dns-asking.webp",    0.0, 720, 1120),
+ "photo-dns-answer":    ("dns-answer.webp",    0.0, 720, 1120),
+ "photo-dns-connected": ("dns-connected.webp", 0.0, 720, 1120),
 }
 # Rhythm fallback (video unavailable in region): 3 AI step moments stacked.
 STEP_PHOTOS = ["rhythm-step-1.webp", "rhythm-step-2.webp", "rhythm-step-3.webp"]
@@ -557,7 +562,7 @@ def build(preview_all=False, out=None):
 <body><header><h1>{heading}</h1><p>{sub}</p></header>
 <nav class="cats"><a href="{prefix}fitness/">फिटनेस</a><a class="tech" href="{prefix}computer-science/">कंप्यूटर साइंस</a></nav>
 {extra}{('<main class="grid">' + ''.join(card_list) + '</main>') if card_list else ('' if extra else '<main class="grid"><p>पहली स्टोरी जल्द आ रही है।</p></main>')}
-<footer>{PUBLISHER} — फिटनेस और कंप्यूटर साइंस, सरल हिंदी में</footer><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4e89e1b7c8324e2080f42ede7b7813e6"}}'></script></body></html>"""
+<footer>{PUBLISHER} — हर story official source से जाँचकर, रोज़ शाम 7 बजे नई story</footer><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "4e89e1b7c8324e2080f42ede7b7813e6"}}'></script></body></html>"""
     def card(s, prefix=""):
         return f'<a class="card" href="{prefix}stories/{s["slug"]}/"><img src="{prefix}assets/{s["slug"]}/poster.jpg" alt="{html.escape(s["title"])}" width="960" height="1280"><span>{html.escape(s["title"])}</span></a>'
     extra=""
@@ -566,6 +571,12 @@ def build(preview_all=False, out=None):
         for cat,label in (("fitness","फिटनेस"),("computer-science","कंप्यूटर साइंस")):
             cs=[card(s) for s in stories[1:] if s["category"]==cat]
             if cs: extra+=f'<h2>{label}</h2><div class="grid">{"".join(cs)}</div>'
+    queue=sorted((ROOT / "content/queue").glob("*.json"))
+    if queue and not preview_all:
+        try:
+            nxtq=json.loads(queue[0].read_text(encoding="utf-8"))
+            extra+=f'<p style="text-align:center;font-weight:700">अगली story शाम 7 बजे: {html.escape(nxtq["title"])}</p>'
+        except Exception: pass
     today=stories[0]["title"] if stories else ""
     (site / "index.html").write_text(page("Fit Aur Tech Hindi — रोज़ एक हिंदी फिटनेस/टेक Story",
         "रोज़ 1 मिनट में फिटनेस और कंप्यूटर की एक बात, सरल हिंदी में",
@@ -582,10 +593,8 @@ def build(preview_all=False, out=None):
         for s in stories if s["_date"] != "preview"]
     (site / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(urls) + "</urlset>\n", encoding="utf-8")
     (site / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n", encoding="utf-8")
-    feed = [blogger_item(s, BASE_URL) for s in stories
-            if s["_date"] != "preview" and s.get("article") and s.get("trend")]
-    (site / "blogger-feed.json").write_text(json.dumps(feed, ensure_ascii=False), encoding="utf-8")
     (site / ".nojekyll").write_text("", encoding="utf-8")
+    (site / "googleb23e261f5af81397.html").write_text("google-site-verification: googleb23e261f5af81397.html", encoding="utf-8")
     print(f"built {len(stories)} stories -> {site}")
     return stories
 

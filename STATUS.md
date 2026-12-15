@@ -243,9 +243,28 @@
   assets-src/log-{cover,writing,progress,rest}.webp; pages wired
   cover/writing/progress/progress/rest/writing in scripts/build.py photo scenes.
   Hindi headings/captions unchanged.
-- check.py: 7 stories OK, 0 failing. AMP validator workout-log: PASS.
-- Screenshots 360x800 inspected all 6: notebook/shoes whole, caption panel
-  below covers nothing, Hindi readable.
+- check.py: 7 stories OK, 0 failing. AMP validator workout-log: PASS
+  (preview/site-v11/stories/workout-log-kaise-rakhen/index.html).
+- Screenshots 360x800 mock exact CSS: preview/v11-log-page1..6-360x800.png
+  + v11-log-contact-sheet.png. Inspected all 6: notebook/shoes whole, caption
+  panel below covers nothing, Hindi readable.
 - Queued for 2026-12-15 19:00 IST publish (not published early). Next image
-  check: 16 Dec DNS story, 2026-12-15 15:38 IST, same one-chat way.
+  check set: 16 Dec DNS story, 2026-12-15 15:38 IST, same one-chat way.
+- Spend Rs 0.
+
+## v12 DNS ChatGPT images (2026-12-15)
+- 16 Dec DNS story (06-dns, 6 pages): 4 ChatGPT images generated in the
+  ONE daredevil1794 chat 6b1c4cdb (cover phone+pin+server / asking directory /
+  answer blank tag / connected website; same smartphone, glowing network
+  nodes, dark blue, no text/letters/numbers/logos in images). Saved
+  assets-src/dns-{cover,asking,answer,connected}.webp; pages wired
+  cover/asking/answer/connected/asking/answer in scripts/build.py photo scenes.
+  Hindi headings/captions unchanged.
+- check.py: 7 stories OK, 0 failing. AMP validator DNS: PASS
+  (preview/site-v12/stories/dns-website-kaise-khulti-hai/index.html).
+- Screenshots 360x800 mock exact CSS: preview/v12-dns-page1..6-360x800.png
+  + v12-dns-contact-sheet.png. Inspected all 6: phone whole, caption panel
+  below covers nothing, Hindi readable.
+- Queued for 2026-12-16 19:00 IST publish (not published early). Next image
+  check set: 17 Dec long-jump-prep story, 2026-12-16 15:38 IST, same one-chat way.
 - Spend Rs 0.
