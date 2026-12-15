@@ -55,4 +55,5 @@ def blogger_item(story, base):
                       "<p>" + escape(section["body"]) + "</p>"])
     parts.append(f'<p><a href="{escape(story["trend"]["source_url"])}">मूल स्रोत पढ़ें</a> · <a href="{url}">तस्वीरों में समझें</a></p>')
     return {"id": story["id"], "date": story["_date"], "title": article["title"],
+            "description": article["intro"][:150],
             "content": "".join(parts), "category": story["category"]}

@@ -485,7 +485,9 @@ def story_html(story, all_stories=()):
     comps=[{"type":"heading","text":"और स्टोरी देखो"}]
     for o in related[:4]:
         comps.append({"type":"small","title":o["title"],"url":f"{BASE_URL}/stories/{o['slug']}/","image":f"{BASE_URL}/assets/{o['slug']}/poster.jpg"})
-    comps.append({"type":"cta-link","links":[{"text":"सभी स्टोरी — होमपेज","url":f"{BASE_URL}/"},{"text":"ब्लॉग पर पढ़ें","url":"https://fit-aur-tech-hindi.blogspot.com/"}]})
+    from urllib.parse import quote as _q
+    _blog = ("https://fit-aur-tech-hindi.blogspot.com/search?q=" + _q(story["article"]["title"])) if isinstance(story.get("article"), dict) and story["article"].get("title") else "https://fit-aur-tech-hindi.blogspot.com/"
+    comps.append({"type":"cta-link","links":[{"text":"पूरा लेख पढ़ें","url":_blog},{"text":"सभी स्टोरी — होमपेज","url":f"{BASE_URL}/"}]})
     bookend=json.dumps({"bookendVersion":"v1.0","shareProviders":["whatsapp","twitter","email"],"components":comps},ensure_ascii=False)
     desc = story.get("description") or (story["pages"][0].get("body","") if story.get("pages") else "")
     desc = (desc or story["title"])[:160]
