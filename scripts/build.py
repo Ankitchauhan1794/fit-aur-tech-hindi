@@ -467,7 +467,7 @@ def story_html(story, all_stories=()):
     <amp-story-page id="page-{i+1}">
       <amp-story-grid-layer template="vertical" class="page">
         <div class="scene-wrap">
-          <amp-img src="../../assets/{slug}/{page_image_name(p['scene'], i+1)}" width="{page_image_size(p['scene'])[0]}" height="{page_image_size(p['scene'])[1]}" layout="responsive" alt="{html.escape(story['topic'])}"></amp-img>
+          <amp-img src="../../assets/{slug}/{page_image_name(p['scene'], i+1)}" width="{page_image_size(p['scene'])[0]}" height="{page_image_size(p['scene'])[1]}" layout="fill" alt="{html.escape(story['topic'])}"></amp-img>
           {chips}
         </div>
         <div class="panel">
@@ -527,12 +527,12 @@ def story_html(story, all_stories=()):
 <style amp-custom>
 amp-story{{font-family:'Noto Sans Devanagari',system-ui,sans-serif}}
 amp-story-page{{background:{PANEL}}}
-.page{{padding:0;align-content:start}}
+.page{{padding:0;align-content:start;height:100%}}
 amp-img img{{object-fit:cover}}
-.panel{{background:{PANEL};color:#fff;padding:20px 24px 52px}}
+.panel{{background:{PANEL};color:#fff;padding:20px 24px 52px;flex:0 0 auto}}
 h1{{font-size:28px;line-height:1.4;margin:0 0 10px}}
 p{{font-size:19px;line-height:1.6;margin:0}}
-.scene-wrap{{position:relative}}
+.scene-wrap{{position:relative;flex:1 1 auto;min-height:0;width:100%}}
 .chip{{position:absolute;background:rgba(20,32,43,.88);color:#fff;font-size:17px;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}}
 .chip-tc{{top:14px;left:50%;transform:translateX(-50%)}}
 .chip-bc{{bottom:14px;left:50%;transform:translateX(-50%)}}
