@@ -29,5 +29,11 @@
   "date": "2026-12-16",
   "action": "skipped",
   "reason": "no queued story with dated trend evidence, companion article and separate factual source for this date"
+ },
+ {
+  "date": "2026-12-16",
+  "id": "06-dns",
+  "action": "published",
+  "route": "manual-fix-after-skip"
  }
 ]
