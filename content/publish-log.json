@@ -24,5 +24,10 @@
   "date": "2026-12-15",
   "id": "05-workout-log",
   "route": "legacy-queue"
+ },
+ {
+  "date": "2026-12-16",
+  "action": "skipped",
+  "reason": "no queued story with dated trend evidence, companion article and separate factual source for this date"
  }
 ]
