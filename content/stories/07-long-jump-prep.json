@@ -14,40 +14,40 @@
   {
    "heading": "सीधे कूदना शुरू न करें",
    "body": "अच्छा अभ्यास तैयारी से शुरू होता है। बिना जाँच और वार्म-अप के कूदने से तकनीक भी बिगड़ती है और चोट का डर भी रहता है।",
-   "scene": "prep"
+   "scene": "photo-prep-cover"
   },
   {
    "heading": "पहले जगह जाँचो",
    "body": "रनवे पर पत्थर या फिसलन तो नहीं, रेत का गड्ढा नरम और समतल है या नहीं — पहले यह देखो।",
-   "scene": "prep"
+   "scene": "photo-prep-check"
   },
   {
    "heading": "वार्म-अप और ड्रिल",
    "body": "हलकी जॉगिंग, जोड़ों की हरकत और छोटे कदमों वाले ड्रिल से शरीर को कूद के लिए तैयार करो।",
-   "scene": "warmup"
+   "scene": "photo-prep-drills"
   },
   {
    "heading": "छोटे रन-अप से शुरुआत",
    "body": "पहले 6–8 कदम के छोटे रन-अप से कूदो। लय और टेकऑफ ठीक बैठे, तभी रन-अप लंबा करो।",
-   "scene": "rhythm"
+   "scene": "photo-prep-runup"
   },
   {
    "heading": "हर कूद के बाद नोट करो",
    "body": "पैर बोर्ड पर कहाँ पड़ा, लय कैसी रही — एक लाइन नोट कर लो। अगली कूद उसी नोट से सुधरेगी।",
-   "scene": "log"
+   "scene": "photo-log-writing"
   },
   {
    "heading": "आज का अभ्यास",
    "body": "अगले अभ्यास से पहले तीन चीज़ों की चेकलिस्ट बनाओ: जगह की जाँच, वार्म-अप, छोटा रन-अप।",
-   "scene": "prep"
+   "scene": "photo-prep-cover"
   }
  ],
  "references": [
   {
    "page": "all",
    "fact": "General athletics coaching practice: check runway/pit safety, warm up, short approach drills before full jumps.",
-   "visual": "own PIL diagram, no text in image",
-   "decision": "diagram-led scene on top, Hindi caption in dark panel below (design v2)"
+   "visual": "ChatGPT images from the one daredevil1794 chat 6b1c4cdb, no text in image",
+   "decision": "photo scene on top, Hindi caption in dark panel below"
   }
  ],
  "description": "लंबी कूद के अभ्यास से पहले रनवे, रेत के गड्ढे और वार्म-अप की तैयारी कैसे करें — सरल हिंदी Web Story में चरण-दर-चरण।"
