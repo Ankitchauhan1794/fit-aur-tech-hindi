@@ -33,4 +33,4 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy site --project-name=fit-aur-tech-hindi --branch=preview
       - name: Preview URL
-        run: echo "Preview (not live): https://preview.fit-aur-tech-hindi.pages.dev/" >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Preview (not live) https://preview.fit-aur-tech-hindi.pages.dev/" >> "$GITHUB_STEP_SUMMARY"
