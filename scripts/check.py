@@ -7,7 +7,7 @@ from build import ROOT, SCENES, validate
 
 def main():
     files = sorted((ROOT / "content/stories").glob("*.json")) + \
-            sorted((ROOT / "content/queue").glob("*.json"))
+        sorted((ROOT / "content/queue").glob("*.json"))
     seen_keys, seen_ids, bad = {}, {}, 0
     for f in files:
         s = json.loads(f.read_text(encoding="utf-8"))
@@ -28,6 +28,21 @@ def main():
         print(f"{status} {s.get('id')} pages={len(s.get('pages', []))} "
               f"captions={[len(p.get('heading','')) + len(p.get('body','')) for p in s.get('pages', [])]}"
               + (f" :: {'; '.join(errs)}" if errs else ""))
+    # Photo-visibility guard: template="vertical" collapsed the photo area
+    # to zero height in the AMP player (the text panel covered the whole
+    # page, so no photo showed). Every generated story page must use the
+    # fill + flex-column layout with one photo per page, or stop.
+    site_stories = ROOT / "site" / "stories"
+    if site_stories.exists():
+        for story_file in sorted(site_stories.glob("*/index.html")):
+            html = story_file.read_text(encoding="utf-8")
+            pages = html.count("<amp-story-page")
+            if ('template="vertical"' in html or pages == 0
+                    or html.count('class="page-inner"') != pages
+                    or html.count('class="scene-wrap"') != pages
+                    or html.count("<amp-img") < pages):
+                print(f"FAIL photo layout in {story_file}: pages={pages}")
+                bad += 1
     print(f"checked {len(files)} stories, {bad} failing")
     return 1 if bad else 0
 
