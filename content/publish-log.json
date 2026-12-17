@@ -40,5 +40,10 @@
   "date": "2026-12-17",
   "action": "skipped",
   "reason": "no queued story with dated trend evidence, companion article and separate factual source for this date"
+ },
+ {
+  "date": "2026-12-18",
+  "id": "07-long-jump-prep",
+  "action": "published"
  }
 ]
