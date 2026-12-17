@@ -36,7 +36,7 @@ def main():
     if site_stories.exists():
         for story_file in sorted(site_stories.glob("*/index.html")):
             html = story_file.read_text(encoding="utf-8")
-            pages = html.count("<amp-story-page")
+            pages = html.count("<amp-story-page id=")  # not page-outlink
             if ('template="vertical"' in html or pages == 0
                     or html.count('class="page-inner"') != pages
                     or html.count('class="scene-wrap"') != pages
