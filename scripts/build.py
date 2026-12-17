@@ -465,7 +465,7 @@ def story_html(story, all_stories=()):
         body = f"<p>{html.escape(p['body'])}</p>" if p.get("body") else ""
         pages.append(f"""
     <amp-story-page id="page-{i+1}">
-      <amp-story-grid-layer template="vertical" class="page">
+      <amp-story-grid-layer template="fill" class="page"><div class="page-inner">
         <div class="scene-wrap">
           <amp-img src="../../assets/{slug}/{page_image_name(p['scene'], i+1)}" width="{page_image_size(p['scene'])[0]}" height="{page_image_size(p['scene'])[1]}" layout="fill" alt="{html.escape(story['topic'])}"></amp-img>
           {chips}
@@ -474,7 +474,7 @@ def story_html(story, all_stories=()):
           <h1>{html.escape(p['heading'])}</h1>
           {body}
         </div>
-      </amp-story-grid-layer>
+      </div></amp-story-grid-layer>
     </amp-story-page>""")
     others=[o for o in all_stories if o["slug"]!=slug]
     related=sorted([o for o in others if o["category"]==story["category"]],key=lambda o:o.get("_date",""),reverse=True)+sorted([o for o in others if o["category"]!=story["category"]],key=lambda o:o.get("_date",""),reverse=True)
@@ -527,12 +527,12 @@ def story_html(story, all_stories=()):
 <style amp-custom>
 amp-story{{font-family:'Noto Sans Devanagari',system-ui,sans-serif}}
 amp-story-page{{background:{PANEL}}}
-.page{{padding:0;align-content:start;height:100%}}
+.page{{padding:0}}.page-inner{{display:flex;flex-direction:column;height:100%;width:100%}}
 amp-img img{{object-fit:cover}}
-.panel{{background:{PANEL};color:#fff;padding:20px 24px 52px;flex:0 0 auto}}
+.panel{{background:{PANEL};color:#fff;padding:20px 24px 52px;flex:0 0 auto;box-sizing:border-box;width:100%}}
 h1{{font-size:28px;line-height:1.4;margin:0 0 10px}}
 p{{font-size:19px;line-height:1.6;margin:0}}
-.scene-wrap{{position:relative;flex:1 1 auto;min-height:0;width:100%}}
+.scene-wrap{{position:relative;flex:1 1 auto;min-height:0;width:100%;overflow:hidden;background:#0d1822}}
 .chip{{position:absolute;background:rgba(20,32,43,.88);color:#fff;font-size:17px;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}}
 .chip-tc{{top:14px;left:50%;transform:translateX(-50%)}}
 .chip-bc{{bottom:14px;left:50%;transform:translateX(-50%)}}
