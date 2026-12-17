@@ -36,13 +36,13 @@ jobs:
           REQUEST_DATE: ${{ inputs.date }}
         run: |
           if [ -n "$REQUEST_DATE" ]; then
-            python3 scripts/publish.py --date "$REQUEST_DATE"
+            python3 scripts/publish.py --date "$REQUEST_DATE" && python3 scripts/check.py
           else
-            python3 scripts/publish.py
+            python3 scripts/publish.py && python3 scripts/check.py
           fi
       - name: Build site
         if: github.event_name == 'push'
-        run: python3 scripts/build.py
+        run: python3 scripts/build.py && python3 scripts/check.py
       - name: Commit publication back to repo
         if: github.event_name != 'push'
         run: |

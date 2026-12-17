@@ -1,0 +1,36 @@
+name: Preview (not live)
+# Sir rule: do not make live until done and verified 3 times.
+# This deploys only to the Cloudflare preview branch, never to main/live.
+# Verify photos are visible on the preview URL before merging to main.
+on:
+  push:
+    branches: ["fix/**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: preview
+  cancel-in-progress: true
+jobs:
+  preview:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet pillow && sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-core fonts-dejavu-core
+      - name: Build site (preview only, no publish)
+        run: python3 scripts/build.py
+      - name: Check stories and photo layout (do not publish without photos)
+        run: python3 scripts/check.py
+      - name: Deploy preview to Cloudflare Pages (not live)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site --project-name=fit-aur-tech-hindi --branch=preview
+      - name: Preview URL
+        run: echo "Preview (not live) https://preview.fit-aur-tech-hindi.pages.dev/" >> "$GITHUB_STEP_SUMMARY"
