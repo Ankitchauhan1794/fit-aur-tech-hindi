@@ -1,0 +1,87 @@
+{
+ "id": "09-storage-full",
+ "slug": "phone-storage-full-space",
+ "title": "फोन की स्टोरेज फुल? बिना ऐप हटाए जगह कैसे खाली करें?",
+ "category": "computer-science",
+ "topic": "phone storage",
+ "example_key": "phone-storage-full-space",
+ "colors": [
+  "#00695c",
+  "#26a69a"
+ ],
+ "source": "https://support.google.com/android/answer/7431795",
+ "_date": "2026-12-19",
+ "pages": [
+  {
+   "heading": "स्टोरेज फुल, फोन धीमा",
+   "body": "फोन में जगह खत्म हो तो फोटो, वीडियो और ऐप सब अटकते हैं।",
+   "scene": "photo-storage-cover"
+  },
+  {
+   "heading": "पहली जगह: डाउनलोड",
+   "body": "Downloads फोल्डर में पुरानी फाइलें हटाओ, वहाँ सबसे ज़्यादा कचरा जमा होता है।",
+   "scene": "photo-storage-downloads"
+  },
+  {
+   "heading": "दूसरी जगह: WhatsApp मीडिया",
+   "body": "WhatsApp के पुराने वीडियो और फोटो चुनकर हटाओ।",
+   "scene": "photo-storage-whatsapp"
+  },
+  {
+   "heading": "तीसरी जगह: कैशे",
+   "body": "ऐप्स का कैशे साफ़ करो, इससे तुम्हारा डेटा नहीं हटता।",
+   "scene": "photo-storage-cache"
+  },
+  {
+   "heading": "चौथी जगह: डुप्लीकेट फोटो",
+   "body": "एक जैसी कई फोटो में से एक रखो, बाकी हटाओ।",
+   "scene": "photo-storage-whatsapp"
+  },
+  {
+   "heading": "याद रखो",
+   "body": "हर महीने एक बार ये चार जगहें साफ़ करो, फोन हल्का रहेगा।",
+   "scene": "photo-storage-happy"
+  }
+ ],
+ "article": {
+  "title": "फोन की स्टोरेज फुल? बिना ऐप हटाए जगह कैसे खाली करें?",
+  "intro": "फोन में जगह खत्म हो तो फोटो, वीडियो और ऐप सब अटकते हैं।",
+  "sections": [
+   {
+    "heading": "पहली जगह: डाउनलोड",
+    "body": "Downloads फोल्डर में पुरानी फाइलें हटाओ, वहाँ सबसे ज़्यादा कचरा जमा होता है।"
+   },
+   {
+    "heading": "दूसरी जगह: WhatsApp मीडिया",
+    "body": "WhatsApp के पुराने वीडियो और फोटो चुनकर हटाओ।"
+   },
+   {
+    "heading": "तीसरी जगह: कैशे",
+    "body": "ऐप्स का कैशे साफ़ करो, इससे तुम्हारा डेटा नहीं हटता।"
+   },
+   {
+    "heading": "चौथी जगह: डुप्लीकेट फोटो",
+    "body": "एक जैसी कई फोटो में से एक रखो, बाकी हटाओ।"
+   },
+   {
+    "heading": "याद रखो",
+    "body": "हर महीने एक बार ये चार जगहें साफ़ करो, फोन हल्का रहेगा। जरूरी फोटो हटाने से पहले backup पूरा होना जरूर देखो।"
+   }
+  ]
+ },
+ "trend": {
+  "date_ist": "2026-12-19",
+  "query": "phone storage full hindi",
+  "signal": "Hindi guide demand: Jagran 30 Oct 2026 storage-full guide; AndroidHub guide updated 13 Dec 2026",
+  "evidence_url": "https://www.jagran.com/technology/tech-guide-how-to-free-up-storage-space-on-android-smartphone-step-by-step-guide-40421174.html",
+  "source_url": "https://support.google.com/android/answer/7431795"
+ },
+ "references": [
+  {
+   "page": "all",
+   "fact": "https://support.google.com/android/answer/7431795",
+   "visual": "ChatGPT one-chat photos 19 Dec 2026",
+   "decision": "photo scene top, Hindi panel below"
+  }
+ ]
+}

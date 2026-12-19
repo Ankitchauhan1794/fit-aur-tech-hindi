@@ -27,7 +27,9 @@ SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","seque
  "photo-warmup-cover","photo-warmup-jog","photo-warmup-mobility","photo-warmup-drills",
  "photo-cache-cover","photo-cache-saved","photo-cache-old","photo-cache-fresh",
  "photo-log-cover","photo-log-writing","photo-log-progress","photo-log-rest",
- "photo-dns-cover","photo-dns-asking","photo-dns-answer","photo-dns-connected","photo-prep-cover","photo-prep-check","photo-prep-drills","photo-prep-runup"}
+ "photo-dns-cover","photo-dns-asking","photo-dns-answer","photo-dns-connected","photo-prep-cover","photo-prep-check","photo-prep-drills","photo-prep-runup",
+ "photo-storage-cover","photo-storage-downloads","photo-storage-whatsapp",
+ "photo-storage-cache","photo-storage-happy"}
 # AI-generated photo scenes: scene -> (assets-src file, crop-top fraction, out w, out h)
 PHOTOS = {
  "photo-cover":  ("longjump-cover.webp",  0.04, 720, 1152),
@@ -61,7 +63,13 @@ PHOTOS = {
  "photo-dns-cover":     ("dns-cover.webp",     0.0, 720, 1120),
  "photo-dns-asking":    ("dns-asking.webp",    0.0, 720, 1120),
  "photo-dns-answer":    ("dns-answer.webp",    0.0, 720, 1120),
- "photo-dns-connected": ("dns-connected.webp", 0.0, 720, 1120), "photo-prep-cover": ("browser-download-20261217T173436.236626803Z-2-Athlete_s_Long_Jump_at_Sunrise.png", 0.0, 720, 1120), "photo-prep-check": ("browser-download-20261217T173524.909131685Z-3-Sunrise_Long_Jump_Preparation.png", 0.0, 720, 1120), "photo-prep-drills": ("browser-download-20261217T173624.101235987Z-4-Sunrise_High-Knees_Track_Training.png", 0.0, 720, 1120), "photo-prep-runup": ("browser-download-20261217T173712.158219853Z-5-Sunrise_Long_Jump_Sprint.png", 0.0, 720, 1120),
+ "photo-dns-connected": ("dns-connected.webp", 0.0, 720, 1120),
+ # Phone storage (19 Dec): ChatGPT one-chat photos.
+ "photo-storage-cover":     ("storage-cover.webp",     0.0, 720, 1120),
+ "photo-storage-downloads": ("storage-downloads.webp", 0.0, 720, 1120),
+ "photo-storage-whatsapp":  ("storage-whatsapp.webp",  0.0, 720, 1120),
+ "photo-storage-cache":     ("storage-cache.webp",     0.0, 720, 1120),
+ "photo-storage-happy":     ("storage-happy.webp",     0.0, 720, 1120), "photo-prep-cover": ("browser-download-20261217T173436.236626803Z-2-Athlete_s_Long_Jump_at_Sunrise.png", 0.0, 720, 1120), "photo-prep-check": ("browser-download-20261217T173524.909131685Z-3-Sunrise_Long_Jump_Preparation.png", 0.0, 720, 1120), "photo-prep-drills": ("browser-download-20261217T173624.101235987Z-4-Sunrise_High-Knees_Track_Training.png", 0.0, 720, 1120), "photo-prep-runup": ("browser-download-20261217T173712.158219853Z-5-Sunrise_Long_Jump_Sprint.png", 0.0, 720, 1120),
 }
 # Rhythm fallback (video unavailable in region): 3 AI step moments stacked.
 STEP_PHOTOS = ["rhythm-step-1.webp", "rhythm-step-2.webp", "rhythm-step-3.webp"]
