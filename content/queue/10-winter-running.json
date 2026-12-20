@@ -1,0 +1,87 @@
+{
+ "id": "10-winter-running",
+ "slug": "winter-morning-running",
+ "title": "सर्दियों में सुबह रनिंग कैसे करें?",
+ "category": "fitness",
+ "topic": "winter running",
+ "example_key": "winter-morning-running",
+ "colors": [
+  "#00695c",
+  "#26a69a"
+ ],
+ "source": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+ "_date": "2026-12-20",
+ "pages": [
+  {
+   "heading": "ठंड में दौड़ना मुश्किल क्यों",
+   "body": "सर्दी में शरीर गर्म होने में समय लेता है, सीधे तेज़ दौड़ने से खिंचाव हो सकता है।",
+   "scene": "photo-winter-cover"
+  },
+  {
+   "heading": "परतों में कपड़े पहनो",
+   "body": "एक भारी जैकेट की जगह दो हल्की परतें पहनो, गर्म होने पर एक उतार सको।",
+   "scene": "photo-winter-cover"
+  },
+  {
+   "heading": "वार्म-अप लंबा रखो",
+   "body": "ठंड में 10 मिनट वार्म-अप करो, फिर धीरे-धीरे रफ्तार बढ़ाओ।",
+   "scene": "photo-winter-warmup"
+  },
+  {
+   "heading": "साँस नाक से लो",
+   "body": "ठंडी हवा नाक से लो, गले में खराश कम होगी।",
+   "scene": "photo-winter-breath"
+  },
+  {
+   "heading": "दौड़ के बाद तुरंत बदलो",
+   "body": "पसीने वाले कपड़े तुरंत बदलो, शरीर ठंडा न होने दो।",
+   "scene": "photo-winter-dry"
+  },
+  {
+   "heading": "याद रखो",
+   "body": "सवाल: सर्दी में सबसे ज़रूरी क्या? उत्तर: लंबा वार्म-अप और परतों वाले कपड़े।",
+   "scene": "photo-winter-poster"
+  }
+ ],
+ "article": {
+  "title": "सर्दियों में सुबह रनिंग कैसे करें?",
+  "intro": "सर्दी में शरीर गर्म होने में समय लेता है, सीधे तेज़ दौड़ने से खिंचाव हो सकता है।",
+  "sections": [
+   {
+    "heading": "परतों में कपड़े पहनो",
+    "body": "एक भारी जैकेट की जगह दो हल्की परतें पहनो, गर्म होने पर एक उतार सको।"
+   },
+   {
+    "heading": "वार्म-अप लंबा रखो",
+    "body": "ठंड में 10 मिनट वार्म-अप करो, फिर धीरे-धीरे रफ्तार बढ़ाओ।"
+   },
+   {
+    "heading": "साँस नाक से लो",
+    "body": "ठंडी हवा नाक से लो, गले में खराश कम होगी।"
+   },
+   {
+    "heading": "दौड़ के बाद तुरंत बदलो",
+    "body": "पसीने वाले कपड़े तुरंत बदलो, शरीर ठंडा न होने दो।"
+   },
+   {
+    "heading": "याद रखो",
+    "body": "सर्दी में सबसे ज़रूरी है लंबा वार्म-अप और परतों वाले कपड़े। दिल, बीपी या साँस की परेशानी हो तो बहुत ठंड/कोहरे में बाहर दौड़ने से पहले डॉक्टर की सलाह लो।"
+   }
+  ]
+ },
+ "trend": {
+  "date_ist": "2026-12-20",
+  "query": "सर्दियों में सुबह रनिंग ठंड",
+  "signal": "Amar Ujala Hindi winter-morning safety guide updated 20 Dec 2026 08:30 IST; ABP Live winter morning walk tips 13 Dec 2026",
+  "evidence_url": "https://www.amarujala.com/photo-gallery/lifestyle/fitness/how-to-start-your-winter-mornings-safely-what-morning-mistakes-to-avoid-2026-12-19",
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+ },
+ "references": [
+  {
+   "page": "all",
+   "fact": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+   "visual": "ChatGPT one-chat photos 20 Dec 2026 (5 photos, single chat)",
+   "decision": "photo scene top, Hindi panel below"
+  }
+ ]
+}
