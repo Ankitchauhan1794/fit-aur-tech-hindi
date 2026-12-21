@@ -1,0 +1,83 @@
+{
+ "id": "12-leg-strength-home",
+ "slug": "leg-strength-home-no-equipment",
+ "title": "घर पर बिना सामान पैरों की ताकत कैसे बढ़ाएँ?",
+ "category": "fitness",
+ "topic": "leg strength home",
+ "example_key": "leg-strength-home-no-equipment",
+ "colors": [
+  "#00695c",
+  "#26a69a"
+ ],
+ "source": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+ "_date": "2026-12-21",
+ "pages": [
+  {
+   "heading": "मज़बूत पैर, तेज़ दौड़",
+   "body": "पैरों की ताकत दौड़ और रोज़ के काम दोनों में मदद करती है।",
+   "scene": "photo-leg-cover"
+  },
+  {
+   "heading": "स्क्वाट सही तरीके से",
+   "body": "पैर कंधे जितने खुले, कुर्सी पर बैठने जैसे नीचे जाओ, घुटने पंजों से आगे न जाएँ।",
+   "scene": "photo-leg-squat"
+  },
+  {
+   "heading": "लंजेस संतुलन के लिए",
+   "body": "एक पैर आगे, दूसरा पीछे, धीरे-धीरे नीचे झुको, दोनों पैरों से बारी-बारी।",
+   "scene": "photo-leg-lunge"
+  },
+  {
+   "heading": "काफ रेज़ पंजों के लिए",
+   "body": "दीवार पकड़कर पंजों पर उठो, धीरे-धीरे नीचे आओ।",
+   "scene": "photo-leg-calf"
+  },
+  {
+   "heading": "कितना करें",
+   "body": "हर एक्सरसाइज 10-12 बार, 2-3 सेट, हफ्ते में 3 दिन। दर्द हो तो रुको।",
+   "scene": "photo-leg-finish"
+  },
+  {
+   "heading": "याद रखो",
+   "body": "सवाल: शुरुआत कहाँ से? उत्तर: स्क्वाट से, सही फॉर्म के साथ।",
+   "scene": "photo-leg-cover"
+  }
+ ],
+ "article": {
+  "title": "घर पर बिना सामान पैरों की ताकत कैसे बढ़ाएँ?",
+  "intro": "पैरों की ताकत दौड़ और रोज़ के काम दोनों में मदद करती है।",
+  "sections": [
+   {
+    "heading": "स्क्वाट सही तरीके से",
+    "body": "पैर कंधे जितने खुले, कुर्सी पर बैठने जैसे नीचे जाओ, घुटने पंजों से आगे न जाएँ।"
+   },
+   {
+    "heading": "लंजेस संतुलन के लिए",
+    "body": "एक पैर आगे, दूसरा पीछे, धीरे-धीरे नीचे झुको, दोनों पैरों से बारी-बारी।"
+   },
+   {
+    "heading": "काफ रेज़ पंजों के लिए",
+    "body": "दीवार पकड़कर पंजों पर उठो, धीरे-धीरे नीचे आओ।"
+   },
+   {
+    "heading": "कितना करें",
+    "body": "हर एक्सरसाइज 10-12 बार, 2-3 सेट, हफ्ते में 3 दिन। दर्द हो तो रुको।"
+   }
+  ]
+ },
+ "trend": {
+  "date_ist": "2026-12-21",
+  "query": "घर पर स्क्वाट लंजेस पैरों की एक्सरसाइज",
+  "signal": "Jagran Hindi 18 Dec 2026 08:00 IST home squats/lunges for strong glutes/legs; AajTak 7 Dec 2026 home workouts without gym",
+  "evidence_url": "https://www.jagran.com/lifestyle/health-perform-these-simple-exercises-at-home-for-strong-and-toned-glutes-they-will-help-with-back-pain-and-posture-40471918.html",
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+ },
+ "references": [
+  {
+   "page": "all",
+   "fact": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+   "visual": "ChatGPT one-chat photos 21 Dec 2026 (5 photos, single chat)",
+   "decision": "photo scene top, Hindi panel below"
+  }
+ ]
+}

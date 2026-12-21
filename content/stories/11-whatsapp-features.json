@@ -1,0 +1,83 @@
+{
+ "id": "11-whatsapp-features",
+ "slug": "whatsapp-hidden-features",
+ "title": "WhatsApp के 5 छुपे फीचर जो रोज़ काम आएँगे",
+ "category": "computer-science",
+ "topic": "WhatsApp features",
+ "example_key": "whatsapp-hidden-features",
+ "colors": [
+  "#00695c",
+  "#26a69a"
+ ],
+ "source": "https://faq.whatsapp.com/",
+ "_date": "2026-12-21",
+ "pages": [
+  {
+   "heading": "रोज़ चलाते हो, फिर भी अनजान",
+   "body": "WhatsApp में कई काम के फीचर छुपे हैं जो रोज़ का समय बचाते हैं।",
+   "scene": "photo-whatsapp-cover"
+  },
+  {
+   "heading": "मैसेज को पिन करो",
+   "body": "ज़रूरी मैसेज को पिन करो, वह चैट के ऊपर हमेशा दिखेगा।",
+   "scene": "photo-whatsapp-pin"
+  },
+  {
+   "heading": "खुद को मैसेज भेजो",
+   "body": "अपने नंबर पर नोट्स और फोटो भेजकर सुरक्षित रखो।",
+   "scene": "photo-whatsapp-self"
+  },
+  {
+   "heading": "व्यू वन्स फोटो",
+   "body": "एक बार दिखने वाली फोटो भेजो, वह बाद में अपने आप गायब हो जाती है।",
+   "scene": "photo-whatsapp-viewonce"
+  },
+  {
+   "heading": "चैट लॉक करो",
+   "body": "निजी चैट पर लॉक लगाओ, फोन किसी के हाथ में हो तब भी सुरक्षित।",
+   "scene": "photo-whatsapp-lock"
+  },
+  {
+   "heading": "याद रखो",
+   "body": "आज एक फीचर आज़माओ, कल दूसरा — धीरे-धीरे सब सीख जाओगे।",
+   "scene": "photo-whatsapp-cover"
+  }
+ ],
+ "article": {
+  "title": "WhatsApp के 5 छुपे फीचर जो रोज़ काम आएँगे",
+  "intro": "WhatsApp में कई काम के फीचर छुपे हैं जो रोज़ का समय बचाते हैं।",
+  "sections": [
+   {
+    "heading": "मैसेज को पिन करो",
+    "body": "ज़रूरी मैसेज को पिन करो, वह चैट के ऊपर हमेशा दिखेगा।"
+   },
+   {
+    "heading": "खुद को मैसेज भेजो",
+    "body": "अपने नंबर पर नोट्स और फोटो भेजकर सुरक्षित रखो।"
+   },
+   {
+    "heading": "व्यू वन्स फोटो",
+    "body": "एक बार दिखने वाली फोटो भेजो, वह बाद में अपने आप गायब हो जाती है।"
+   },
+   {
+    "heading": "चैट लॉक करो",
+    "body": "निजी चैट पर लॉक लगाओ, फोन किसी के हाथ में हो तब भी सुरक्षित।"
+   }
+  ]
+ },
+ "trend": {
+  "date_ist": "2026-12-21",
+  "query": "WhatsApp new features 2026 Hindi",
+  "signal": "CNBC Awaaz Hindi 20 Dec 2026 16:45 IST: WhatsApp 2026 features (message schedule, scam alert, two accounts); Gadgets360 Hindi WhatsApp updates 10-15 Dec 2026",
+  "evidence_url": "https://hindi.cnbctv18.com/technology/whatsapp-new-features-2026-scheduled-messages-scam-alert-two-accounts-207100.htm",
+  "source_url": "https://faq.whatsapp.com/"
+ },
+ "references": [
+  {
+   "page": "all",
+   "fact": "https://faq.whatsapp.com/",
+   "visual": "ChatGPT one-chat photos 21 Dec 2026 (5 photos, single chat)",
+   "decision": "photo scene top, Hindi panel below"
+  }
+ ]
+}

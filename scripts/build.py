@@ -30,7 +30,9 @@ SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","seque
  "photo-dns-cover","photo-dns-asking","photo-dns-answer","photo-dns-connected","photo-prep-cover","photo-prep-check","photo-prep-drills","photo-prep-runup",
  "photo-storage-cover","photo-storage-downloads","photo-storage-whatsapp",
  "photo-storage-cache","photo-storage-happy",
- "photo-winter-cover","photo-winter-warmup","photo-winter-breath","photo-winter-dry","photo-winter-poster"}
+ "photo-winter-cover","photo-winter-warmup","photo-winter-breath","photo-winter-dry","photo-winter-poster",
+ "photo-whatsapp-cover","photo-whatsapp-pin","photo-whatsapp-self","photo-whatsapp-viewonce","photo-whatsapp-lock",
+ "photo-leg-cover","photo-leg-squat","photo-leg-lunge","photo-leg-calf","photo-leg-finish"}
 # AI-generated photo scenes: scene -> (assets-src file, crop-top fraction, out w, out h)
 PHOTOS = {
  "photo-cover":  ("longjump-cover.webp",  0.04, 720, 1152),
@@ -76,7 +78,19 @@ PHOTOS = {
  "photo-winter-warmup": ("winter-warmup.webp", 0.0, 720, 1120),
  "photo-winter-breath": ("winter-breath.webp", 0.0, 720, 1120),
  "photo-winter-dry":    ("winter-dry.webp",    0.0, 720, 1120),
- "photo-winter-poster": ("winter-poster.webp", 0.0, 720, 1120), "photo-prep-cover": ("browser-download-20261217T173436.236626803Z-2-Athlete_s_Long_Jump_at_Sunrise.png", 0.0, 720, 1120), "photo-prep-check": ("browser-download-20261217T173524.909131685Z-3-Sunrise_Long_Jump_Preparation.png", 0.0, 720, 1120), "photo-prep-drills": ("browser-download-20261217T173624.101235987Z-4-Sunrise_High-Knees_Track_Training.png", 0.0, 720, 1120), "photo-prep-runup": ("browser-download-20261217T173712.158219853Z-5-Sunrise_Long_Jump_Sprint.png", 0.0, 720, 1120),
+ "photo-winter-poster": ("winter-poster.webp", 0.0, 720, 1120),
+ # WhatsApp features (21 Dec): ChatGPT one-chat photos.
+ "photo-whatsapp-cover": ("whatsapp-cover.webp", 0.0, 720, 1120),
+ "photo-whatsapp-pin": ("whatsapp-pin.webp", 0.0, 720, 1120),
+ "photo-whatsapp-self": ("whatsapp-self.webp", 0.0, 720, 1120),
+ "photo-whatsapp-viewonce": ("whatsapp-viewonce.webp", 0.0, 720, 1120),
+ "photo-whatsapp-lock": ("whatsapp-lock.webp", 0.0, 720, 1120),
+ # Leg strength home (21 Dec): ChatGPT one-chat photos.
+ "photo-leg-cover": ("leg-cover.webp", 0.0, 720, 1120),
+ "photo-leg-squat": ("leg-squat.webp", 0.0, 720, 1120),
+ "photo-leg-lunge": ("leg-lunge.webp", 0.0, 720, 1120),
+ "photo-leg-calf": ("leg-calf.webp", 0.0, 720, 1120),
+ "photo-leg-finish": ("leg-finish.webp", 0.0, 720, 1120), "photo-prep-cover": ("browser-download-20261217T173436.236626803Z-2-Athlete_s_Long_Jump_at_Sunrise.png", 0.0, 720, 1120), "photo-prep-check": ("browser-download-20261217T173524.909131685Z-3-Sunrise_Long_Jump_Preparation.png", 0.0, 720, 1120), "photo-prep-drills": ("browser-download-20261217T173624.101235987Z-4-Sunrise_High-Knees_Track_Training.png", 0.0, 720, 1120), "photo-prep-runup": ("browser-download-20261217T173712.158219853Z-5-Sunrise_Long_Jump_Sprint.png", 0.0, 720, 1120),
 }
 # Rhythm fallback (video unavailable in region): 3 AI step moments stacked.
 STEP_PHOTOS = ["rhythm-step-1.webp", "rhythm-step-2.webp", "rhythm-step-3.webp"]
