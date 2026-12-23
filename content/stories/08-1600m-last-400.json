@@ -1,0 +1,83 @@
+{
+ "id": "08-1600m-last-400",
+ "slug": "1600m-last-400m-speed",
+ "title": "1600m के आखिरी 400m में स्पीड कैसे बढ़ाएँ?",
+ "category": "fitness",
+ "topic": "1600m pacing",
+ "example_key": "1600m-last-400m-speed",
+ "colors": [
+  "#00695c",
+  "#26a69a"
+ ],
+ "source": "https://worldathletics.org/disciplines/middle-long/1500-metres",
+ "_date": "2026-12-23",
+ "pages": [
+  {
+   "heading": "आखिरी चक्कर ही फैसला करता है",
+   "body": "1600m में आखिरी 400m सबसे अहम होता है। शुरुआत से ही सारी ताकत लगा दोगे तो अंत में स्पीड गिर जाएगी।",
+   "scene": "photo-1600m-cover"
+  },
+  {
+   "heading": "पहले 800m संभालकर",
+   "body": "पहले दो चक्कर आरामदायक तेज़ रफ्तार में दौड़ो, साँस काबू में रखो।",
+   "scene": "photo-1600m-steady"
+  },
+  {
+   "heading": "तीसरे चक्कर में बढ़ाओ",
+   "body": "तीसरे चक्कर से कदम थोड़े तेज़ करो, हाथों की चाल बढ़ाओ।",
+   "scene": "photo-1600m-third"
+  },
+  {
+   "heading": "आखिरी 200m पूरा ज़ोर",
+   "body": "आखिरी 200m में पूरी ताकत लगाओ, नज़र आगे रखो, शरीर सीधा रखो।",
+   "scene": "photo-1600m-sprint"
+  },
+  {
+   "heading": "अभ्यास कैसे करें",
+   "body": "हफ्ते में एक बार 400m के तेज़ टुकड़े दौड़कर अभ्यास करो, बीच में पूरा आराम लो।",
+   "scene": "photo-1600m-practice"
+  },
+  {
+   "heading": "याद रखो",
+   "body": "सवाल: स्पीड कब बढ़ाएँ? उत्तर: तीसरे चक्कर से धीरे-धीरे, आखिरी 200m में पूरी।",
+   "scene": "photo-1600m-cover"
+  }
+ ],
+ "article": {
+  "title": "1600m के आखिरी 400m में स्पीड कैसे बढ़ाएँ?",
+  "intro": "1600m में आखिरी 400m सबसे अहम होता है। शुरुआत से ही सारी ताकत लगा दोगे तो अंत में स्पीड गिर जाएगी।",
+  "sections": [
+   {
+    "heading": "पहले 800m संभालकर",
+    "body": "पहले दो चक्कर आरामदायक तेज़ रफ्तार में दौड़ो, साँस काबू में रखो।"
+   },
+   {
+    "heading": "तीसरे चक्कर में बढ़ाओ",
+    "body": "तीसरे चक्कर से कदम थोड़े तेज़ करो, हाथों की चाल बढ़ाओ।"
+   },
+   {
+    "heading": "आखिरी 200m पूरा ज़ोर",
+    "body": "आखिरी 200m में पूरी ताकत लगाओ, नज़र आगे रखो, शरीर सीधा रखो।"
+   },
+   {
+    "heading": "अभ्यास कैसे करें",
+    "body": "हफ्ते में एक बार 400m के तेज़ टुकड़े दौड़कर अभ्यास करो, बीच में पूरा आराम लो।"
+   }
+  ]
+ },
+ "trend": {
+  "date_ist": "2026-12-23",
+  "query": "1600m 1.6 km run Army Sports Quota December 2026",
+  "signal": "Indian Army Sports Quota Intake 07/2026 applications open till 31 Dec 2026 17:00; male 1.6 km run in 5 min 45 sec. Checked 22 Dec 2026 morning search.",
+  "evidence_url": "https://thecityexpress.com/jobs/news/indian-army-sports-quota-recruitment-2026-havildar-naib-subedar-103024.html",
+  "source_url": "https://worldathletics.org/disciplines/middle-long/1500-metres"
+ },
+ "references": [
+  {
+   "page": "all",
+   "fact": "https://worldathletics.org/disciplines/middle-long/1500-metres",
+   "visual": "ChatGPT photos 23 Dec 2026 (5 photos, one chat per account)",
+   "decision": "photo scene top, Hindi panel below"
+  }
+ ]
+}
