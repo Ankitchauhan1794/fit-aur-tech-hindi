@@ -1,0 +1,83 @@
+{
+ "id": "13-form-photo-size",
+ "slug": "form-photo-signature-size",
+ "title": "ऑनलाइन फॉर्म के लिए फोटो और सिग्नेचर का साइज़ कैसे सही करें?",
+ "category": "computer-science",
+ "topic": "form photo size",
+ "example_key": "form-photo-signature-size",
+ "colors": [
+  "#00695c",
+  "#26a69a"
+ ],
+ "source": "https://www.ssc.gov.in/",
+ "_date": "2026-12-23",
+ "pages": [
+  {
+   "heading": "फॉर्म रिजेक्ट क्यों होता है",
+   "body": "गलत साइज़ की फोटो या सिग्नेचर से कई फॉर्म अटक जाते हैं।",
+   "scene": "photo-form-cover"
+  },
+  {
+   "heading": "पहले नोटिफिकेशन पढ़ो",
+   "body": "UP पुलिस कांस्टेबल फॉर्म 10 जनवरी 2027 तक खुला है। हर परीक्षा का साइज़ अलग होता है, पहले नोटिस पढ़ो।",
+   "scene": "photo-form-notice"
+  },
+  {
+   "heading": "फोटो साफ़ पृष्ठभूमि पर",
+   "body": "कई फॉर्म में फोटो लाइव खींची जाती है। सफेद या हल्की पृष्ठभूमि रखो, टोपी-चश्मा नहीं।",
+   "scene": "photo-form-studio"
+  },
+  {
+   "heading": "सिग्नेचर सफेद कागज़ पर",
+   "body": "UP पुलिस में सिग्नेचर 140×60 पिक्सल, 30–50 KB JPG चाहिए। काले पेन से सफेद कागज़ पर साइन करो।",
+   "scene": "photo-form-sign"
+  },
+  {
+   "heading": "साइज़ छोटा कैसे करें",
+   "body": "फोटो क्रॉप करके नोटिस के KB और पिक्सल के हिसाब से घटाओ, धुंधली न हो।",
+   "scene": "photo-form-cover"
+  },
+  {
+   "heading": "याद रखो",
+   "body": "अपलोड से पहले फोटो खोलकर देखो, धुंधली हो तो दोबारा बनाओ।",
+   "scene": "photo-form-studio"
+  }
+ ],
+ "article": {
+  "title": "ऑनलाइन फॉर्म के लिए फोटो और सिग्नेचर का साइज़ कैसे सही करें?",
+  "intro": "गलत साइज़ की फोटो या सिग्नेचर से कई फॉर्म अटक जाते हैं।",
+  "sections": [
+   {
+    "heading": "पहले नोटिफिकेशन पढ़ो",
+    "body": "UP पुलिस कांस्टेबल फॉर्म 10 जनवरी 2027 तक खुला है। हर परीक्षा का साइज़ अलग होता है, पहले नोटिस पढ़ो।"
+   },
+   {
+    "heading": "फोटो साफ़ पृष्ठभूमि पर",
+    "body": "कई फॉर्म में फोटो लाइव खींची जाती है। सफेद या हल्की पृष्ठभूमि रखो, टोपी-चश्मा नहीं।"
+   },
+   {
+    "heading": "सिग्नेचर सफेद कागज़ पर",
+    "body": "UP पुलिस में सिग्नेचर 140×60 पिक्सल, 30–50 KB JPG चाहिए। काले पेन से सफेद कागज़ पर साइन करो।"
+   },
+   {
+    "heading": "साइज़ छोटा कैसे करें",
+    "body": "फोटो क्रॉप करके नोटिस के KB और पिक्सल के हिसाब से घटाओ, धुंधली न हो।"
+   }
+  ]
+ },
+ "trend": {
+  "date_ist": "2026-12-23",
+  "query": "UP Police Constable form photo signature size December 2026",
+  "signal": "UPPRPB Constable 2954 posts applications 11 Dec 2026-10 Jan 2027; live photo capture, signature 140x60 px 30-50 KB JPG per notice 10 Dec 2026. Checked 22 Dec 2026 morning search.",
+  "evidence_url": "https://canvaswright.com/guides/up-police-constable-2026-photo-signature-size-hindi",
+  "source_url": "https://www.ssc.gov.in/"
+ },
+ "references": [
+  {
+   "page": "all",
+   "fact": "https://www.ssc.gov.in/",
+   "visual": "ChatGPT photos 23 Dec 2026 (4 photos form post; resize page reuses cover phone photo, quota exhausted on both accounts for 5th)",
+   "decision": "photo scene top, Hindi panel below"
+  }
+ ]
+}
