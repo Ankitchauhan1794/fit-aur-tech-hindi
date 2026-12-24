@@ -63,5 +63,15 @@
   "id": "13-form-photo-size",
   "slug": "form-photo-signature-size",
   "date": "2026-12-23"
+ },
+ {
+  "id": "14-rest-recovery",
+  "slug": "rest-day-recovery-running",
+  "date": "2026-12-24"
+ },
+ {
+  "id": "15-upi-fraud",
+  "slug": "upi-fraud-pin-rule-1930",
+  "date": "2026-12-24"
  }
 ]

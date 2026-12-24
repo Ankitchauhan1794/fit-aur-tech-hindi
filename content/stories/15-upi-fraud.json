@@ -1,0 +1,83 @@
+{
+ "_date": "2026-12-24",
+ "article": {
+  "intro": "UPI PIN डालते ही पैसा आपके खाते से जाता है। पैसा लेने के लिए PIN, OTP या QR स्कैन कभी नहीं चाहिए।",
+  "sections": [
+   {
+    "body": "अप्रैल–नवंबर 2026 में 19.45 लाख UPI फ्रॉड केस, ₹1,701 करोड़ — संसद में 21 दिसंबर को बताया गया।",
+    "heading": "फ्रॉड कितना बड़ा है"
+   },
+   {
+    "body": "कोई कहे 'QR स्कैन करो, पैसा आएगा' तो रुक जाओ। स्कैन और PIN का मतलब है आप भुगतान कर रहे हो।",
+    "heading": "QR स्कैन = पैसा गया"
+   },
+   {
+    "body": "बैंक या NPCI कभी PIN/OTP नहीं माँगते, न कोई ऐप इंस्टॉल कराते हैं। माँगे तो फ्रॉड समझो।",
+    "heading": "बैंक OTP नहीं माँगता"
+   },
+   {
+    "body": "तुरंत 1930 पर कॉल करो और cybercrime.gov.in पर शिकायत करो। बैंक को भी उसी दिन बताओ। 1 जनवरी 2027 से RBI नियम में ₹50,000 तक के फ्रॉड पर 5 दिन में रिपोर्ट करने से 85% तक (अधिकतम ₹25,000, एक बार) वापसी संभव है।",
+    "heading": "फ्रॉड हो जाए तो 1930"
+   }
+  ],
+  "title": "UPI में पैसा लेने के लिए PIN कभी नहीं लगता: फ्रॉड से बचने का नियम"
+ },
+ "category": "computer-science",
+ "colors": [
+  "#4a148c",
+  "#ab47bc"
+ ],
+ "example_key": "upi-fraud-pin-rule-1930",
+ "id": "15-upi-fraud",
+ "pages": [
+  {
+   "body": "UPI PIN डालते ही पैसा आपके खाते से जाता है। पैसा लेने के लिए PIN, OTP या QR स्कैन कभी नहीं चाहिए।",
+   "heading": "PIN सिर्फ़ भेजने के लिए",
+   "scene": "photo-upi-cover"
+  },
+  {
+   "body": "अप्रैल–नवंबर 2026 में 19.45 लाख UPI फ्रॉड केस, ₹1,701 करोड़ — संसद में 21 दिसंबर को बताया गया।",
+   "heading": "फ्रॉड कितना बड़ा है",
+   "scene": "photo-upi-qr"
+  },
+  {
+   "body": "कोई कहे 'QR स्कैन करो, पैसा आएगा' तो रुक जाओ। स्कैन और PIN का मतलब है आप भुगतान कर रहे हो।",
+   "heading": "QR स्कैन = पैसा गया",
+   "scene": "photo-upi-pin"
+  },
+  {
+   "body": "बैंक या NPCI कभी PIN/OTP नहीं माँगते, न कोई ऐप इंस्टॉल कराते हैं। माँगे तो फ्रॉड समझो।",
+   "heading": "बैंक OTP नहीं माँगता",
+   "scene": "photo-upi-call"
+  },
+  {
+   "body": "तुरंत 1930 पर कॉल करो और cybercrime.gov.in पर शिकायत करो। बैंक को भी उसी दिन बताओ।",
+   "heading": "फ्रॉड हो जाए तो 1930",
+   "scene": "photo-upi-shield"
+  },
+  {
+   "body": "RBI नियम: ₹50,000 तक के फ्रॉड में 5 दिन के अंदर रिपोर्ट करने पर 85% तक, अधिकतम ₹25,000, जीवन में एक बार वापसी संभव।",
+   "heading": "1 जनवरी 2027 से नया नियम",
+   "scene": "photo-upi-cover"
+  }
+ ],
+ "references": [
+  {
+   "decision": "photo scene top, Hindi panel below",
+   "fact": "Lok Sabha reply 21 Dec 2026 via LegalBonanza; RBI directions 24 June 2026",
+   "page": "all",
+   "visual": "ChatGPT photos 24 Dec 2026"
+  }
+ ],
+ "slug": "upi-fraud-pin-rule-1930",
+ "source": "https://cybercrime.gov.in/",
+ "title": "UPI में पैसा लेने के लिए PIN कभी नहीं लगता: फ्रॉड से बचने का नियम",
+ "topic": "UPI fraud PIN rule",
+ "trend": {
+  "date_ist": "2026-12-24",
+  "evidence_url": "https://tech.legalbonanza.in/article/upi-fraud-19-45-lakh-eight-months-1701-crore-pin-rule-1930-december-2026/",
+  "query": "UPI fraud 19.45 lakh Lok Sabha 21 December 2026 PIN rule",
+  "signal": "19.45 lakh UPI fraud cases Apr-Nov 2026, Rs 1,701.29 crore, Lok Sabha reply 21 Dec 2026; RBI compensation rule from 1 Jan 2027. Checked 24 Dec 2026 morning search.",
+  "source_url": "https://cybercrime.gov.in/"
+ }
+}

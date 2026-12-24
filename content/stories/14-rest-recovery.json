@@ -1,0 +1,83 @@
+{
+ "_date": "2026-12-24",
+ "article": {
+  "intro": "रोज़ तेज़ दौड़ने से शरीर थकता है। आराम के दिन ही मांसपेशी ठीक और मज़बूत होती है।",
+  "sections": [
+   {
+    "body": "Strava की 2026 रिपोर्ट: 5 साल से सक्रिय एथलीट भी हफ़्ते में औसत 2 दिन आराम करते हैं।",
+    "heading": "हफ़्ते में 2 रेस्ट डे"
+   },
+   {
+    "body": "पैर भारी, नींद खराब, मन न लगे — ये संकेत हैं कि आज हल्का दिन रखो, ज़ोर मत लगाओ।",
+    "heading": "थकान के संकेत पहचानो"
+   },
+   {
+    "body": "हल्की वॉक, आसान स्ट्रेचिंग और पानी — इतना काफी है। भारी वर्कआउट रेस्ट डे पर नहीं।",
+    "heading": "रेस्ट मतलब बिस्तर नहीं"
+   },
+   {
+    "body": "पूरी नींद से शरीर खुद मरम्मत करता है। देर रात फोन चलाना रिकवरी घटा देता है।",
+    "heading": "नींद सबसे सस्ती रिकवरी"
+   }
+  ],
+  "title": "रोज़ दौड़ना ज़रूरी नहीं: रेस्ट डे से ही शरीर मज़बूत बनता है"
+ },
+ "category": "fitness",
+ "colors": [
+  "#1b5e20",
+  "#66bb6a"
+ ],
+ "example_key": "rest-day-recovery-running",
+ "id": "14-rest-recovery",
+ "pages": [
+  {
+   "body": "रोज़ तेज़ दौड़ने से शरीर थकता है। आराम के दिन ही मांसपेशी ठीक और मज़बूत होती है।",
+   "heading": "रेस्ट भी ट्रेनिंग है",
+   "scene": "photo-rest-cover"
+  },
+  {
+   "body": "Strava की 2026 रिपोर्ट: 5 साल से सक्रिय एथलीट भी हफ़्ते में औसत 2 दिन आराम करते हैं।",
+   "heading": "हफ़्ते में 2 रेस्ट डे",
+   "scene": "photo-rest-tired"
+  },
+  {
+   "body": "पैर भारी, नींद खराब, मन न लगे — ये संकेत हैं कि आज हल्का दिन रखो, ज़ोर मत लगाओ।",
+   "heading": "थकान के संकेत पहचानो",
+   "scene": "photo-rest-sleep"
+  },
+  {
+   "body": "हल्की वॉक, आसान स्ट्रेचिंग और पानी — इतना काफी है। भारी वर्कआउट रेस्ट डे पर नहीं।",
+   "heading": "रेस्ट मतलब बिस्तर नहीं",
+   "scene": "photo-rest-stretch"
+  },
+  {
+   "body": "पूरी नींद से शरीर खुद मरम्मत करता है। देर रात फोन चलाना रिकवरी घटा देता है।",
+   "heading": "नींद सबसे सस्ती रिकवरी",
+   "scene": "photo-rest-walk"
+  },
+  {
+   "body": "तेज़ दिन तेज़, आसान दिन आसान। यही संतुलन लंबे समय तक फिट रखता है।",
+   "heading": "याद रखो",
+   "scene": "photo-rest-cover"
+  }
+ ],
+ "references": [
+  {
+   "decision": "photo scene top, Hindi panel below",
+   "fact": "Strava Year in Sport 2026 via QuickBizNews 2 Dec 2026",
+   "page": "all",
+   "visual": "ChatGPT photos 24 Dec 2026"
+  }
+ ],
+ "slug": "rest-day-recovery-running",
+ "source": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+ "title": "रोज़ दौड़ना ज़रूरी नहीं: रेस्ट डे से ही शरीर मज़बूत बनता है",
+ "topic": "rest day recovery",
+ "trend": {
+  "date_ist": "2026-12-24",
+  "evidence_url": "https://quickbiznews.com/business/fads-out-future-proofing-in-stravas-13th-year-in-sport-trend-report-reveals-strength-training-is-booming-as-gen-z-focuses-on-long-term-health",
+  "query": "Strava Year in Sport 2026 India recovery rest days",
+  "signal": "Strava 13th Year in Sport report 2 Dec 2026: athletes with 5+ year streaks averaged two rest days per week; Monday most popular rest day in India. Checked 24 Dec 2026 morning search.",
+  "source_url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+ }
+}
