@@ -1,0 +1,83 @@
+{
+ "_date": "2026-12-25",
+ "id": "17-sim-binding",
+ "slug": "whatsapp-sim-binding-rule",
+ "example_key": "whatsapp-sim-binding-rule",
+ "category": "computer-science",
+ "title": "1 जनवरी 2027 से WhatsApp SIM नियम: SIM निकाला तो ऐप बंद हो सकता है",
+ "topic": "WhatsApp SIM binding India 1 January 2027",
+ "source": "https://www.dot.gov.in/static/uploads/2026/12/e65fb79e433a534949325d3e903fa38a.pdf",
+ "colors": [
+  "#00695c",
+  "#4db6ac"
+ ],
+ "trend": {
+  "date_ist": "2026-12-25",
+  "evidence_url": "https://www.digit.in/features/general/sim-binding-rules-from-2027-all-your-questions-around-sim-removal-linked-devices-scam-protection-and-more-answered.html",
+  "source_url": "https://www.dot.gov.in/static/uploads/2026/12/e65fb79e433a534949325d3e903fa38a.pdf",
+  "query": "WhatsApp SIM binding India 1 January 2027",
+  "signal": "Digit 24 Dec 2026 22:34 IST: SIM binding new accounts 1 Jan 2027, existing from 31 Dec 2026 graded; keep registered SIM active, Phone permission. Checked 25 Dec 2026."
+ },
+ "pages": [
+  {
+   "heading": "SIM फोन में रखना होगा",
+   "body": "1 जनवरी 2027 से नए WhatsApp अकाउंट तभी बनेंगे जब उसी नंबर की SIM फोन में सक्रिय हो।",
+   "scene": "photo-sim-cover"
+  },
+  {
+   "heading": "पुराने अकाउंट पर भी जाँच",
+   "body": "मौजूदा अकाउंटों पर 31 दिसंबर 2026 से धीरे-धीरे, चरणों में SIM जाँच शुरू होगी।",
+   "scene": "photo-sim-tray"
+  },
+  {
+   "heading": "Phone परमिशन दो",
+   "body": "ऐप SIM की मौजूदगी जाँच सके, इसके लिए Settings में WhatsApp को Phone परमिशन Allow करो।",
+   "scene": "photo-sim-permission"
+  },
+  {
+   "heading": "SIM निकाला तो दिक्कत",
+   "body": "SIM हटाने या बदलने पर WhatsApp इस्तेमाल नहीं हो पाएगा — यह चेतावनी ऐप खुद दिखा रहा है।",
+   "scene": "photo-sim-lost"
+  },
+  {
+   "heading": "SIM खो जाए तो डुप्लिकेट लो",
+   "body": "SIM खो जाए या बंद हो जाए तो सबसे पहले उसी नंबर की डुप्लिकेट SIM निकलवाओ।",
+   "scene": "photo-sim-shield"
+  },
+  {
+   "heading": "याद रखो",
+   "body": "नंबर वही, SIM उसी फोन में — बस यही नियम है। WhatsApp Web तब चलेगा जब मुख्य फोन नियम पूरा करे।",
+   "scene": "photo-sim-cover"
+  }
+ ],
+ "article": {
+  "title": "1 जनवरी 2027 से WhatsApp SIM नियम: SIM निकाला तो ऐप बंद हो सकता है",
+  "intro": "1 जनवरी 2027 से नए WhatsApp अकाउंट तभी बनेंगे जब उसी नंबर की SIM फोन में सक्रिय हो।",
+  "sections": [
+   {
+    "heading": "कब से लागू",
+    "body": "नए अकाउंटों पर SIM बाइंडिंग 1 जनवरी 2027 से; मौजूदा अकाउंटों पर 31 दिसंबर 2026 से चरणों में जाँच होगी।"
+   },
+   {
+    "heading": "तुम्हें क्या करना है",
+    "body": "जिस नंबर का WhatsApp है, उसी की SIM उसी फोन में सक्रिय रखो और ऐप को Phone परमिशन Allow करो।"
+   },
+   {
+    "heading": "SIM हटाया तो",
+    "body": "SIM हटाने या बदलने पर ऐप बंद हो सकता है; नियम न मानने पर चरणों में पाबंदी और अंत में लॉगआउट भी संभव है।"
+   },
+   {
+    "heading": "SIM खो जाए तो",
+    "body": "उसी नंबर की डुप्लिकेट SIM निकलवाओ। नंबर बदलना हो तो WhatsApp अकाउंट का नंबर भी अपडेट करो।"
+   }
+  ]
+ },
+ "references": [
+  {
+   "page": "all",
+   "fact": "Digit 24 Dec 2026 22:34 IST: SIM binding new accounts 1 Jan 2027, existing from 31 Dec 2026 graded; keep registered SIM active, Phone permission. Checked 25 Dec 2026.",
+   "visual": "ChatGPT photos 25 Dec 2026",
+   "decision": "photo scene top, Hindi panel below"
+  }
+ ]
+}

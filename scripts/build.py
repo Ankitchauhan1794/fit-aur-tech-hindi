@@ -36,7 +36,9 @@ SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","seque
  "photo-1600m-cover","photo-1600m-steady","photo-1600m-third","photo-1600m-sprint","photo-1600m-practice",
  "photo-form-cover","photo-form-notice","photo-form-studio","photo-form-sign",
  "photo-rest-cover","photo-rest-tired","photo-rest-sleep","photo-rest-stretch","photo-rest-walk",
- "photo-upi-cover","photo-upi-qr","photo-upi-pin","photo-upi-call","photo-upi-shield"}
+ "photo-upi-cover","photo-upi-qr","photo-upi-pin","photo-upi-call","photo-upi-shield",
+ "photo-strength-cover","photo-strength-dumbbell","photo-strength-protein","photo-strength-walk","photo-strength-home",
+ "photo-sim-cover","photo-sim-tray","photo-sim-permission","photo-sim-lost","photo-sim-shield"}
 # AI-generated photo scenes: scene -> (assets-src file, crop-top fraction, out w, out h)
 PHOTOS = {
  "photo-cover":  ("longjump-cover.webp",  0.04, 720, 1152),

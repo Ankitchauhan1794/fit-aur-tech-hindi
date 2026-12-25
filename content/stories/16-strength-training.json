@@ -1,0 +1,83 @@
+{
+ "_date": "2026-12-25",
+ "id": "16-strength-training",
+ "slug": "strength-training-india-101",
+ "example_key": "strength-training-india-101",
+ "category": "fitness",
+ "title": "भारत में स्ट्रेंथ ट्रेनिंग 101% बढ़ी: सिर्फ़ दौड़ नहीं, मांसपेशी भी ज़रूरी",
+ "topic": "strength training India Strava 2026",
+ "source": "https://quickbiznews.com/business/fads-out-future-proofing-in-stravas-13th-year-in-sport-trend-report-reveals-strength-training-is-booming-as-gen-z-focuses-on-long-term-health",
+ "colors": [
+  "#e65100",
+  "#ffb74d"
+ ],
+ "trend": {
+  "date_ist": "2026-12-25",
+  "evidence_url": "https://www.ndtv.com/lifestyle/73-of-indians-exercise-regularly-so-why-is-obesity-still-rising-12451028",
+  "source_url": "https://quickbiznews.com/business/fads-out-future-proofing-in-stravas-13th-year-in-sport-trend-report-reveals-strength-training-is-booming-as-gen-z-focuses-on-long-term-health",
+  "query": "strength training India Strava 2026",
+  "signal": "NDTV (crawled 20 Dec 2026) citing Strava 2026 Year in Sport: strength activities in India +101% YoY, third after running/walking, Gen Z strength athletes 4.2x. Checked 25 Dec 2026."
+ },
+ "pages": [
+  {
+   "heading": "सिर्फ़ दौड़ काफी नहीं",
+   "body": "Strava 2026 रिपोर्ट: भारत में स्ट्रेंथ ट्रेनिंग गतिविधियाँ एक साल में 101% बढ़ीं।",
+   "scene": "photo-strength-cover"
+  },
+  {
+   "heading": "दौड़-वॉक के बाद तीसरा नंबर",
+   "body": "भारत में रनिंग और वॉकिंग के बाद स्ट्रेंथ ट्रेनिंग तीसरी सबसे लोकप्रिय गतिविधि बनी।",
+   "scene": "photo-strength-dumbbell"
+  },
+  {
+   "heading": "जिम के बाद खाना संभालो",
+   "body": "45 मिनट का जिम सेशन करीब 200–400 कैलोरी जला सकता है; मीठा-स्नैक उसे आसानी से वापस कर देता है।",
+   "scene": "photo-strength-protein"
+  },
+  {
+   "heading": "बाकी 23 घंटे भी मायने रखते हैं",
+   "body": "45 मिनट वर्कआउट के बाद 9–10 घंटे बैठना शरीर को सक्रिय नहीं रखता। सीढ़ी और वॉक जोड़ो।",
+   "scene": "photo-strength-walk"
+  },
+  {
+   "heading": "घर से शुरुआत हो सकती है",
+   "body": "स्क्वाट, पुश-अप और बैग उठाने जैसी हल्की शुरुआत से मांसपेशी बनती है; धीरे-धीरे बढ़ाओ।",
+   "scene": "photo-strength-cover"
+  },
+  {
+   "heading": "याद रखो",
+   "body": "दौड़ दिल के लिए, स्ट्रेंथ मांसपेशी के लिए। दोनों साथ हों तो शरीर सच में मज़बूत बनता है।",
+   "scene": "photo-strength-dumbbell"
+  }
+ ],
+ "article": {
+  "title": "भारत में स्ट्रेंथ ट्रेनिंग 101% बढ़ी: सिर्फ़ दौड़ नहीं, मांसपेशी भी ज़रूरी",
+  "intro": "Strava 2026 रिपोर्ट: भारत में स्ट्रेंथ ट्रेनिंग गतिविधियाँ एक साल में 101% बढ़ीं।",
+  "sections": [
+   {
+    "heading": "101% बढ़ोतरी",
+    "body": "Strava 2026 रिपोर्ट के अनुसार भारत में स्ट्रेंथ ट्रेनिंग गतिविधियाँ 101% बढ़ीं और यह रनिंग-वॉकिंग के बाद तीसरे नंबर पर आई।"
+   },
+   {
+    "heading": "खाना वर्कआउट को हरा सकता है",
+    "body": "45 मिनट का सेशन करीब 200–400 कैलोरी जलाता है, लेकिन मीठा, तला स्नैक और कोल्ड ड्रिंक उसे आसानी से वापस कर देते हैं।"
+   },
+   {
+    "heading": "पूरे दिन हिलो",
+    "body": "सिर्फ़ वर्कआउट नहीं, बाकी घंटों में वॉक, सीढ़ी और कम बैठना भी ज़रूरी है।"
+   },
+   {
+    "heading": "शुरुआत आसान रखो",
+    "body": "घर पर स्क्वाट, पुश-अप जैसी हल्की एक्सरसाइज़ से शुरू करो और धीरे-धीरे भार या रेप बढ़ाओ।"
+   }
+  ]
+ },
+ "references": [
+  {
+   "page": "all",
+   "fact": "NDTV (crawled 20 Dec 2026) citing Strava 2026 Year in Sport: strength activities in India +101% YoY, third after running/walking, Gen Z strength athletes 4.2x. Checked 25 Dec 2026.",
+   "visual": "ChatGPT photos 25 Dec 2026",
+   "decision": "photo scene top, Hindi panel below"
+  }
+ ]
+}
