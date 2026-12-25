@@ -118,6 +118,16 @@ PHOTOS = {
  "photo-upi-pin": ("upi-pin.webp", 0.0, 720, 1120),
  "photo-upi-call": ("upi-call.webp", 0.0, 720, 1120),
  "photo-upi-shield": ("upi-shield.webp", 0.0, 720, 1120),
+ "photo-strength-cover": ("strength-cover.webp", 0.0, 720, 1120),
+ "photo-strength-dumbbell": ("strength-dumbbell.webp", 0.0, 720, 1120),
+ "photo-strength-protein": ("strength-protein.webp", 0.0, 720, 1120),
+ "photo-strength-walk": ("strength-walk.webp", 0.0, 720, 1120),
+ "photo-strength-home": ("strength-cover.webp", 0.0, 720, 1120),
+ "photo-sim-cover": ("sim-cover.webp", 0.0, 720, 1120),
+ "photo-sim-tray": ("sim-tray.webp", 0.0, 720, 1120),
+ "photo-sim-permission": ("sim-permission.webp", 0.0, 720, 1120),
+ "photo-sim-lost": ("sim-lost.webp", 0.0, 720, 1120),
+ "photo-sim-shield": ("sim-shield.webp", 0.0, 720, 1120),
  "photo-prep-cover": ("browser-download-20261217T173436.236626803Z-2-Athlete_s_Long_Jump_at_Sunrise.png", 0.0, 720, 1120), "photo-prep-check": ("browser-download-20261217T173524.909131685Z-3-Sunrise_Long_Jump_Preparation.png", 0.0, 720, 1120), "photo-prep-drills": ("browser-download-20261217T173624.101235987Z-4-Sunrise_High-Knees_Track_Training.png", 0.0, 720, 1120), "photo-prep-runup": ("browser-download-20261217T173712.158219853Z-5-Sunrise_Long_Jump_Sprint.png", 0.0, 720, 1120),
 }
 # Rhythm fallback (video unavailable in region): 3 AI step moments stacked.
