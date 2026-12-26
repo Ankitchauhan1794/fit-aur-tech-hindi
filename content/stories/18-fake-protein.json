@@ -1,0 +1,83 @@
+{
+ "_date": "2026-12-26",
+ "article": {
+  "intro": "कर्नाटक FDA ने नकली प्रोटीन पाउडर के खिलाफ 100 से ज़्यादा जगहों पर छापे मारे हैं।",
+  "sections": [
+   {
+    "body": "26 दिसंबर 2026 की रिपोर्ट के मुताबिक कई राज्यों में नकली प्रोटीन पाउडर और गलत लेबल वाले सप्लीमेंट पर कार्रवाई तेज़ हुई है; कर्नाटक में 100 से ज़्यादा जगह छापे पड़े।",
+    "heading": "क्या हुआ"
+   },
+   {
+    "body": "24 दिसंबर को इंदौर में न्यूट्रिशन दुकानों से ₹9.83 लाख के स्टेरॉयड इंजेक्शन और सप्लीमेंट ज़ब्त हुए, एक्सपायरी वाला सामान भी मिला।",
+    "heading": "इंदौर की ज़ब्ती"
+   },
+   {
+    "body": "सील बंद डिब्बा, साफ़ बैच नंबर और एक्सपायरी तारीख देखो। बहुत सस्ता दाम नकली का सबसे बड़ा संकेत है।",
+    "heading": "खरीदते समय जाँच"
+   },
+   {
+    "body": "भरोसेमंद दुकान या कंपनी की आधिकारिक साइट से खरीदो और बिल हमेशा संभालकर रखो।",
+    "heading": "सुरक्षित तरीका"
+   }
+  ],
+  "title": "नकली प्रोटीन पाउडर पर छापे: असली डिब्बा कैसे पहचानें"
+ },
+ "category": "fitness",
+ "colors": [
+  "#b71c1c",
+  "#ef5350"
+ ],
+ "example_key": "nakli-protein-powder-pehchan",
+ "id": "18-fake-protein",
+ "pages": [
+  {
+   "body": "कर्नाटक FDA ने नकली प्रोटीन पाउडर के खिलाफ 100 से ज़्यादा जगहों पर छापे मारे हैं।",
+   "heading": "100 से ज़्यादा जगह छापे",
+   "scene": "photo-protein-cover"
+  },
+  {
+   "body": "24 दिसंबर को इंदौर में स्टेरॉयड इंजेक्शन और सप्लीमेंट ज़ब्त हुए, कुछ एक्सपायरी वाले भी थे।",
+   "heading": "इंदौर में ₹9.83 लाख का सामान ज़ब्त",
+   "scene": "photo-protein-raid"
+  },
+  {
+   "body": "डिब्बे की सील टूटी हो या बैच नंबर-एक्सपायरी साफ़ न छपी हो, तो मत खरीदो।",
+   "heading": "सील और बैच नंबर देखो",
+   "scene": "photo-protein-seal"
+  },
+  {
+   "body": "बाज़ार भाव से बहुत कम दाम पर प्रोटीन मिले तो नकली होने का शक सबसे पहले करो।",
+   "heading": "बहुत सस्ता = शक करो",
+   "scene": "photo-protein-price"
+  },
+  {
+   "body": "भरोसेमंद दुकान या कंपनी की साइट से लो और बिल संभालकर रखो — शिकायत में यही काम आएगा।",
+   "heading": "बिल हमेशा लो",
+   "scene": "photo-protein-bill"
+  },
+  {
+   "body": "मांसपेशी मेहनत और खाने से बनती है, नकली डिब्बे से नहीं। शक हो तो डिब्बा छोड़ दो।",
+   "heading": "याद रखो",
+   "scene": "photo-protein-cover"
+  }
+ ],
+ "references": [
+  {
+   "decision": "photo scene top, Hindi panel below",
+   "fact": "DrugsControl 26 Dec 2026: Karnataka FDA raids over 100 locations, counterfeit protein crackdown; Indore 24 Dec Rs 9.83 lakh seizure. Checked 26 Dec 2026.",
+   "page": "all",
+   "visual": "ChatGPT photos 26 Dec 2026"
+  }
+ ],
+ "slug": "nakli-protein-powder-pehchan",
+ "source": "https://drugscontrol.org/news-detail.php?newsid=46749",
+ "title": "नकली प्रोटीन पाउडर पर छापे: असली डिब्बा कैसे पहचानें",
+ "topic": "Counterfeit protein supplement crackdown India December 2026",
+ "trend": {
+  "date_ist": "2026-12-26",
+  "evidence_url": "https://drugscontrol.org/news-detail.php?newsid=46762",
+  "query": "counterfeit protein supplements crackdown India",
+  "signal": "DrugsControl 26 Dec 2026: Karnataka FDA raids over 100 locations in nationwide crackdown on counterfeit protein powders and mislabelled nutraceuticals; Indore 24 Dec seizure of steroid injections and supplements worth Rs 9.83 lakh. Checked 26 Dec 2026.",
+  "source_url": "https://drugscontrol.org/news-detail.php?newsid=46749"
+ }
+}

@@ -38,7 +38,9 @@ SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","seque
  "photo-rest-cover","photo-rest-tired","photo-rest-sleep","photo-rest-stretch","photo-rest-walk",
  "photo-upi-cover","photo-upi-qr","photo-upi-pin","photo-upi-call","photo-upi-shield",
  "photo-strength-cover","photo-strength-dumbbell","photo-strength-protein","photo-strength-walk","photo-strength-home",
- "photo-sim-cover","photo-sim-tray","photo-sim-permission","photo-sim-lost","photo-sim-shield"}
+ "photo-sim-cover","photo-sim-tray","photo-sim-permission","photo-sim-lost","photo-sim-shield",
+ "photo-protein-cover","photo-protein-raid","photo-protein-seal","photo-protein-price","photo-protein-bill",
+ "photo-123pay-cover","photo-123pay-send","photo-123pay-qr","photo-123pay-balance","photo-123pay-phones"}
 # AI-generated photo scenes: scene -> (assets-src file, crop-top fraction, out w, out h)
 PHOTOS = {
  "photo-cover":  ("longjump-cover.webp",  0.04, 720, 1152),
@@ -129,6 +131,16 @@ PHOTOS = {
  "photo-sim-lost": ("sim-lost.webp", 0.0, 720, 1120),
  "photo-sim-shield": ("sim-shield.webp", 0.0, 720, 1120),
  "photo-prep-cover": ("browser-download-20261217T173436.236626803Z-2-Athlete_s_Long_Jump_at_Sunrise.png", 0.0, 720, 1120), "photo-prep-check": ("browser-download-20261217T173524.909131685Z-3-Sunrise_Long_Jump_Preparation.png", 0.0, 720, 1120), "photo-prep-drills": ("browser-download-20261217T173624.101235987Z-4-Sunrise_High-Knees_Track_Training.png", 0.0, 720, 1120), "photo-prep-runup": ("browser-download-20261217T173712.158219853Z-5-Sunrise_Long_Jump_Sprint.png", 0.0, 720, 1120),
+ "photo-protein-cover": ("protein-cover.webp", 0.0, 720, 1120),
+ "photo-protein-raid": ("protein-raid.webp", 0.0, 720, 1120),
+ "photo-protein-seal": ("protein-seal.webp", 0.0, 720, 1120),
+ "photo-protein-price": ("protein-price.webp", 0.0, 720, 1120),
+ "photo-protein-bill": ("protein-bill.webp", 0.0, 720, 1120),
+ "photo-123pay-cover": ("123pay-cover.webp", 0.0, 720, 1120),
+ "photo-123pay-send": ("123pay-send.webp", 0.0, 720, 1120),
+ "photo-123pay-qr": ("123pay-qr.webp", 0.0, 720, 1120),
+ "photo-123pay-balance": ("123pay-cover.webp", 0.0, 720, 1120),
+ "photo-123pay-phones": ("123pay-send.webp", 0.0, 720, 1120),
 }
 # Rhythm fallback (video unavailable in region): 3 AI step moments stacked.
 STEP_PHOTOS = ["rhythm-step-1.webp", "rhythm-step-2.webp", "rhythm-step-3.webp"]

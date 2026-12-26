@@ -1,0 +1,83 @@
+{
+ "_date": "2026-12-26",
+ "article": {
+  "intro": "PhonePe ने फीचर फोन के लिए UPI 123Pay शुरू किया है — पेमेंट SMS से होगा, इंटरनेट नहीं चाहिए।",
+  "sections": [
+   {
+    "body": "यह SMS आधारित सेवा है जिससे फीचर फोन से बिना इंटरनेट UPI पेमेंट हो सकता है।",
+    "heading": "क्या है UPI 123Pay"
+   },
+   {
+    "body": "मोबाइल नंबर या UPI ID से पैसे भेजना, कैमरे वाले फोन पर QR पेमेंट, बैलेंस और ट्रांज़ैक्शन हिस्ट्री — यह सब मिलेगा।",
+    "heading": "क्या-क्या होगा"
+   },
+   {
+    "body": "फिलहाल चुनिंदा HMD, Nokia, Lava और Itel फीचर फोन पर उपलब्ध है; और मॉडल बाद में जुड़ेंगे।",
+    "heading": "किन फोन पर"
+   },
+   {
+    "body": "बिल पेमेंट, रिचार्ज और आधार आधारित रजिस्ट्रेशन आगे जोड़ने की योजना है।",
+    "heading": "आगे क्या आएगा"
+   }
+  ],
+  "title": "बिना इंटरनेट UPI पेमेंट: PhonePe UPI 123Pay फीचर फोन पर आया"
+ },
+ "category": "computer-science",
+ "colors": [
+  "#4a148c",
+  "#ab47bc"
+ ],
+ "example_key": "upi-123pay-bina-internet",
+ "id": "19-upi-123pay",
+ "pages": [
+  {
+   "body": "PhonePe ने फीचर फोन के लिए UPI 123Pay शुरू किया है — पेमेंट SMS से होगा, इंटरनेट नहीं चाहिए।",
+   "heading": "बिना इंटरनेट UPI",
+   "scene": "photo-123pay-cover"
+  },
+  {
+   "body": "मोबाइल नंबर या UPI ID डालकर पैसे भेज सकते हो, स्मार्टफोन की ज़रूरत नहीं।",
+   "heading": "नंबर या UPI ID से भेजो",
+   "scene": "photo-123pay-send"
+  },
+  {
+   "body": "कैमरे वाले फीचर फोन पर दुकान का QR कोड स्कैन करके भी पेमेंट हो सकेगा।",
+   "heading": "QR भी स्कैन होगा",
+   "scene": "photo-123pay-qr"
+  },
+  {
+   "body": "बैंक बैलेंस और पुराने ट्रांज़ैक्शन की जानकारी भी इसी सेवा से मिलेगी।",
+   "heading": "बैलेंस और हिस्ट्री भी",
+   "scene": "photo-123pay-balance"
+  },
+  {
+   "body": "फिलहाल चुनिंदा HMD, Nokia, Lava और Itel फीचर फोन पर; आगे और मॉडल जुड़ेंगे।",
+   "heading": "किन फोन पर मिलेगा",
+   "scene": "photo-123pay-phones"
+  },
+  {
+   "body": "बिल पेमेंट और रिचार्ज आगे आने वाले हैं। PIN किसी को मत बताओ — नियम वही पुराना है।",
+   "heading": "याद रखो",
+   "scene": "photo-123pay-cover"
+  }
+ ],
+ "references": [
+  {
+   "decision": "photo scene top, Hindi panel below",
+   "fact": "Gadgets 360 Turbo 25 Dec 2026: PhonePe UPI 123Pay SMS-based feature phone UPI, HMD/Nokia/Lava/Itel. Checked 26 Dec 2026.",
+   "page": "all",
+   "visual": "ChatGPT photos 26 Dec 2026"
+  }
+ ],
+ "slug": "upi-123pay-bina-internet",
+ "source": "https://thenewsstrike.com/phonepe-launches-upi-payments-for-indias-feature-phone-users",
+ "title": "बिना इंटरनेट UPI पेमेंट: PhonePe UPI 123Pay फीचर फोन पर आया",
+ "topic": "PhonePe UPI 123Pay feature phones India December 2026",
+ "trend": {
+  "date_ist": "2026-12-26",
+  "evidence_url": "https://turbo.gadgets360.com/en/internet/phonepe-upi-123pay-india-upi-payments-to-feature-phones-offline-11981784",
+  "query": "PhonePe UPI 123Pay feature phone India",
+  "signal": "Gadgets 360 Turbo 25 Dec 2026: PhonePe introduced UPI 123Pay for feature phones, SMS-based, no internet; transfers via mobile number/UPI ID, QR on camera phones, balance/history; selected HMD, Nokia, Lava, Itel models. Checked 26 Dec 2026.",
+  "source_url": "https://thenewsstrike.com/phonepe-launches-upi-payments-for-indias-feature-phone-users"
+ }
+}
