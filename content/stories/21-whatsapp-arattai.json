@@ -1,0 +1,83 @@
+{
+ "_date": "2026-12-27",
+ "category": "computer-science",
+ "colors": [
+  "#00695c",
+  "#26a69a"
+ ],
+ "example_key": "whatsapp-arattai-message",
+ "id": "21-whatsapp-arattai",
+ "slug": "whatsapp-arattai-message-proposal",
+ "title": "WhatsApp से Arattai पर मैसेज? सरकार का UPI जैसा प्रस्ताव",
+ "topic": "MeitY proposal messaging apps interoperability WhatsApp Arattai",
+ "source": "https://www.news18.com/india/message-zohos-arattai-from-whatsapp-govt-proposes-upi-style-interoperability-rule-for-messaging-apps-in-india-ws-lr-10482554.html",
+ "trend": {
+  "date_ist": "2026-12-27",
+  "query": "WhatsApp Arattai interoperability proposal MeitY",
+  "evidence_url": "https://www.freepressjournal.in/amp/tech/indian-govt-proposes-upi-like-interoperability-for-messaging-apps-such-as-whatsapp-arattai-what-does-this-mean",
+  "source_url": "https://www.news18.com/india/message-zohos-arattai-from-whatsapp-govt-proposes-upi-style-interoperability-rule-for-messaging-apps-in-india-ws-lr-10482554.html",
+  "signal": "News18 25 Dec 2026 + Free Press Journal 25 Dec: MeitY consultation paper (24 Dec briefing) proposes UPI-style interoperability so WhatsApp users could message Arattai users; AI content labelling, fake account removal; feedback open till 31 Jan 2027; proposal only, not final law. Checked 27 Dec 2026."
+ },
+ "references": [
+  {
+   "page": "all",
+   "fact": "News18 25 Dec 2026 + FPJ 25 Dec 2026: MeitY consultation proposes messaging interoperability WhatsApp-Arattai, AI labelling; feedback till 31 Jan 2027; not finalised law. Checked 27 Dec 2026.",
+   "visual": "ChatGPT photos 27 Dec 2026",
+   "decision": "photo scene top, Hindi panel below"
+  }
+ ],
+ "pages": [
+  {
+   "heading": "WhatsApp से Arattai पर मैसेज?",
+   "body": "सरकार चाहती है कि अलग-अलग मैसेज ऐप आपस में जुड़ जाएँ, UPI की तरह।",
+   "scene": "photo-arattai-cover"
+  },
+  {
+   "heading": "प्रस्ताव क्या है",
+   "body": "24 दिसंबर को MeitY ने ऑनलाइन सुरक्षा पर परामर्श पत्र रखा, जिसमें यह सुझाव है।",
+   "scene": "photo-arattai-meeting"
+  },
+  {
+   "heading": "UPI जैसा सिस्टम",
+   "body": "जैसे किसी भी ऐप से UPI पेमेंट हो जाता है, वैसे मैसेज भी ऐप बदले बिना पहुँचेगा।",
+   "scene": "photo-arattai-bridge"
+  },
+  {
+   "heading": "AI कंटेंट पर लेबल",
+   "body": "प्रस्ताव में AI से बनी फोटो-वीडियो पर साफ़ लेबल और फेक अकाउंट हटाने की बात भी है।",
+   "scene": "photo-arattai-ailabel"
+  },
+  {
+   "heading": "आपकी राय 31 जनवरी तक",
+   "body": "यह अभी प्रस्ताव है, कानून नहीं। 31 जनवरी 2027 तक जनता अपनी राय दे सकती है।",
+   "scene": "photo-arattai-feedback"
+  },
+  {
+   "heading": "याद रखो",
+   "body": "अभी WhatsApp से Arattai मैसेज नहीं जाता। नियम बना तो ऐप बदलने की झंझट खत्म होगी।",
+   "scene": "photo-arattai-cover"
+  }
+ ],
+ "article": {
+  "title": "WhatsApp से Arattai पर मैसेज? सरकार का UPI जैसा प्रस्ताव",
+  "intro": "सरकार ने प्रस्ताव रखा है कि WhatsApp जैसे मैसेज ऐप देसी ऐप Arattai से जुड़ जाएँ, ताकि बिना ऐप बदले मैसेज भेजा जा सके।",
+  "sections": [
+   {
+    "heading": "प्रस्ताव क्या है",
+    "body": "24 दिसंबर 2026 को MeitY के परामर्श पत्र में मैसेजिंग ऐप्स को आपस में जोड़ने (इंटरऑपरेबिलिटी) का सुझाव आया। यह अभी चर्चा का प्रस्ताव है, अंतिम कानून नहीं।"
+   },
+   {
+    "heading": "UPI जैसा मतलब",
+    "body": "जैसे UPI से किसी भी ऐप से पैसे भेज देते हो, वैसे ही WhatsApp से Arattai यूज़र को मैसेज जा सकेगा, अगर नियम बन गया तो।"
+   },
+   {
+    "heading": "और क्या है प्रस्ताव में",
+    "body": "AI से बने कंटेंट पर साफ़ लेबल, फेक अकाउंट हटाना और यूज़र वेरिफिकेशन जैसे सुझाव भी शामिल हैं।"
+   },
+   {
+    "heading": "आगे क्या होगा",
+    "body": "31 जनवरी 2027 तक जनता MyGov पर राय दे सकती है। उसके बाद सरकार तय करेगी कि कानून बनेगा या नहीं।"
+   }
+  ]
+ }
+}

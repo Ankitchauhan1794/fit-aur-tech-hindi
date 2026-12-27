@@ -1,0 +1,83 @@
+{
+ "_date": "2026-12-27",
+ "category": "fitness",
+ "colors": [
+  "#1b5e20",
+  "#43a047"
+ ],
+ "example_key": "anti-doping-bill-khiladi",
+ "id": "20-anti-doping",
+ "slug": "anti-doping-bill-khiladi-saza",
+ "title": "एंटी-डोपिंग बिल पास: डोपिंग सप्लाई करने वालों को 10 साल तक जेल",
+ "topic": "National Anti-Doping Amendment Bill 2026 Rajya Sabha passed",
+ "source": "https://www.deccanherald.com/india/anti-doping-bill-passed-in-rajya-sabha-mandaviya-says-no-criminal-action-against-athletes-4265603",
+ "trend": {
+  "date_ist": "2026-12-27",
+  "query": "National Anti-Doping Amendment Bill Rajya Sabha",
+  "evidence_url": "https://economictimes.indiatimes.com/news/india/rajya-sabha-passes-anti-doping-bill-athletes-exempt-from-criminal-prosecution-traffickers-face-10-years-in-jail/articleshow/136991370.cms",
+  "source_url": "https://www.deccanherald.com/india/anti-doping-bill-passed-in-rajya-sabha-mandaviya-says-no-criminal-action-against-athletes-4265603",
+  "signal": "Rajya Sabha passed National Anti-Doping (Amendment) Bill 23 Dec 2026 by voice vote; 5-10 years jail + Rs 2-5 lakh fine for trafficking/supplying banned substances, max for minors; athletes no criminal action, only sports bans (ET + Deccan Herald 23 Dec, checked 27 Dec 2026). Lok Sabha + President assent still pending, not law yet."
+ },
+ "references": [
+  {
+   "page": "all",
+   "fact": "ET 23 Dec 2026 + Deccan Herald 23 Dec 2026: Rajya Sabha passed anti-doping amendment bill, 5-10 yr jail, Rs2-5 lakh fine for suppliers, athletes exempt from criminal prosecution, TUE/emergency exemptions. Checked 27 Dec 2026.",
+   "visual": "ChatGPT photos 27 Dec 2026",
+   "decision": "photo scene top, Hindi panel below"
+  }
+ ],
+ "pages": [
+  {
+   "heading": "डोपिंग सप्लाई पर 10 साल तक जेल",
+   "body": "राज्यसभा ने 23 दिसंबर को एंटी-डोपिंग संशोधन बिल पास कर दिया है।",
+   "scene": "photo-doping-cover"
+  },
+  {
+   "heading": "क्या बदला",
+   "body": "प्रतिबंधित दवाएँ बेचने, देने या लिखने वालों पर अब आपराधिक सज़ा का प्रावधान होगा।",
+   "scene": "photo-doping-parliament"
+  },
+  {
+   "heading": "सज़ा कितनी",
+   "body": "5 से 10 साल जेल और ₹2 से ₹5 लाख जुर्माना। नाबालिग खिलाड़ी को देने पर सबसे कड़ी सज़ा।",
+   "scene": "photo-doping-jail"
+  },
+  {
+   "heading": "खिलाड़ी को जेल नहीं",
+   "body": "खेल मंत्री ने साफ़ कहा: खिलाड़ी पर आपराधिक कार्रवाई नहीं, सिर्फ़ खेल नियमों से बैन लगेगा।",
+   "scene": "photo-doping-ban"
+  },
+  {
+   "heading": "दवा लेते समय सावधानी",
+   "body": "बीमारी की दवा हो तो डॉक्टर से पूछो और TUE नियम जानो। सप्लीमेंट बिना जाँच कभी मत लो।",
+   "scene": "photo-doping-doctor"
+  },
+  {
+   "heading": "याद रखो",
+   "body": "बिल अभी लोकसभा और राष्ट्रपति की मंज़ूरी के बाद कानून बनेगा। मेहनत ही असली ताकत है।",
+   "scene": "photo-doping-cover"
+  }
+ ],
+ "article": {
+  "title": "एंटी-डोपिंग बिल पास: डोपिंग सप्लाई करने वालों को 10 साल तक जेल",
+  "intro": "राज्यसभा ने 23 दिसंबर 2026 को राष्ट्रीय एंटी-डोपिंग (संशोधन) बिल पास कर दिया। अब निशाना सिर्फ़ खिलाड़ी नहीं, डोपिंग का सामान पहुँचाने वाले भी होंगे।",
+  "sections": [
+   {
+    "heading": "क्या हुआ",
+    "body": "23 दिसंबर 2026 को राज्यसभा ने ध्वनि मत से राष्ट्रीय एंटी-डोपिंग (संशोधन) बिल पास किया। बिल अभी लोकसभा और राष्ट्रपति की मंज़ूरी के बाद ही कानून बनेगा।"
+   },
+   {
+    "heading": "सज़ा कितनी होगी",
+    "body": "प्रतिबंधित पदार्थ बेचने, सप्लाई करने या देने पर 5 से 10 साल जेल और ₹2 लाख से ₹5 लाख तक जुर्माना प्रस्तावित है। नाबालिग खिलाड़ी को देने पर सबसे कड़ी सज़ा होगी।"
+   },
+   {
+    "heading": "खिलाड़ी के लिए क्या",
+    "body": "खेल मंत्री मनसुख मांडविया ने कहा कि खिलाड़ी पर आपराधिक कार्रवाई नहीं होगी; डोप टेस्ट फेल होने पर खेल नियमों के तहत बैन ही लगेगा।"
+   },
+   {
+    "heading": "खिलाड़ी क्या सावधानी रखे",
+    "body": "बीमारी की दवा लेते समय डॉक्टर को खिलाड़ी होने की बात बताओ, TUE (चिकित्सीय छूट) के नियम जानो और बिना जाँच कोई सप्लीमेंट मत लो।"
+   }
+  ]
+ }
+}
