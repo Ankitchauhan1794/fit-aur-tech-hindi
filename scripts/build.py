@@ -40,7 +40,9 @@ SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","seque
  "photo-strength-cover","photo-strength-dumbbell","photo-strength-protein","photo-strength-walk","photo-strength-home",
  "photo-sim-cover","photo-sim-tray","photo-sim-permission","photo-sim-lost","photo-sim-shield",
  "photo-protein-cover","photo-protein-raid","photo-protein-seal","photo-protein-price","photo-protein-bill",
- "photo-123pay-cover","photo-123pay-send","photo-123pay-qr","photo-123pay-balance","photo-123pay-phones"}
+ "photo-123pay-cover","photo-123pay-send","photo-123pay-qr","photo-123pay-balance","photo-123pay-phones",
+ "photo-doping-cover","photo-doping-parliament","photo-doping-jail","photo-doping-ban","photo-doping-doctor",
+ "photo-arattai-cover","photo-arattai-meeting","photo-arattai-bridge","photo-arattai-ailabel","photo-arattai-feedback"}
 # AI-generated photo scenes: scene -> (assets-src file, crop-top fraction, out w, out h)
 PHOTOS = {
  "photo-cover":  ("longjump-cover.webp",  0.04, 720, 1152),
@@ -141,6 +143,16 @@ PHOTOS = {
  "photo-123pay-qr": ("123pay-qr.webp", 0.0, 720, 1120),
  "photo-123pay-balance": ("123pay-cover.webp", 0.0, 720, 1120),
  "photo-123pay-phones": ("123pay-send.webp", 0.0, 720, 1120),
+ "photo-doping-cover": ("doping-cover.webp", 0.0, 720, 1120),
+ "photo-doping-parliament": ("doping-parliament.webp", 0.0, 720, 1120),
+ "photo-doping-jail": ("doping-jail.webp", 0.0, 720, 1120),
+ "photo-doping-ban": ("doping-ban.webp", 0.0, 720, 1120),
+ "photo-doping-doctor": ("doping-doctor.webp", 0.0, 720, 1120),
+ "photo-arattai-cover": ("arattai-cover.webp", 0.0, 720, 1120),
+ "photo-arattai-meeting": ("arattai-meeting.webp", 0.0, 720, 1120),
+ "photo-arattai-bridge": ("arattai-bridge.webp", 0.0, 720, 1120),
+ "photo-arattai-ailabel": ("arattai-cover.webp", 0.0, 720, 1120),
+ "photo-arattai-feedback": ("arattai-bridge.webp", 0.0, 720, 1120),
 }
 # Rhythm fallback (video unavailable in region): 3 AI step moments stacked.
 STEP_PHOTOS = ["rhythm-step-1.webp", "rhythm-step-2.webp", "rhythm-step-3.webp"]
