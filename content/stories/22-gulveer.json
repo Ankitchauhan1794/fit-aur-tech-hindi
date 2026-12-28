@@ -1,0 +1,83 @@
+{
+ "_date": "2026-12-28",
+ "category": "fitness",
+ "colors": [
+  "#e65100",
+  "#fb8c00"
+ ],
+ "example_key": "gulveer-half-marathon-sub60",
+ "id": "22-gulveer",
+ "slug": "gulveer-singh-half-marathon-59-42",
+ "title": "गुलवीर सिंह: 1 घंटे से कम में हाफ मैराथन दौड़ने वाले पहले भारतीय",
+ "topic": "Gulveer Singh first Indian sub-60 half marathon 59:42",
+ "source": "https://www.olympics.com/en/news/who-is-gulveer-singh-india-athlete-long-distance-runner",
+ "trend": {
+  "date_ist": "2026-12-28",
+  "query": "Gulveer Singh half marathon 59:42 first Indian",
+  "evidence_url": "https://economictimes.indiatimes.com/news/sports/other-sports/2026s-sporting-heroes-sooryavanshis-ipl-madness-indias-hockey-gold-after-44-years-historic-t20-world-cup-triumph-new-heroes-reach-new-heights/articleshow/137068857.cms",
+  "source_url": "https://www.olympics.com/en/news/who-is-gulveer-singh-india-athlete-long-distance-runner",
+  "signal": "ET 27 Dec 2026 year-end sporting heroes lists Gulveer Singh: first Indian half-marathon under an hour, 59:42 in New York, and first Indian sub-4-minute mile 3:55.63. Olympics.com confirms 59:42, third place, first Indian under 60 minutes. Checked 28 Dec 2026."
+ },
+ "references": [
+  {
+   "page": "all",
+   "fact": "ET 27 Dec 2026 + Olympics.com: Gulveer 59:42 NYC Half Marathon, first Indian under 60 min, third; previous Indian best Avinash Sable 1:00:30 (2020); sub-4 mile 3:55.63. Pace ~2:50/km derived. Checked 28 Dec 2026.",
+   "visual": "ChatGPT photos 28 Dec 2026",
+   "decision": "photo scene top, Hindi panel below"
+  }
+ ],
+ "pages": [
+  {
+   "heading": "59 मिनट 42 सेकंड!",
+   "body": "गुलवीर सिंह हाफ मैराथन 1 घंटे से कम में दौड़ने वाले पहले भारतीय बने।",
+   "scene": "photo-gulveer-cover"
+  },
+  {
+   "heading": "न्यूयॉर्क में तीसरा स्थान",
+   "body": "न्यूयॉर्क सिटी हाफ मैराथन में वे तीसरे रहे और समय रहा 59:42।",
+   "scene": "photo-gulveer-finish"
+  },
+  {
+   "heading": "पुराना रिकॉर्ड टूटा",
+   "body": "इससे पहले भारतीय सर्वश्रेष्ठ समय अविनाश साबले का 1:00:30 था।",
+   "scene": "photo-gulveer-record"
+  },
+  {
+   "heading": "रफ्तार समझो",
+   "body": "पूरी दौड़ में औसत रफ्तार करीब 2 मिनट 50 सेकंड प्रति किलोमीटर रही।",
+   "scene": "photo-gulveer-pace"
+  },
+  {
+   "heading": "एक और रिकॉर्ड",
+   "body": "गुलवीर 4 मिनट से कम में 1 मील दौड़ने वाले भी पहले भारतीय हैं: 3:55.63।",
+   "scene": "photo-gulveer-mile"
+  },
+  {
+   "heading": "सीख क्या है",
+   "body": "बड़ी दूरी की रफ्तार रोज़ के धैर्य और लगातार अभ्यास से बनती है।",
+   "scene": "photo-gulveer-cover"
+  }
+ ],
+ "article": {
+  "title": "गुलवीर सिंह: 1 घंटे से कम में हाफ मैराथन दौड़ने वाले पहले भारतीय",
+  "intro": "2026 के खेल नायकों की सूची में गुलवीर सिंह का नाम इसलिए खास है क्योंकि उन्होंने भारतीय लंबी दूरी की दौड़ की एक बड़ी सीमा तोड़ी: हाफ मैराथन 1 घंटे से कम में।",
+  "sections": [
+   {
+    "heading": "क्या हुआ",
+    "body": "न्यूयॉर्क सिटी हाफ मैराथन में गुलवीर सिंह ने 59 मिनट 42 सेकंड में दौड़ पूरी की और तीसरा स्थान पाया। वे 60 मिनट से कम में हाफ मैराथन दौड़ने वाले पहले भारतीय बने।"
+   },
+   {
+    "heading": "पुराना सर्वश्रेष्ठ समय",
+    "body": "इससे पहले भारतीय सर्वश्रेष्ठ समय अविनाश साबले का 1 घंटा 00 मिनट 30 सेकंड था, जो 2020 में बना था। गुलवीर ने वह समय करीब 48 सेकंड से सुधारा।"
+   },
+   {
+    "heading": "रफ्तार कितनी थी",
+    "body": "21.1 किलोमीटर की दौड़ 59:42 में पूरी करने का मतलब है औसतन करीब 2 मिनट 50 सेकंड प्रति किलोमीटर की रफ्तार, वह भी बिना रुके।"
+   },
+   {
+    "heading": "मील में भी पहला नाम",
+    "body": "गुलवीर सिंह 3:55.63 समय के साथ 4 मिनट से कम में 1 मील दौड़ने वाले भी पहले भारतीय हैं।"
+   }
+  ]
+ }
+}

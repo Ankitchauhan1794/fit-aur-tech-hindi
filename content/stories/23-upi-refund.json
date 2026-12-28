@@ -1,0 +1,83 @@
+{
+ "_date": "2026-12-28",
+ "category": "computer-science",
+ "colors": [
+  "#1565c0",
+  "#42a5f5"
+ ],
+ "example_key": "rbi-failed-upi-refund-100",
+ "id": "23-upi-refund",
+ "slug": "failed-upi-refund-100-rupee-rule",
+ "title": "UPI पैसा कटा पर नहीं पहुँचा? देरी पर रोज़ ₹100 मुआवज़ा का नियम",
+ "topic": "RBI failed UPI reversal T+1 Rs100 per day compensation",
+ "source": "https://www.moneycontrol.com/news/business/banks/rbi-consolidates-digital-payment-customer-protection-rules-sets-timelines-for-failed-transactions-14111074.html",
+ "trend": {
+  "date_ist": "2026-12-28",
+  "query": "RBI failed UPI refund Rs 100 per day T+1",
+  "evidence_url": "https://www.business-standard.com/finance/news/new-rbi-rules-100-daily-compensation-delayed-digital-payment-reversals-126122500111_1.html",
+  "source_url": "https://www.moneycontrol.com/news/business/banks/rbi-consolidates-digital-payment-customer-protection-rules-sets-timelines-for-failed-transactions-14111074.html",
+  "signal": "RBI Digital Payments Customer Protection Directions 2026 issued 24 Dec 2026, effective immediately (Business Standard 25 Dec, Moneycontrol 24 Dec): UPI person transfer debited not credited reversal by T+1, merchant UPI/ATM by T+5, Rs100/day compensation automatic without complaint. Checked 28 Dec 2026."
+ },
+ "references": [
+  {
+   "page": "all",
+   "fact": "Business Standard 25 Dec 2026 + Moneycontrol 24 Dec 2026: RBI directions 24 Dec effective immediately, UPI P2P T+1, merchant T+5, ATM T+5, Rs100/day auto compensation, online dispute + ombudsman. Checked 28 Dec 2026.",
+   "visual": "ChatGPT photos 28 Dec 2026",
+   "decision": "photo scene top, Hindi panel below"
+  }
+ ],
+ "pages": [
+  {
+   "heading": "UPI पैसा कटा, पहुँचा नहीं?",
+   "body": "RBI के नए नियमों में वापसी की समय-सीमा साफ़ कर दी गई है।",
+   "scene": "photo-refund-cover"
+  },
+  {
+   "heading": "किसी व्यक्ति को भेजा था",
+   "body": "खाते से पैसा कटा और सामने वाले को नहीं मिला, तो वापसी T+1 दिन तक।",
+   "scene": "photo-refund-person"
+  },
+  {
+   "heading": "दुकान पर पेमेंट था",
+   "body": "दुकानदार को पुष्टि नहीं मिली तो वापसी की सीमा T+5 दिन है। ATM में भी T+5।",
+   "scene": "photo-refund-shop"
+  },
+  {
+   "heading": "देरी हुई तो ₹100 रोज़",
+   "body": "सीमा के बाद हर दिन की देरी पर ₹100 मुआवज़ा मिलेगा।",
+   "scene": "photo-refund-money"
+  },
+  {
+   "heading": "क्लेम नहीं करना पड़ेगा",
+   "body": "मुआवज़ा अपने आप खाते में आना चाहिए, शिकायत का इंतज़ार नहीं।",
+   "scene": "photo-refund-auto"
+  },
+  {
+   "heading": "फिर भी अटके तो",
+   "body": "ऐप/बैंक में ऑनलाइन विवाद दर्ज करो, हल न मिले तो RBI लोकपाल तक जाओ।",
+   "scene": "photo-refund-cover"
+  }
+ ],
+ "article": {
+  "title": "UPI पैसा कटा पर नहीं पहुँचा? देरी पर रोज़ ₹100 मुआवज़ा का नियम",
+  "intro": "24 दिसंबर 2026 को RBI ने डिजिटल पेमेंट ग्राहक सुरक्षा के नियम एक जगह जारी किए और ये तुरंत लागू हुए। फेल हुए UPI, IMPS और ATM लेन-देन की वापसी की सीमा अब साफ़ है।",
+  "sections": [
+   {
+    "heading": "व्यक्ति को भेजा पैसा",
+    "body": "UPI या IMPS से किसी व्यक्ति को पैसा भेजा, खाते से कटा लेकिन सामने वाले को नहीं मिला, तो बैंक को T+1 दिन तक पैसा वापस करना है। T का मतलब लेन-देन वाला दिन है।"
+   },
+   {
+    "heading": "दुकान और ATM",
+    "body": "दुकान पर UPI पेमेंट कटा लेकिन दुकानदार को पुष्टि नहीं मिली, या ATM से पैसा कटा पर नकद नहीं निकला, तो वापसी की सीमा T+5 दिन है।"
+   },
+   {
+    "heading": "देरी पर मुआवज़ा",
+    "body": "सीमा से ज़्यादा देरी होने पर हर दिन ₹100 मुआवज़ा मिलेगा और यह अपने आप खाते में आना चाहिए, इसके लिए अलग से क्लेम नहीं करना पड़ेगा।"
+   },
+   {
+    "heading": "हल न मिले तो",
+    "body": "बैंक या पेमेंट ऐप में ऑनलाइन विवाद दर्ज किया जा सकता है। समय पर हल न मिले तो RBI की एकीकृत लोकपाल योजना में शिकायत का रास्ता है।"
+   }
+  ]
+ }
+}

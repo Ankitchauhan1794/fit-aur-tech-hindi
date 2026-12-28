@@ -42,7 +42,9 @@ SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","seque
  "photo-protein-cover","photo-protein-raid","photo-protein-seal","photo-protein-price","photo-protein-bill",
  "photo-123pay-cover","photo-123pay-send","photo-123pay-qr","photo-123pay-balance","photo-123pay-phones",
  "photo-doping-cover","photo-doping-parliament","photo-doping-jail","photo-doping-ban","photo-doping-doctor",
- "photo-arattai-cover","photo-arattai-meeting","photo-arattai-bridge","photo-arattai-ailabel","photo-arattai-feedback"}
+ "photo-arattai-cover","photo-arattai-meeting","photo-arattai-bridge","photo-arattai-ailabel","photo-arattai-feedback",
+ "photo-gulveer-cover","photo-gulveer-finish","photo-gulveer-record","photo-gulveer-pace","photo-gulveer-mile",
+ "photo-refund-cover","photo-refund-person","photo-refund-shop","photo-refund-money","photo-refund-auto"}
 # AI-generated photo scenes: scene -> (assets-src file, crop-top fraction, out w, out h)
 PHOTOS = {
  "photo-cover":  ("longjump-cover.webp",  0.04, 720, 1152),
@@ -153,6 +155,16 @@ PHOTOS = {
  "photo-arattai-bridge": ("arattai-bridge.webp", 0.0, 720, 1120),
  "photo-arattai-ailabel": ("arattai-cover.webp", 0.0, 720, 1120),
  "photo-arattai-feedback": ("arattai-bridge.webp", 0.0, 720, 1120),
+ "photo-gulveer-cover": ("gulveer-cover.webp", 0.0, 720, 1120),
+ "photo-gulveer-finish": ("gulveer-finish.webp", 0.0, 720, 1120),
+ "photo-gulveer-record": ("gulveer-record.webp", 0.0, 720, 1120),
+ "photo-gulveer-pace": ("gulveer-cover.webp", 0.0, 720, 1120),
+ "photo-gulveer-mile": ("gulveer-finish.webp", 0.0, 720, 1120),
+ "photo-refund-cover": ("refund-cover.webp", 0.0, 720, 1120),
+ "photo-refund-person": ("refund-person.webp", 0.0, 720, 1120),
+ "photo-refund-shop": ("refund-shop.webp", 0.0, 720, 1120),
+ "photo-refund-money": ("refund-money.webp", 0.0, 720, 1120),
+ "photo-refund-auto": ("refund-auto.webp", 0.0, 720, 1120),
 }
 # Rhythm fallback (video unavailable in region): 3 AI step moments stacked.
 STEP_PHOTOS = ["rhythm-step-1.webp", "rhythm-step-2.webp", "rhythm-step-3.webp"]
