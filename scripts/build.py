@@ -46,7 +46,9 @@ SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","seque
  "photo-gulveer-cover","photo-gulveer-finish","photo-gulveer-record","photo-gulveer-pace","photo-gulveer-mile",
  "photo-refund-cover","photo-refund-person","photo-refund-shop","photo-refund-money","photo-refund-auto",
  "photo-vault-cover","photo-vault-bar","photo-vault-runup","photo-vault-sprint","photo-vault-finish",
- "photo-aadhaar-cover","photo-aadhaar-app","photo-aadhaar-email","photo-aadhaar-otp","photo-aadhaar-face"}
+ "photo-aadhaar-cover","photo-aadhaar-app","photo-aadhaar-email","photo-aadhaar-otp","photo-aadhaar-face",
+ "photo-charani-cover","photo-charani-bowl","photo-charani-spin","photo-charani-wicket","photo-charani-celebrate",
+ "photo-sms-cover","photo-sms-bank","photo-sms-calendar","photo-sms-phone","photo-sms-email"}
 # AI-generated photo scenes: scene -> (assets-src file, crop-top fraction, out w, out h)
 PHOTOS = {
  "photo-cover":  ("longjump-cover.webp",  0.04, 720, 1152),
@@ -177,6 +179,16 @@ PHOTOS = {
  "photo-aadhaar-email": ("aadhaar-email.webp", 0.0, 720, 1120),
  "photo-aadhaar-otp": ("aadhaar-app.webp", 0.0, 720, 1120),
  "photo-aadhaar-face": ("aadhaar-cover.webp", 0.0, 720, 1120),
+ "photo-charani-cover": ("charani-cover.webp", 0.0, 720, 1120),
+ "photo-charani-bowl": ("charani-bowl.webp", 0.0, 720, 1120),
+ "photo-charani-spin": ("charani-spin.webp", 0.0, 720, 1120),
+ "photo-charani-wicket": ("charani-wicket.webp", 0.0, 720, 1120),
+ "photo-charani-celebrate": ("charani-celebrate.webp", 0.0, 720, 1120),
+ "photo-sms-cover": ("sms-cover.webp", 0.0, 720, 1120),
+ "photo-sms-bank": ("sms-bank.webp", 0.0, 720, 1120),
+ "photo-sms-calendar": ("sms-calendar.webp", 0.0, 720, 1120),
+ "photo-sms-phone": ("sms-phone.webp", 0.0, 720, 1120),
+ "photo-sms-email": ("sms-cover.webp", 0.0, 720, 1120),
 }
 # Rhythm fallback (video unavailable in region): 3 AI step moments stacked.
 STEP_PHOTOS = ["rhythm-step-1.webp", "rhythm-step-2.webp", "rhythm-step-3.webp"]

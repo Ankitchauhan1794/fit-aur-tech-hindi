@@ -1,0 +1,83 @@
+{
+ "_date": "2026-12-30",
+ "id": "27-bank-sms",
+ "slug": "bank-sms-alert-500-rupee-rule-january",
+ "category": "computer-science",
+ "colors": [
+  "#00695c",
+  "#26a69a"
+ ],
+ "title": "₹500 तक की पेमेंट पर बैंक SMS बंद! जनवरी से नया नियम समझो",
+ "topic": "Bank SMS alerts Rs500 or less stop January 2027 HDFC ICICI Canara RBI rule",
+ "example_key": "bank-sms-500-jan2027",
+ "source": "https://economictimes.indiatimes.com/news/new-updates/upi-transaction-alert-policy-2027-will-your-bank-stop-sms-alerts-check-what-you-can-do-to-avoid-missing-payment-notifications/articleshow/136920425.cms",
+ "trend": {
+  "date_ist": "2026-12-30",
+  "query": "bank SMS alert 500 rupees stop January 2027 HDFC ICICI RBI",
+  "signal": "ET 21 Dec 2026 + India TV 29 Dec 2026: RBI directions 24 June 2026 effective 1 Jan 2027, SMS mandatory above Rs500, Rs500 or less bank policy, email alerts continue where registered. HDFC 1 Jan UPI <=500 no SMS, Canara 1 Jan debit>200 credit>500, ICICI 7 Jan <=500 no SMS, Axis 15 Jan. Checked 30 Dec 2026.",
+  "evidence_url": "https://www.indiatvnews.com/technology/news/new-phone-rules-from-january-1-2027-whatsapp-sim-binding-bank-alerts-and-aadhaar-to-change-2026-12-29-1063135",
+  "source_url": "https://economictimes.indiatimes.com/news/new-updates/upi-transaction-alert-policy-2027-will-your-bank-stop-sms-alerts-check-what-you-can-do-to-avoid-missing-payment-notifications/articleshow/136920425.cms"
+ },
+ "pages": [
+  {
+   "heading": "₹500 तक SMS बंद!",
+   "body": "जनवरी से छोटी पेमेंट पर कई बैंकों का SMS अलर्ट नहीं आएगा।",
+   "scene": "photo-sms-cover"
+  },
+  {
+   "heading": "RBI का नियम क्या है",
+   "body": "₹500 से ऊपर SMS ज़रूरी रहेगा, ₹500 तक बैंक अपने हिसाब से तय करेगा।",
+   "scene": "photo-sms-bank"
+  },
+  {
+   "heading": "कौन-सा बैंक कब से",
+   "body": "HDFC और Canara 1 जनवरी, ICICI 7 जनवरी, Axis 15 जनवरी से।",
+   "scene": "photo-sms-calendar"
+  },
+  {
+   "heading": "Canara का अलग नियम",
+   "body": "Canara में ₹200 से ऊपर डेबिट और ₹500 से ऊपर क्रेडिट पर SMS आएगा।",
+   "scene": "photo-sms-phone"
+  },
+  {
+   "heading": "ईमेल अलर्ट जारी रहेगा",
+   "body": "बैंक में ईमेल दर्ज है तो हर रकम का ईमेल अलर्ट मिलता रहेगा।",
+   "scene": "photo-sms-email"
+  },
+  {
+   "heading": "अभी क्या करो",
+   "body": "बैंक ऐप नोटिफिकेशन चालू करो और ईमेल सही दर्ज है या नहीं, जाँच लो।",
+   "scene": "photo-sms-cover"
+  }
+ ],
+ "article": {
+  "title": "₹500 तक की पेमेंट पर बैंक SMS बंद! जनवरी से नया नियम समझो",
+  "intro": "1 जनवरी 2027 से कई बैंकों में ₹500 या उससे कम की डिजिटल पेमेंट पर SMS अलर्ट आना बंद हो सकता है। पेमेंट बंद नहीं होगी, सिर्फ़ सूचना का तरीका बदलेगा।",
+  "sections": [
+   {
+    "heading": "RBI का नियम",
+    "body": "RBI के 24 जून 2026 के निर्देशों के अनुसार ₹500 से ऊपर के इलेक्ट्रॉनिक लेनदेन पर तुरंत SMS ज़रूरी रहेगा। ₹500 तक SMS भेजना बैंक की अपनी नीति पर होगा और इसके लिए ग्राहक से शुल्क नहीं लिया जाएगा।"
+   },
+   {
+    "heading": "बैंक के हिसाब से तारीख",
+    "body": "HDFC Bank 1 जनवरी से ₹500 तक UPI पर SMS नहीं भेजेगा। Canara Bank 1 जनवरी से ₹200 से ऊपर डेबिट और ₹500 से ऊपर क्रेडिट पर SMS भेजेगा। ICICI Bank 7 जनवरी और Axis Bank 15 जनवरी से ₹500 तक SMS बंद करेगा।"
+   },
+   {
+    "heading": "ईमेल और ऐप अलर्ट",
+    "body": "जिनका ईमेल बैंक में दर्ज है, उन्हें हर रकम का ईमेल अलर्ट मिलता रहेगा। बैंक ऐप और UPI ऐप के नोटिफिकेशन भी चालू रखो ताकि छोटी पेमेंट छूटे नहीं।"
+   },
+   {
+    "heading": "सावधानी",
+    "body": "SMS न आए तो यह मत समझो कि पेमेंट हुई ही नहीं। समय-समय पर बैंक ऐप और स्टेटमेंट जाँचो, अनजान डेबिट दिखे तो तुरंत बैंक को बताओ।"
+   }
+  ]
+ },
+ "references": [
+  {
+   "page": "all",
+   "fact": "ET 21 Dec 2026 + India TV 29 Dec 2026: RBI rule above Rs500 SMS mandatory, up to Rs500 bank policy, email continues; HDFC/Canara 1 Jan, ICICI 7 Jan, Axis 15 Jan 2027. Checked 30 Dec 2026.",
+   "visual": "ChatGPT photos 30 Dec 2026",
+   "decision": "photo scene top, Hindi panel below"
+  }
+ ]
+}
