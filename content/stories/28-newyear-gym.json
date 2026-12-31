@@ -1,0 +1,83 @@
+{
+ "_date": "2026-12-31",
+ "id": "28-newyear-gym",
+ "slug": "new-year-gym-resolution-6-week-plan",
+ "category": "fitness",
+ "colors": [
+  "#e65100",
+  "#fb8c00"
+ ],
+ "title": "नया साल, जिम का संकल्प! फरवरी तक टिकने का 6 हफ़्ते का आसान प्लान",
+ "topic": "New Year gym resolution India 6 week plan WHO 150 minutes",
+ "example_key": "newyear-gym-2027",
+ "source": "https://roundhouse.in/writing/new-year-gym-resolution-india-6-week-plan",
+ "trend": {
+  "date_ist": "2026-12-31",
+  "query": "New Year gym resolution India 2027",
+  "signal": "Roundhouse (updated ~21 Dec 2026, checked 31 Dec): most resolutions end week 3, start 2x35min weeks1-2, 3x45min weeks3-4, gym within 15 min, skip 12-month plan till week6. FindYourFit 24 Dec 2026: WHO 150-300 min moderate/week + muscle 2+ days.",
+  "evidence_url": "https://roundhouse.in/writing/new-year-gym-resolution-india-6-week-plan",
+  "source_url": "https://www.findyourfit.club/blog/new-year-fitness-plan-2027"
+ },
+ "pages": [
+  {
+   "heading": "नया साल, नया संकल्प!",
+   "body": "जिम शुरू करना आसान है, फरवरी तक टिकना असली जीत है।",
+   "scene": "photo-newyear-cover"
+  },
+  {
+   "heading": "पहले 2 हफ़्ते हल्का शुरू करो",
+   "body": "हफ़्ते में सिर्फ़ 2 दिन, 35 मिनट। थककर नहीं, ताज़ा होकर घर लौटो।",
+   "scene": "photo-newyear-start"
+  },
+  {
+   "heading": "फिर धीरे-धीरे बढ़ाओ",
+   "body": "तीसरे-चौथे हफ़्ते 3 दिन, 45 मिनट। वज़न और समय नोट करना शुरू करो।",
+   "scene": "photo-newyear-progress"
+  },
+  {
+   "heading": "जिम घर के पास चुनो",
+   "body": "15 मिनट के अंदर का जिम दूर के बड़े जिम से ज़्यादा टिकता है।",
+   "scene": "photo-newyear-nearby"
+  },
+  {
+   "heading": "साल भर का प्लान मत लो",
+   "body": "पहले 6 हफ़्ते आदत बनाओ, फिर लंबा प्लान सोचो।",
+   "scene": "photo-newyear-plan"
+  },
+  {
+   "heading": "WHO का लक्ष्य याद रखो",
+   "body": "हफ़्ते में 150-300 मिनट मध्यम गतिविधि और 2 दिन मांसपेशी मज़बूत करने वाली कसरत।",
+   "scene": "photo-newyear-cover"
+  }
+ ],
+ "article": {
+  "title": "नया साल, जिम का संकल्प! फरवरी तक टिकने का 6 हफ़्ते का आसान प्लान",
+  "intro": "हर जनवरी जिम भर जाते हैं और फरवरी तक कई लोग छोड़ देते हैं। वजह अक्सर एक ही होती है — शुरुआत बहुत तेज़ और जिम बहुत दूर।",
+  "sections": [
+   {
+    "heading": "पहले 2 हफ़्ते",
+    "body": "हफ़्ते में दो दिन, हर बार करीब 35 मिनट। मकसद सिर्फ़ समय पर पहुँचना और बुनियादी मूवमेंट सीखना है। कसरत के बाद ऐसा लगे कि दो सेट और हो सकते थे।"
+   },
+   {
+    "heading": "तीसरा से छठा हफ़्ता",
+    "body": "तीसरे-चौथे हफ़्ते तीन दिन 45 मिनट करो और वज़न या समय लिखना शुरू करो। छठे हफ़्ते तक कुल सेशन गिनो, तभी लंबा प्लान लेने का फैसला करो।"
+   },
+   {
+    "heading": "जिम चुनते समय",
+    "body": "घर या काम से 15 मिनट के अंदर का जिम चुनो, तय दिन कैलेंडर में लिखो और बैग रात को तैयार रखो। साल भर का प्लान पहले दिन मत लो।"
+   },
+   {
+    "heading": "कितनी कसरत काफ़ी है",
+    "body": "WHO के अनुसार वयस्कों को हफ़्ते में 150-300 मिनट मध्यम गतिविधि और कम से कम 2 दिन मांसपेशी मज़बूत करने वाली कसरत करनी चाहिए। लंबे समय बाद शुरू कर रहे हो या कोई बीमारी है तो पहले डॉक्टर से पूछो।"
+   }
+  ]
+ },
+ "references": [
+  {
+   "page": "all",
+   "fact": "Roundhouse checked 31 Dec 2026: 2x35min wks1-2, 3x45min wks3-4, 15-min gym, no 12-month plan till wk6. FindYourFit 24 Dec 2026 WHO 150-300min + muscle 2+ days.",
+   "visual": "ChatGPT photos 31 Dec 2026",
+   "decision": "photo scene top, Hindi panel below"
+  }
+ ]
+}

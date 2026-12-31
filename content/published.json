@@ -133,5 +133,15 @@
   "id": "27-bank-sms",
   "slug": "bank-sms-alert-500-rupee-rule-january",
   "date": "2026-12-30"
+ },
+ {
+  "id": "28-newyear-gym",
+  "slug": "new-year-gym-resolution-6-week-plan",
+  "date": "2026-12-31"
+ },
+ {
+  "id": "29-fraud-compensation",
+  "slug": "digital-fraud-25000-compensation-rbi-rule",
+  "date": "2026-12-31"
  }
 ]

@@ -1,0 +1,83 @@
+{
+ "_date": "2026-12-31",
+ "id": "29-fraud-compensation",
+ "slug": "digital-fraud-25000-compensation-rbi-rule",
+ "category": "computer-science",
+ "colors": [
+  "#283593",
+  "#5c6bc0"
+ ],
+ "title": "ऑनलाइन फ्रॉड में पैसे गए? 1 जनवरी से ₹25,000 तक मुआवज़ा मिल सकता है",
+ "topic": "RBI digital fraud compensation 25000 January 1 2027 85 percent 5 days",
+ "example_key": "fraud-compensation-2027",
+ "source": "https://english.mathrubhumi.com/amp/news/money/rbi-digital-fraud-compensation-rules-january-2027-dig3wdjn",
+ "trend": {
+  "date_ist": "2026-12-31",
+  "query": "RBI digital fraud compensation 25000 January 1 2027",
+  "signal": "Mathrubhumi 29 Dec 2026 20:22 IST + BusinessToday 29 Dec: RBI amended directions 24 June 2026, from 1 Jan 2027 individual gross loss up to Rs50000 gets 85% net loss or Rs25000 whichever less, once in lifetime, report bank + 1930/cybercrime portal within 5 calendar days. Checked 31 Dec 2026.",
+  "evidence_url": "https://english.mathrubhumi.com/amp/news/money/rbi-digital-fraud-compensation-rules-january-2027-dig3wdjn",
+  "source_url": "https://www.businesstoday.in/industry/banks/story/lost-money-to-online-fraud-you-can-get-up-to-rs25000-from-banks-from-january-1-2027-check-rules-576253-2026-12-29"
+ },
+ "pages": [
+  {
+   "heading": "फ्रॉड में पैसे गए?",
+   "body": "1 जनवरी से छोटे डिजिटल फ्रॉड पर मुआवज़े का नया रास्ता खुलेगा।",
+   "scene": "photo-fraudcomp-cover"
+  },
+  {
+   "heading": "₹25,000 तक मिल सकता है",
+   "body": "₹50,000 तक के नुकसान पर नेट लॉस का 85% या ₹25,000, जो कम हो।",
+   "scene": "photo-fraudcomp-money"
+  },
+  {
+   "heading": "5 दिन में रिपोर्ट ज़रूरी",
+   "body": "बैंक और 1930 या साइबर क्राइम पोर्टल, दोनों को 5 कैलेंडर दिन में बताओ।",
+   "scene": "photo-fraudcomp-report"
+  },
+  {
+   "heading": "ज़िंदगी में एक बार",
+   "body": "यह मुआवज़ा एक व्यक्ति को जीवन में सिर्फ़ एक बार मिलेगा।",
+   "scene": "photo-fraudcomp-once"
+  },
+  {
+   "heading": "पूरा रिफंड नहीं है",
+   "body": "यह आंशिक मुआवज़ा है, हर मामले में बैंक जाँच के बाद तय करेगा।",
+   "scene": "photo-fraudcomp-bank"
+  },
+  {
+   "heading": "अभी क्या याद रखो",
+   "body": "फ्रॉड हो तो देर मत करो — तुरंत बैंक और 1930 पर रिपोर्ट करो।",
+   "scene": "photo-fraudcomp-cover"
+  }
+ ],
+ "article": {
+  "title": "ऑनलाइन फ्रॉड में पैसे गए? 1 जनवरी से ₹25,000 तक मुआवज़ा मिल सकता है",
+  "intro": "1 जनवरी 2027 से डिजिटल फ्रॉड में छोटे नुकसान झेलने वालों के लिए आंशिक मुआवज़े का औपचारिक रास्ता शुरू होगा। यह RBI के 24 जून 2026 के संशोधित निर्देशों से आया है।",
+  "sections": [
+   {
+    "heading": "कितना मिलेगा",
+    "body": "व्यक्ति या एकल स्वामित्व वाले का कुल नुकसान ₹50,000 तक हो तो नेट लॉस का 85 प्रतिशत या ₹25,000, जो कम हो, मिलेगा। जैसे ₹25,000 नेट लॉस पर ₹21,250।"
+   },
+   {
+    "heading": "शर्तें क्या हैं",
+    "body": "फ्रॉड के 5 कैलेंडर दिन के अंदर बैंक को और National Cyber Crime Reporting Portal या 1930 हेल्पलाइन पर रिपोर्ट करना ज़रूरी है। बैंक जाँच में नुकसान असली साबित होना चाहिए।"
+   },
+   {
+    "heading": "एक बार ही मिलेगा",
+    "body": "यह सुविधा जीवन में एक बार है और 1 जनवरी 2027 से शुरू होने वाले नियमों के तहत आएगी। इससे पहले के लेनदेन पुराने नियमों में रहेंगे।"
+   },
+   {
+    "heading": "सावधानी",
+    "body": "यह पूरा रिफंड नहीं है। OTP या PIN किसी को मत दो, और फ्रॉड होते ही तुरंत रिपोर्ट करो — देरी से मुआवज़ा रुक सकता है।"
+   }
+  ]
+ },
+ "references": [
+  {
+   "page": "all",
+   "fact": "Mathrubhumi 29 Dec 2026 + BusinessToday 29 Dec: 85% net loss or Rs25000, gross up to Rs50000, once lifetime, report bank+1930 within 5 days, from 1 Jan 2027. Checked 31 Dec 2026.",
+   "visual": "ChatGPT photos 31 Dec 2026",
+   "decision": "photo scene top, Hindi panel below"
+  }
+ ]
+}

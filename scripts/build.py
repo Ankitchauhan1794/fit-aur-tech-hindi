@@ -48,7 +48,9 @@ SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","seque
  "photo-vault-cover","photo-vault-bar","photo-vault-runup","photo-vault-sprint","photo-vault-finish",
  "photo-aadhaar-cover","photo-aadhaar-app","photo-aadhaar-email","photo-aadhaar-otp","photo-aadhaar-face",
  "photo-charani-cover","photo-charani-bowl","photo-charani-spin","photo-charani-wicket","photo-charani-celebrate",
- "photo-sms-cover","photo-sms-bank","photo-sms-calendar","photo-sms-phone","photo-sms-email"}
+ "photo-sms-cover","photo-sms-bank","photo-sms-calendar","photo-sms-phone","photo-sms-email",
+ "photo-newyear-cover","photo-newyear-start","photo-newyear-progress","photo-newyear-nearby","photo-newyear-plan",
+ "photo-fraudcomp-cover","photo-fraudcomp-money","photo-fraudcomp-report","photo-fraudcomp-once","photo-fraudcomp-bank"}
 # AI-generated photo scenes: scene -> (assets-src file, crop-top fraction, out w, out h)
 PHOTOS = {
  "photo-cover":  ("longjump-cover.webp",  0.04, 720, 1152),
@@ -189,6 +191,16 @@ PHOTOS = {
  "photo-sms-calendar": ("sms-calendar.webp", 0.0, 720, 1120),
  "photo-sms-phone": ("sms-phone.webp", 0.0, 720, 1120),
  "photo-sms-email": ("sms-cover.webp", 0.0, 720, 1120),
+ "photo-newyear-cover": ("newyear-cover.webp", 0.0, 720, 1120),
+ "photo-newyear-start": ("newyear-start.webp", 0.0, 720, 1120),
+ "photo-newyear-progress": ("newyear-progress.webp", 0.0, 720, 1120),
+ "photo-newyear-nearby": ("newyear-nearby.webp", 0.0, 720, 1120),
+ "photo-newyear-plan": ("newyear-plan.webp", 0.0, 720, 1120),
+ "photo-fraudcomp-cover": ("fraudcomp-cover.webp", 0.0, 720, 1120),
+ "photo-fraudcomp-money": ("fraudcomp-money.webp", 0.0, 720, 1120),
+ "photo-fraudcomp-report": ("fraudcomp-report.webp", 0.0, 720, 1120),
+ "photo-fraudcomp-once": ("fraudcomp-cover.webp", 0.0, 720, 1120),
+ "photo-fraudcomp-bank": ("fraudcomp-report.webp", 0.0, 720, 1120),
 }
 # Rhythm fallback (video unavailable in region): 3 AI step moments stacked.
 STEP_PHOTOS = ["rhythm-step-1.webp", "rhythm-step-2.webp", "rhythm-step-3.webp"]
