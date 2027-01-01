@@ -50,7 +50,9 @@ SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","seque
  "photo-charani-cover","photo-charani-bowl","photo-charani-spin","photo-charani-wicket","photo-charani-celebrate",
  "photo-sms-cover","photo-sms-bank","photo-sms-calendar","photo-sms-phone","photo-sms-email",
  "photo-newyear-cover","photo-newyear-start","photo-newyear-progress","photo-newyear-nearby","photo-newyear-plan",
- "photo-fraudcomp-cover","photo-fraudcomp-money","photo-fraudcomp-report","photo-fraudcomp-once","photo-fraudcomp-bank"}
+ "photo-fraudcomp-cover","photo-fraudcomp-money","photo-fraudcomp-report","photo-fraudcomp-once","photo-fraudcomp-bank",
+ "photo-marathon-cover","photo-marathon-elite","photo-marathon-record","photo-marathon-finish","photo-marathon-indian",
+ "photo-discount-cover","photo-discount-price","photo-discount-calendar","photo-discount-sponsored","photo-discount-check"}
 # AI-generated photo scenes: scene -> (assets-src file, crop-top fraction, out w, out h)
 PHOTOS = {
  "photo-cover":  ("longjump-cover.webp",  0.04, 720, 1152),
@@ -201,6 +203,16 @@ PHOTOS = {
  "photo-fraudcomp-report": ("fraudcomp-report.webp", 0.0, 720, 1120),
  "photo-fraudcomp-once": ("fraudcomp-cover.webp", 0.0, 720, 1120),
  "photo-fraudcomp-bank": ("fraudcomp-report.webp", 0.0, 720, 1120),
+ "photo-marathon-cover": ("marathon-cover.webp", 0.0, 720, 1120),
+ "photo-marathon-elite": ("marathon-elite.webp", 0.0, 720, 1120),
+ "photo-marathon-record": ("marathon-record.webp", 0.0, 720, 1120),
+ "photo-marathon-finish": ("marathon-finish.webp", 0.0, 720, 1120),
+ "photo-marathon-indian": ("marathon-indian.webp", 0.0, 720, 1120),
+ "photo-discount-cover": ("discount-cover.webp", 0.0, 720, 1120),
+ "photo-discount-price": ("discount-price.webp", 0.0, 720, 1120),
+ "photo-discount-calendar": ("discount-calendar.webp", 0.0, 720, 1120),
+ "photo-discount-sponsored": ("discount-cover.webp", 0.0, 720, 1120),
+ "photo-discount-check": ("discount-price.webp", 0.0, 720, 1120),
 }
 # Rhythm fallback (video unavailable in region): 3 AI step moments stacked.
 STEP_PHOTOS = ["rhythm-step-1.webp", "rhythm-step-2.webp", "rhythm-step-3.webp"]
