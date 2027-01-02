@@ -52,7 +52,9 @@ SCENES = {"cover","speed","rhythm","board","mark","practice","two-places","seque
  "photo-newyear-cover","photo-newyear-start","photo-newyear-progress","photo-newyear-nearby","photo-newyear-plan",
  "photo-fraudcomp-cover","photo-fraudcomp-money","photo-fraudcomp-report","photo-fraudcomp-once","photo-fraudcomp-bank",
  "photo-marathon-cover","photo-marathon-elite","photo-marathon-record","photo-marathon-finish","photo-marathon-indian",
- "photo-discount-cover","photo-discount-price","photo-discount-calendar","photo-discount-sponsored","photo-discount-check"}
+ "photo-discount-cover","photo-discount-price","photo-discount-calendar","photo-discount-sponsored","photo-discount-check",
+ "photo-sree-cover","photo-sree-runup","photo-sree-rehab","photo-sree-flight","photo-sree-target",
+ "photo-emi-cover","photo-emi-notice","photo-emi-call","photo-emi-unlock","photo-emi-shield"}
 # AI-generated photo scenes: scene -> (assets-src file, crop-top fraction, out w, out h)
 PHOTOS = {
  "photo-cover":  ("longjump-cover.webp",  0.04, 720, 1152),
@@ -213,6 +215,16 @@ PHOTOS = {
  "photo-discount-calendar": ("discount-calendar.webp", 0.0, 720, 1120),
  "photo-discount-sponsored": ("discount-cover.webp", 0.0, 720, 1120),
  "photo-discount-check": ("discount-price.webp", 0.0, 720, 1120),
+ "photo-sree-cover": ("sree-cover.webp", 0.0, 720, 1120),
+ "photo-sree-runup": ("sree-runup.webp", 0.0, 720, 1120),
+ "photo-sree-rehab": ("sree-rehab.webp", 0.0, 720, 1120),
+ "photo-sree-flight": ("sree-flight.webp", 0.0, 720, 1120),
+ "photo-sree-target": ("sree-target.webp", 0.0, 720, 1120),
+ "photo-emi-cover": ("emi-cover.webp", 0.0, 720, 1120),
+ "photo-emi-notice": ("emi-notice.webp", 0.0, 720, 1120),
+ "photo-emi-call": ("emi-call.webp", 0.0, 720, 1120),
+ "photo-emi-unlock": ("emi-unlock.webp", 0.0, 720, 1120),
+ "photo-emi-shield": ("emi-shield.webp", 0.0, 720, 1120),
 }
 # Rhythm fallback (video unavailable in region): 3 AI step moments stacked.
 STEP_PHOTOS = ["rhythm-step-1.webp", "rhythm-step-2.webp", "rhythm-step-3.webp"]
