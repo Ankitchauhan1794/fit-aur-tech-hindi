@@ -1,0 +1,83 @@
+{
+ "_date": "2027-01-02",
+ "category": "computer-science",
+ "colors": [
+  "#4527a0",
+  "#7e57c2"
+ ],
+ "example_key": "emi-phone-lock-rbi-2027",
+ "id": "33-emi-lock",
+ "slug": "emi-phone-lock-rbi-rule-30-days",
+ "title": "EMI छूटी तो फोन कब लॉक होगा? RBI का नया नियम: 30 दिन से पहले नहीं",
+ "topic": "RBI EMI phone lock rule 30 days 60 days 250 per hour January 2027",
+ "source": "https://www.moneycontrol.com/banking/your-lender-cannot-lock-your-phone-over-just-any-unpaid-loan-what-rbi-s-new-rules-say-article-13997844.html",
+ "trend": {
+  "date_ist": "2027-01-02",
+  "query": "RBI phone lock EMI missed payment 30 days rule January 2027",
+  "evidence_url": "https://www.moneycontrol.com/banking/your-lender-cannot-lock-your-phone-over-just-any-unpaid-loan-what-rbi-s-new-rules-say-article-13997844.html",
+  "source_url": "https://www.moneylife.in/article/missed-loan-emi-banks-cannot-remotely-disable-your-phone-or-laptop-says-rbi/81303.html",
+  "signal": "Moneycontrol + Moneylife on RBI final loan recovery directions effective 1 Jan 2027: device restriction only for loan that financed that device, agreement must expressly permit, no restriction before 30 days past due + notices, gradual 30-60 days, full only after 60 days, incoming calls/SMS/SOS never restricted, restore within 1 hour of dues received, Rs250/hour compensation for wrongful restriction or lender-caused delay. Checked 2 Jan 2027."
+ },
+ "pages": [
+  {
+   "heading": "EMI छूटी, फोन तुरंत लॉक?",
+   "body": "1 जनवरी 2027 से RBI के नए नियम में ऐसा नहीं होगा।",
+   "scene": "photo-emi-cover"
+  },
+  {
+   "heading": "30 दिन से पहले कोई लॉक नहीं",
+   "body": "किस्त 30 दिन से ज़्यादा overdue हो और नोटिस के बाद भी भुगतान न हो, तभी धीरे-धीरे रोक शुरू होगी।",
+   "scene": "photo-emi-notice"
+  },
+  {
+   "heading": "60 दिन बाद पूरी रोक",
+   "body": "30 से 60 दिन के बीच चरणबद्ध रोक, पूरी रोक सिर्फ़ 60 दिन के बाद।",
+   "scene": "photo-emi-shield"
+  },
+  {
+   "heading": "कॉल, SMS, SOS हमेशा चलेंगे",
+   "body": "इनकमिंग कॉल, SMS और इमरजेंसी SOS किसी भी चरण में बंद नहीं होंगे।",
+   "scene": "photo-emi-call"
+  },
+  {
+   "heading": "भुगतान के 1 घंटे में अनलॉक",
+   "body": "बकाया मिलते ही 1 घंटे के अंदर सारी रोक हटानी होगी।",
+   "scene": "photo-emi-unlock"
+  },
+  {
+   "heading": "गलत लॉक पर ₹250 प्रति घंटा",
+   "body": "गलत रोक या देर से अनलॉक पर ऋणदाता को ₹250 प्रति घंटा मुआवज़ा देना होगा।",
+   "scene": "photo-emi-cover"
+  }
+ ],
+ "article": {
+  "title": "EMI छूटी तो फोन कब लॉक होगा? RBI का नया नियम: 30 दिन से पहले नहीं",
+  "intro": "1 जनवरी 2027 से RBI के नए लोन रिकवरी नियम लागू हैं। अब कोई बैंक या फाइनेंस कंपनी किसी भी लोन के लिए आपका फोन लॉक नहीं कर सकती।",
+  "sections": [
+   {
+    "heading": "सिर्फ़ उसी फोन के लोन पर",
+    "body": "डिवाइस रोकने की तकनीक सिर्फ़ तब इस्तेमाल होगी जब उसी बैंक या कंपनी के लोन से वह फोन, टैबलेट या लैपटॉप खरीदा गया हो। पर्सनल लोन, कार लोन या क्रेडिट कार्ड के बकाए पर फोन लॉक नहीं होगा। लोन समझौते में यह शर्त साफ़ लिखी भी होनी चाहिए।"
+   },
+   {
+    "heading": "30 और 60 दिन का नियम",
+    "body": "किस्त 30 दिन से ज़्यादा overdue होने और नोटिस के बाद भी भुगतान न होने से पहले कोई रोक नहीं लगेगी। 30 से 60 दिन के बीच रोक चरणबद्ध तरीके से बढ़ेगी और पूरी रोक सिर्फ़ 60 दिन के बाद लग सकेगी।"
+   },
+   {
+    "heading": "क्या कभी बंद नहीं होगा",
+    "body": "इनकमिंग कॉल, SMS और इमरजेंसी SOS किसी भी चरण में बंद नहीं किए जा सकते।"
+   },
+   {
+    "heading": "अनलॉक और मुआवज़ा",
+    "body": "बकाया मिलते ही 1 घंटे के अंदर सारी रोक हटानी होगी। गलत रोक लगने या ऋणदाता की गलती से अनलॉक में देर होने पर ₹250 प्रति घंटा मुआवज़ा मिलेगा। EMI पर फोन लेते समय समझौते की लॉक वाली शर्त ज़रूर पढ़ें।"
+   }
+  ]
+ },
+ "references": [
+  {
+   "page": "all",
+   "fact": "Moneycontrol + Moneylife: RBI directions effective 1 Jan 2027, financed-device only, agreement expressly permits, no restriction before 30 dpd + notices, gradual to 60 dpd, incoming/SMS/SOS never, restore 1 hour, Rs250/hour wrongful.",
+   "visual": "ChatGPT photos 2 Jan 2027",
+   "decision": "photo scene top, Hindi panel below"
+  }
+ ]
+}
